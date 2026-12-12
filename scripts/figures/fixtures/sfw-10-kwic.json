@@ -1,0 +1,121 @@
+{
+ "section": "searching-for-words",
+ "image": "10",
+ "query": "important",
+ "total": 4218,
+ "talks": 2073,
+ "view": "kwic",
+ "rowsShown": 12,
+ "rows": [
+  {
+   "en": "It is important to check the data before you draw any conclusions.",
+   "prev": " We started with a simple plan.",
+   "next": " That changed how we worked."
+  },
+  {
+   "en": "What matters most is not the tool itself but how we use it, and that is an important difference that we often forget when something new arrives.",
+   "prev": " Let me give you one example.",
+   "next": " Here is what we found."
+  },
+  {
+   "en": "Sleep is one of the most important things we can do for our memory.",
+   "prev": " Nobody expected the result.",
+   "next": " Let me give you one example."
+  },
+  {
+   "en": "Small habits are important because they add up over many years.",
+   "prev": " That changed how we worked.",
+   "next": " Think about the last time this happened to you."
+  },
+  {
+   "en": "That was the most important question nobody had asked yet.",
+   "prev": " So we tried again.",
+   "next": " And then something surprising happened."
+  },
+  {
+   "en": "Listening is just as important as speaking when you learn a new language.",
+   "prev": " The numbers told a different story.",
+   "next": " So we tried again."
+  },
+  {
+   "en": "Here is the important part: the pattern only appears when you look at thousands of examples side by side.",
+   "prev": " Think about the last time this happened to you.",
+   "next": " Most people never notice this."
+  },
+  {
+   "en": "Water is important for every living thing on this planet, from the smallest cell to the largest forest.",
+   "prev": " It took us a while to see it.",
+   "next": " Nobody expected the result."
+  },
+  {
+   "en": "I think it's important that we keep asking simple questions.",
+   "prev": " Here is what we found.",
+   "next": " It took us a while to see it."
+  },
+  {
+   "en": "The most important lesson I learned that year came from a mistake.",
+   "prev": " Most people never notice this.",
+   "next": " We started with a simple plan."
+  },
+  {
+   "en": "Context is important, so let's look at the sentences around it.",
+   "prev": " We went back to the beginning.",
+   "next": " The numbers told a different story."
+  },
+  {
+   "en": "Maps were important tools long before anyone could fly.",
+   "prev": " And then something surprising happened.",
+   "next": " We went back to the beginning."
+  },
+  {
+   "en": "Trust is important, but it takes time to build.",
+   "prev": " We started with a simple plan.",
+   "next": " That changed how we worked."
+  },
+  {
+   "en": "This is an important step, and we will come back to it later.",
+   "prev": " Let me give you one example.",
+   "next": " Here is what we found."
+  },
+  {
+   "en": "Every voice in the room is important.",
+   "prev": " Nobody expected the result.",
+   "next": " Let me give you one example."
+  },
+  {
+   "en": "Speed helps, but accuracy is more important here.",
+   "prev": " That changed how we worked.",
+   "next": " Think about the last time this happened to you."
+  },
+  {
+   "en": "One important idea in design is to remove what you do not need.",
+   "prev": " So we tried again.",
+   "next": " And then something surprising happened."
+  },
+  {
+   "en": "Why is this so important for children who are just starting school?",
+   "prev": " The numbers told a different story.",
+   "next": " So we tried again."
+  },
+  {
+   "en": "The important thing is to begin, even if the first attempt is not perfect.",
+   "prev": " Think about the last time this happened to you.",
+   "next": " Most people never notice this."
+  },
+  {
+   "en": "Rest is as important as practice for anyone learning a musical instrument.",
+   "prev": " It took us a while to see it.",
+   "next": " Nobody expected the result."
+  },
+  {
+   "en": "Good questions are important because they shape the answers we find.",
+   "prev": " Here is what we found.",
+   "next": " It took us a while to see it."
+  },
+  {
+   "en": "Clean air is important for everyone who lives in a growing city.",
+   "prev": " Most people never notice this.",
+   "next": " We started with a simple plan."
+  }
+ ]
+}

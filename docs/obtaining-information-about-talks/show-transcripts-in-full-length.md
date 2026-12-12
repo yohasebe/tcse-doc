@@ -1,10 +1,13 @@
-# Show transcripts in full-length
+# Show transcripts in full length
 
-1. Choose a talk
-2. Click on the **list-items** icon
+Click the transcript icon in a result row to open the whole transcript of that talk in a new window.
 
-![Where to click](images/06.png)
+![The transcript icon](images/06.svg)
 
-![Full-length transcript](images/07.png)
+![The full transcript](images/07.png)
 
-The full transcript view supports [text highlighting](text-highlight.md) for keywords and discourse markers, which can help you quickly identify key concepts and structural elements of the talk.
+*Example data for illustration, not taken from the corpus.*
+
+Each row is one segment, with its number and start time. The segment of the search result is marked with a red bar and shown in red bold type.
+
+The checkboxes above the transcript turn on [text highlight](text-highlight.md) for keywords and discourse markers. If a translation language is selected, the translation appears below each segment that has one. See [Show translation of transcripts](show-translation-of-transcripts.md).

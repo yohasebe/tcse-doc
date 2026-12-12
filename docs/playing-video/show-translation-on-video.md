@@ -1,9 +1,12 @@
 # Show translation on video
 
-Set **Translation** language to the language of your choice before making a search for a talk.
+1. Choose a language from **Translation**
+2. Search for a word or phrase
 
-![Input panel](images/03.png)
+![Translation setting](../obtaining-information-about-talks/images/16.svg)
 
-The translated text will appear next to the original transcript in English.
+The video window then shows the translation to the right of each segment of the transcript. To hide and show the translation, click the globe icon on the video controller or press `T`.
 
-![Video with translation](images/04.jpg)
+![Video window with translation](images/04.png)
+
+*Example data for illustration, not taken from the corpus.*

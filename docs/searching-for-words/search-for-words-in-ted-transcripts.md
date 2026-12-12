@@ -1,31 +1,39 @@
 # Search in transcripts
 
-1. Input a search string
-2. Click on **SEARCH**
+1. Type a word or phrase in the search box
+2. Click **SEARCH**, or press Enter
 
-![Input Panel](images/03.png)
+![The search box](images/03.svg)
 
-![Sample Results](images/04.png)
+![Search results](images/04.png)
 
-In TCSE, transcripts are divided into units called **segments**. A segment corresponds to one screen of subtitle text in TED Talks. Each segment typically contains one to three sentences, but may be cut off mid-sentence.
+*Example data for illustration, not taken from the corpus.*
 
-By default, TCSE uses **expanded segments**, which realign segment boundaries at sentence breaks so that each unit contains at least one complete sentence. This provides more natural context for each search result.
+## What a search matches
 
-Results are paginated with page number buttons at the top and bottom of the results area. Use the **Prev** and **Next** buttons or click on a specific page number to navigate.
+A search looks for the text anywhere in the English transcripts and ignores case. It also matches inside longer words: `important` finds *importantly* as well. A match that is a whole word is shown in red; a match inside a longer word has a yellow background. The search text must be at least two characters long and cannot contain `_`. Matches are not highlighted when the search text contains `*` or characters other than letters and spaces.
 
-You can also switch to [KWIC concordance view](kwic-concordance-view.md) for a compact, linguistically-oriented display of results.
+To search by part of speech, lemma, or grammatical relation, use [advanced search](search-in-advanced-mode.md).
 
-## Wildcard search
+## Wildcard
 
-In regular search mode (without Advanced Search), you can use `*` as a wildcard to match any sequence of characters. For example, searching for `take * granted` will find phrases like *take it for granted*, *take that for granted*, etc.
+In a regular search, `*` matches any sequence of characters, including spaces. `take * granted` finds *take it for granted*, *take that for granted*, and *taken for granted*.
 
-## Randomize result order
+## Segments
 
-By default, search results are displayed in a randomized order so that you see a variety of talks rather than the same talks appearing at the top every time.
+Transcripts are divided into **segments**. A segment is the text shown on one subtitle screen of the talk video. It usually holds one to three sentences and may end in the middle of a sentence.
 
-You can control this behavior in the settings panel:
+When **Use Expanded Segments** is checked (the default), segment boundaries are moved to sentence breaks, so that each result contains at least one complete sentence. The total above the results shows which unit is counted.
 
-- **Randomize Result Order** checkbox: Uncheck to display results in their default database order instead.
-- **Random seed** slider: When randomization is enabled, adjust the slider (0.00–1.00) to get a different random ordering. Using the same seed value produces the same order, making results reproducible.
+## Pages
 
-The random order is computed from the seed and each result's ID. Talks added to the corpus later are placed among the existing results, but do not change the order of the existing results relative to each other. The rows shown for a given seed changed once, in version 13.7.0; a result exported before that version records its version, so it can be told apart.
+Results are shown 200 at a time. Use the page numbers above or below the results, or **Prev 200** and **Next 200**, to move between pages. The [KWIC view](kwic-concordance-view.md) shows the same results with the keyword aligned in the center.
+
+## Result order
+
+Results are shown in random order by default, so that the first page is not filled by the same few talks.
+
+- **Randomize Result Order**: uncheck it to list results talk by talk, from the highest talk ID down, and in order of appearance within each talk.
+- **random seed** slider (0 to 1): the same seed always produces the same order, so a list can be reproduced. Move the slider to get a different order.
+
+Talks added to the corpus later appear among the existing results without changing the order of the existing results relative to each other.

@@ -1,26 +1,28 @@
-# Named entity search
+# Search for named entities
 
-TCSE supports searching for named entities recognized by spaCy's NER (Named Entity Recognition) system. Use the `%ENTITY` notation in advanced search mode to find specific types of named entities in TED Talk transcripts. Multi-token entities (e.g. "New York", "United Nations") are matched as a single unit.
+TCSE can search for named entities found by spaCy's named entity recognizer. In advanced search, `%PERSON`, `%GPE`, and the other `%` types stand for an entity of that type. An entity of several words, such as *New York* or *United Nations*, matches as one unit.
 
 ## How to use
 
-1. Enter a query using the `%ENTITY` notation (e.g., `%PERSON said`)
+1. Type a query with an entity type, such as `%PERSON said`
 2. Check **Advanced Search**
 3. Click **SEARCH**
 
-![NER search input](images/11.png)
+![A named entity query](images/11.svg)
 
-![NER search results](images/12.png)
+![Results of a named entity query](images/12.png)
 
-## NER patterns in Collocation mode
+*Example data for illustration, not taken from the corpus.*
 
-You can also search for NER patterns in the **Collocation** mode. For example, searching `%PERSON` in 1-gram mode shows the total frequency of person entities across the corpus. Searching in 2-gram or higher modes reveals common patterns involving named entities (e.g., `%PERSON said`, `in %GPE`). Clicking on an n-gram result will automatically open the corresponding advanced search.
+## Entity types in the Collocation mode
+
+Entity types also work in the **Collocation** mode. On the **1-gram** tab, `%PERSON` shows how often person names occur in the corpus. On the 2-gram and longer tabs, you can see frequent patterns with entities, such as `%PERSON said` or `in %GPE`. Clicking an n-gram opens the matching advanced search.
 
 ## Entity types
 
 TCSE recognizes 18 named entity types:
 
-| Entity Type | Description |
+| Entity type | Description |
 | :--- | :--- |
 | `%CARDINAL` | Numerals that do not fall under another type |
 | `%DATE` | Absolute or relative dates or periods |
@@ -54,7 +56,7 @@ TCSE recognizes 18 named entity types:
 
 ## Entity types inside chunk conditions
 
-Since v13.2.0, entity types can also constrain a **noun chunk** rather than a single token. `_{%PERSON}` matches a chunk whose head belongs to a PERSON entity, and types can be combined or mixed with other conditions:
+An entity type can also be a condition on a **noun chunk**. `_{%PERSON}` matches a chunk whose head belongs to a PERSON entity. Types can be combined with each other and with other conditions:
 
 | Query | What it finds |
 | :--- | :--- |
@@ -63,4 +65,4 @@ Since v13.2.0, entity types can also constrain a **noun chunk** rather than a si
 | <code>_{pron&#124;%PERSON}</code> | Chunks with a human referent (pronoun or person name) |
 | `_{-%PERSON}` | The complement: every chunk not headed by a person name |
 
-See [Advanced Search Query Syntax](advanced-search-query-syntax.md#typed-noun-chunks-_cond) for the full chunk-condition language.
+See [Advanced search query syntax](advanced-search-query-syntax.md#typed-noun-chunks-_cond) for the full chunk-condition language.

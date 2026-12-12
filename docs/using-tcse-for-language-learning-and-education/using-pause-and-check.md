@@ -1,13 +1,13 @@
-# Using pause-and-check
+# Use pause-and-check
 
-Listening ability does not improve if you keep reading the transcript all the time. But without a transcript, it can be difficult to follow the talk and grasp the speaker's message. This is especially the case for learners at elementary and intermediate levels. The "pause-and-check" style of viewing in TCSE addresses both needs.
-
-In fullscreen viewing mode, the transcript and its translation text are shown **only when the video is paused**, so you can concentrate on listening instead of reading text on the screen. When there's anything unclear or difficult to understand, simply pause and check the transcript.
-
-To use this feature:
+In the [fullscreen view](../playing-video/switch-to-fullscreen.md), the transcript and its translation are shown **only while the video is paused**. You listen without text on the screen, and when something is unclear, you pause and read it.
 
 1. Start playing a video
-2. Switch to [fullscreen mode](../playing-video/switch-to-fullscreen.md) (press `ESC`, `E`, or `B`)
-3. Enable [Study Mode](../playing-video/pause-video-after-segment.md) (press `A`) for auto-pausing after each segment
+2. Switch to the fullscreen view (press `ESC`, `E`, or `B`)
+3. If you want the video to pause after every segment, click the hourglass button on the video controller or press `A` (see [Pause video after segment](../playing-video/pause-video-after-segment.md))
 
-![Pause-and-check in fullscreen mode](images/05.png)
+![Paused video in the fullscreen view](../playing-video/images/07.png)
+
+*Example data for illustration, not taken from the corpus.*
+
+The figure shows a pause with the hourglass button off. While it is on, only the segment you just heard is shown.

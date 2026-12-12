@@ -1,0 +1,38 @@
+{
+ "section": "finding-talks",
+ "image": "02",
+ "kind": "talks",
+ "query": "climate change",
+ "total": 216,
+ "talks": 216,
+ "rowsShown": 8,
+ "form": {
+  "talkInfo": true
+ },
+ "talks_data": [
+  {
+   "speaker": "Lena Marlow",
+   "title": "What a single field can teach us about climate change",
+   "desc": "A farmer turned researcher walks through ten years of soil, rain, and harvest records from one field, and shows how small local measurements add up to a clear picture of climate change.",
+   "keywords": "soil, rain, harvest, field, record, farmer, carbon, season, crop, measurement"
+  },
+  {
+   "speaker": "Tomas Reyna",
+   "title": "Cities that cool themselves",
+   "desc": "Streets, roofs, and trees decide how hot a city gets in summer. An urban planner explains simple changes that keep neighborhoods cooler as climate change brings longer heat waves.",
+   "keywords": "city, heat, roof, tree, street, shade, planner, summer, neighborhood, wave"
+  },
+  {
+   "speaker": "Aiko Senda",
+   "title": "Listening to glaciers",
+   "desc": "Glaciers make sounds as they melt. A geophysicist records them and explains what the sounds tell us about ice, water, and climate change.",
+   "keywords": "glacier, ice, sound, melt, record, water, mountain, microphone, season, river"
+  },
+  {
+   "speaker": "Samuel Okafor",
+   "title": "The everyday math of climate change",
+   "desc": "How much is a ton of carbon? A science teacher uses kitchen-table examples to make the numbers behind climate change easier to picture.",
+   "keywords": "carbon, ton, number, kitchen, teacher, example, energy, emission, scale, estimate"
+  }
+ ]
+}

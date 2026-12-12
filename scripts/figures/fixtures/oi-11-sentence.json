@@ -1,0 +1,31 @@
+{
+ "section": "obtaining-information-about-talks",
+ "image": "11",
+ "query": "important",
+ "total": 4218,
+ "talks": 2073,
+ "rowsShown": 6,
+ "form": {
+  "expanded": true
+ },
+ "rows": [
+  {
+   "en": "It's [[important]] to remember that most of the change happened in just ten years."
+  },
+  {
+   "en": "I think the most [[important]] thing we can do is to listen to each other."
+  },
+  {
+   "en": "So this is really [[important]]."
+  },
+  {
+   "en": "Sleep is [[important]] for memory, and it helps us learn new things."
+  },
+  {
+   "en": "And what's [[important]] here is that the students designed the test themselves."
+  },
+  {
+   "en": "Let me make one more [[important]] point."
+  }
+ ]
+}

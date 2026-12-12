@@ -1,14 +1,15 @@
 # Play a segment of a talk
 
-Click on the **play** button in the search results to open the video player.
+Click the play icon in a search result row. The video opens in a separate window and starts at the segment of that row.
 
-![Play button in search results](images/01.png)
+![Play icon in a search result row](images/01.svg)
 
-Click on the video screen to start playback at the onset of the segment. The HTML5 video player uses HLS.js for streaming.
+The video is shown at the top of the window and the transcript of the whole talk below it. The segment being played is marked with a blue bar and blue text, and the transcript scrolls to follow the video. The segment you searched for keeps its red bar, even while it is playing.
 
-![Video player](images/02.jpg)
+![Video window](images/06.png)
 
-## Jump to a segment by clicking
+*Example data for illustration, not taken from the corpus.*
 
-While a video is playing, you can click on any segment text in the transcript to jump directly to that point in the video. This allows you to quickly navigate to any part of the talk without using the video's seek bar.
+## Jump to another segment
 
+Click the text of any segment in the transcript to play the video from that segment. This does not work while the hourglass button (pause after every segment) is on.

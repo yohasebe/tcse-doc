@@ -1,9 +1,13 @@
 # Get unique URL of a segment
 
-Each segment listed in search results has a unique URL that can be used to load and play the segment later. To obtain the URL, click on the **clip** icon in the search results.
+Each search result has a URL that opens the video at that segment. Choose the playback settings before searching. In KWIC view, click **List** first. Then click the clip icon in the result row. Rows of talks without a video have no clip icon.
 
-![Clip icon in search results](images/01.png)
+![Clip icon in a search result row](images/01.svg)
 
-The unique URL of the segment will be presented in a popup window. You can copy and share this URL for bookmarking or sharing specific segments.
+The URL is shown in a box, already selected, so you can copy it at once. Use it to bookmark the segment or to share it with others.
 
-![Segment URL popup](images/02.png)
+![URL of a segment](images/02.png)
+
+*Example data for illustration, not taken from the corpus.*
+
+The URL also keeps the **Translation** and **Use Expanded Segments** settings of the search that produced the results, and the **Play Video 10 Seconds Earlier** and **Stop Automatically** settings in effect when the results were shown. Changing these two settings after the search does not change the URLs of the rows already shown.

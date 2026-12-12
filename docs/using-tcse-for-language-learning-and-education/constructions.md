@@ -1,41 +1,37 @@
 # Constructions
 
-Click on **Constructions** in the navigation bar to switch to Construction mode.
+Click **Constructions** under **Mode** to switch to Construction mode. The page lists **1,167 constructions**, from fixed expressions to partly schematic patterns.
 
-![Constructions page](images/13.png)
+![List of constructions](images/13.png)
 
-**1,167 constructions** with multiple usage instances in the TCSE database are collected. They are organized into six categories and range from fixed expressions to partially schematic patterns.
+## Categories
 
-## Category filter
+The constructions are in six categories. Click a category button to show only that category; the number in each button is the number of constructions in it.
 
-Constructions are organized into six categories. Use the category filter buttons at the top to show only constructions of a specific type:
+- **Collocation**: verb + preposition and adjective + preposition patterns (*accuse _ of*, *afraid of*)
+- **Discourse**: discourse markers and connectors (*as a matter of fact*, *as a result*)
+- **Grammatical**: grammatical patterns (*the more ... the more ...*, *there be*, *more than*)
+- **Idiom**: idiomatic expressions (*a great deal*, *each other*)
+- **NER Pattern**: patterns with a slot for a type of named entity (*in [place]*, *[person] say*)
+- **Phrasal Verb**: verbs with particles (*give up*, *look into*)
 
-- **Collocation**: Verb + preposition and adjective + preposition patterns (e.g., "accuse \_ of", "afraid of")
-- **Discourse**: Discourse markers and connectors (e.g., "as a matter of fact", "as a result")
-- **Grammatical**: Core grammatical patterns (e.g., "the more ... the more ...", "there be", comparative/superlative, passive)
-- **Idiom**: Idiomatic expressions (e.g., "at the end of the day", "each other")
-- **NER Pattern**: Named entity slot constructions — patterns where a specific type of named entity fills a semantic slot (e.g., "in %GPE" for place names, "%PERSON said" for person names). These patterns combine linguistic structure with named entity recognition to reveal how prepositions, verbs, and syntactic structures interact with semantic categories.
-- **Phrasal verb**: Multi-word verbs with particles (e.g., "give up", "look into")
+## Filtering the list
 
-## Text filter
+Type a word in the search box and click **SEARCH** (or press Enter) to show only the constructions whose names contain it. The filter applies within the selected category. To show the whole list again, empty the search box and click **SEARCH**; this also selects **All**.
 
-Use the search box at the top to filter constructions by keyword. Type a word or phrase and press **SEARCH** (or Enter) to narrow the list to constructions whose description contains the text. The filter works together with the category buttons — you can select a category first and then filter within it.
-
-The number of matching constructions is displayed in the status bar. Press **CLEAR** to reset the filter and show all constructions again.
-
-![Filtering constructions by keyword "wish"](images/15.png)
+![Constructions containing wish](images/15.png)
 
 ## Construction details
 
-Each construction has a link for searching instances in the corpus and an example sentence. The example sentences are not from TED talks but are newly created. (Sample sentences can be freely used for non-commercial uses but the creator of TCSE retains copyright.)
+Click a construction to see its details in place of the list. They show the advanced search query for the construction, with a **Search** button that runs it, and example sentences. The example sentences were written for TCSE and are not taken from TED Talks. They may be used freely for non-commercial purposes; the copyright stays with the creator of TCSE.
 
-![Sample of construction](images/09.png)
+![Details of a construction](images/09.png)
 
-## Text-to-speech
+## Listening to the examples
 
-Each example sentence has a speaker icon (🔊) on the left. Click it to hear the sentence read aloud using your browser's built-in speech synthesis (Web Speech API). The speech plays at a slightly reduced speed (0.85×) for clarity. Click the icon again while audio is playing to stop it.
+Click the speaker icon to the left of an example sentence to hear it read aloud by your browser's speech synthesis, at a slightly slow speed (0.85×). Click it again to stop.
 
-![Construction detail with speaker icon for text-to-speech](images/16.png)
+![Speaker icon of an example sentence](images/16.png)
 
 !!! note
-    Text-to-speech availability depends on your browser and operating system. It works in most modern browsers (Chrome, Safari, Edge, Firefox) but may not be available in all environments.
+    The speaker icon appears only in browsers that support speech synthesis. Most current browsers do.

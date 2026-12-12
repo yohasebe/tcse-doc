@@ -1,21 +1,28 @@
 # Check syntactic information
 
-Click on the segment text in search results to open a syntactic information panel.
+Click the text of a result row to open the details of that segment.
 
-All transcript data in TCSE is annotated with linguistic analysis using [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`). The following information is available for each token:
+![The text of a result row](images/12.svg)
 
-| Field | Description |
+![The details of a segment](images/13.png)
+
+*The talk title is invented for illustration. The sentence and its analysis are from the corpus.*
+
+The table shows one column for each token. All transcripts are annotated with [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`).
+
+| Row | Content |
 | :--- | :--- |
-| **Surface** | The original word form as it appears in the text |
-| **Lemma** | The base/dictionary form of the word |
-| **POS** | Part-of-speech tag (coarse: NOUN, VERB, ADJ, etc.) |
-| **Tag** | Fine-grained POS tag (NN, VBZ, JJ, etc.) |
-| **Dep** | Syntactic dependency relation (nsubj, dobj, prep, etc.) |
-| **Morph** | Morphological features (Number, Tense, Voice, etc.) |
-| **Entity** | Named entity type, if applicable (PERSON, ORG, GPE, etc.) |
-| **Noun Chunk** | Whether the token is part of a noun chunk |
-| **Frequency** | Frequency of the word in the corpus |
+| **Surface** | The word as it appears in the transcript |
+| **Lemma** | The base form |
+| **POS** | Universal part of speech (noun, verb, adj, ...) |
+| **Tag** | Fine-grained Penn Treebank tag (NN, VBZ, JJ, ...) |
+| **Dependency** | Dependency relation (nsubj, dobj, prep, ...) |
+| **Morph** | Morphological features (Number, Tense, VerbForm, ...) |
+| **Entity** / **Entity Type** | Named entity information, where the token is part of a named entity |
+| **Noun Chunk** | An arrow marks the first token of a noun chunk, and the shading covers the chunk |
+| **Freq** | How often this word form, with this lemma and part of speech, occurs in the corpus |
+| **PerMil** | The same frequency per million tokens |
 
-![Where to click](images/12.png){ width="600" }
+Below the table are the translations of the segment in the available languages.
 
-![Syntactic information panel](images/13.png)
+See [Linguistic reference](../searching-for-words/linguistic-reference.md) for the lists of tags, dependency relations, and features.

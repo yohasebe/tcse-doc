@@ -1,0 +1,27 @@
+{
+ "section": "using-tcse-for-language-learning-and-education",
+ "image": "06",
+ "kind": "page",
+ "page": {
+  "path": "",
+  "steps": [
+   {
+    "sleep": 2500
+   },
+   {
+    "eval": "document.activeElement && document.activeElement.blur()"
+   }
+  ],
+  "clip": [
+   "#message",
+   "#text",
+   "#to_construction_mode"
+  ],
+  "ring": [
+   "#to_ngram_mode"
+  ],
+  "margin": 12,
+  "height": 78,
+  "width": 1100
+ }
+}

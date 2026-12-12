@@ -1,17 +1,21 @@
 # Switch to fullscreen
 
-Click on the **fullscreen** icon or press `ESC`, `E`, or `B` key while playing video to switch from normal viewing mode to fullscreen mode and vice versa.
+Click the fullscreen icon on the video controller, or press `ESC`, `E`, or `B`, to switch between the normal view and the fullscreen view.
 
-In fullscreen viewing mode, the transcript (and its translation text) will be shown only when the video is paused. This is useful for listening practice — see [Pause and Check](../using-tcse-for-language-learning-and-education/using-pause-and-check.md).
+![Fullscreen icon on the video controller](images/05.png)
 
-![Video player with fullscreen toggle icon in the bottom-right control bar](images/05.png){ width="600" }
+**Normal view**
 
-**Normal viewing mode**
+The video is shown at the top of the window and the transcript below it.
 
-![Normal mode](images/06.jpg)
+![Normal view](images/06.png)
 
-**Fullscreen viewing mode**
+**Fullscreen view**
 
-![Fullscreen viewing mode](images/07.png)
+The video fills the window and the transcript is hidden. When you pause the video, the text of the segments is shown over the video: the previous segment in light blue and the current segment in yellow-green, followed by the translation if a **Translation** language is chosen. The time and the position in the talk (as a percentage) are shown below. While the hourglass button is on, only the segment you just heard is shown.
 
-When paused in fullscreen mode, the current segment text is shown in **yellow** and the previous segment text in **cyan**. If a translation language is selected, the translation is also displayed below. The timestamp and relative position are shown at the bottom of the screen.
+![Fullscreen view with the video paused](images/07.png)
+
+*Example data for illustration, not taken from the corpus.*
+
+See [Use pause-and-check](../using-tcse-for-language-learning-and-education/using-pause-and-check.md).

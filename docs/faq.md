@@ -1,4 +1,4 @@
-# Frequently Asked Questions
+# Frequently asked questions
 
 ## What are the terms of use of TED data?
 
@@ -10,19 +10,19 @@ TCSE is created by [Yoichiro Hasebe](https://yohasebe.com) (`yohasebe@gmail.com`
 
 ## What version of TCSE is currently running?
 
-The current version is **13.9.0**, containing **6,419 TED Talks**. All transcript data is annotated using [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`) for part-of-speech tagging, lemmatization, dependency parsing, morphological analysis, and named entity recognition.
+The current version is **13.9.2**, containing **6,419 TED Talks**. All transcripts are annotated with [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`): part-of-speech tagging, lemmatization, dependency parsing, morphological analysis, and named entity recognition.
 
 ## How should I cite TCSE?
 
-Please cite Hasebe (2015) and/or Hasebe (2018), and take the corpus size and version from the figures shown on the [documentation home](index.md#current-version) rather than from the published articles, which describe the system as it was at the time of writing. See [How to Cite TCSE](index.md#how-to-cite-tcse) for the full references and guidance.
+Cite Hasebe (2015) and Hasebe (2018). Take the corpus size and version from the [documentation home](index.md#current-version), not from the articles. See [How to cite TCSE](index.md#how-to-cite-tcse) for the references.
 
-## How frequently is TCSE database updated?
+## How often is the TCSE database updated?
 
-TCSE is updated periodically with newly added talks, transcriptions, and translations. Thus the statistical data of TCSE as a linguistic corpus continuously change through time.
+TCSE is updated periodically with newly added talks, transcriptions, and translations. Thus the statistical data of TCSE as a linguistic corpus change over time.
 
-## What are the criteria of translation language choice?
+## Which translation languages are available? { #what-are-the-criteria-of-translation-language-choice }
 
-Transcripts of TED Talks are being translated in a number of different languages. The number of talks translated varies from language to language. TCSE offers data of languages in which more than 1,000 talks have been translated. Currently **34 languages** are available (aside from English, the language of the original talks).
+TCSE has translations in **34 languages** besides English, the language of the original talks. The number of translated talks differs from language to language.
 
 See the main page of TCSE for numbers of talks translated in each of the languages.
 

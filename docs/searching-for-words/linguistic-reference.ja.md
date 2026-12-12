@@ -1,13 +1,13 @@
 # 言語アノテーション リファレンス
 
-TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.io/) 3.8（`en_core_web_lg`）を用いてアノテーションされています。このページでは、TCSEのアドバンスト・サーチで使用される言語アノテーションカテゴリを一覧します。
+すべてのトランスクリプトは [spaCy](https://spacy.io/) 3.8（`en_core_web_lg`）で解析しています。このページは、TCSE のアドバンスト・サーチで使う言語アノテーションの一覧です。
 
 !!! tip "クイックリンク"
     - [Universal POS タグ](#universal-pos)
-    - [Fine-Grained タグ（Penn Treebank）](#fine-grained-penn-treebank)
+    - [詳細タグ（Penn Treebank）](#fine-grained-penn-treebank)
     - [依存関係ラベル](#dep-labels)
-    - [形態素性](#morph-features)
-    - [固有表現タイプ](#ner-types)
+    - [形態素情報](#morph-features)
+    - [固有表現の型](#ner-types)
     - [検索構文サマリー](#search-syntax-summary)
 
 ---
@@ -16,7 +16,7 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 
 [Universal Dependencies](https://universaldependencies.org/u/pos/) に基づく粗粒度の品詞カテゴリです。アドバンスト・サーチでは `{pos}` 記法で使用します（例：`help{verb}`、`[be]{aux}`）。
 
-よく使うタグには**略称エイリアス**が用意されています。たとえば `{verb}` の代わりに `{v}` が使えます。ただしエイリアス `{a}` は文脈によって解決が変わるため避けてください。単独では `{adv}` に解決されますが、複合条件（`|`・`&`）の中では adj に解決されます。`{adj}`・`{adv}`（または `{j}`・`{r}`）を使ってください。
+よく使うタグには**略記**が用意されています。たとえば `{verb}` の代わりに `{v}` が使えます。ただし略記 `{a}` は文脈によって扱いが変わるため避けてください。単独では `{adv}` として扱われますが、複合条件（`|`・`&`）の中では `{adj}` として扱われます。`{adj}`・`{adv}`（または `{j}`・`{r}`）を使ってください。
 
 | タグ | 品詞 | 検索記法 | エイリアス | 種別 | 例 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -41,7 +41,7 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 
 ---
 
-## Fine-Grained タグ（Penn Treebank）
+## 詳細タグ（Penn Treebank） { #fine-grained-penn-treebank }
 
 [Penn Treebank タグセット](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html)に準拠した詳細品詞タグです。`{@tag}` 記法で検索できます（例：`{@VBG}` で動名詞・現在分詞）。
 
@@ -82,7 +82,7 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 | `RB` | 副詞 | *very, well, quickly, never* |
 | `RBR` | 副詞、比較級 | *faster, better, more* |
 | `RBS` | 副詞、最上級 | *fastest, best, most* |
-| `WRB` | Wh副詞 | *where, when, why, how* |
+| `WRB` | Wh 副詞 | *where, when, why, how* |
 
 ### 代名詞・限定詞
 
@@ -90,9 +90,9 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 | :--- | :--- | :--- |
 | `PRP` | 人称代名詞 | *I, you, he, she, it, we, they* |
 | `PRP$` | 所有代名詞 | *my, your, his, her, its, our, their* |
-| `WP` | Wh代名詞 | *who, what, whom* |
-| `WP$` | 所有Wh代名詞 | *whose* |
-| `WDT` | Wh限定詞 | *which, that, what* |
+| `WP` | Wh 代名詞 | *who, what, whom* |
+| `WP$` | 所有 Wh 代名詞 | *whose* |
+| `WDT` | Wh 限定詞 | *which, that, what* |
 | `DT` | 限定詞 | *the, a, an, this, that, these* |
 | `PDT` | 前限定詞 | *all, both, half* |
 | `EX` | 存在の *there* | *there (is/are)* |
@@ -114,7 +114,7 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 | `HYPH` | ハイフン | *-* |
 | `NFP` | 余分な句読点 | *..., --* |
 | `XX` | 不明 | *分析不能なトークン* |
-| `ADD` | メールアドレスまたはURL | *user@example.com* |
+| `ADD` | メールアドレスまたは URL | *user@example.com* |
 | `_SP` | 空白 | *空白文字* |
 
 ---
@@ -124,7 +124,7 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 文中の語と語の統語的な依存関係を示すラベルです。`{@label}` 記法で検索できます（例：`{@nsubj}` で主語を検索）。
 
 !!! note
-    `{@...}` 記法は、Fine-Grainedタグと依存関係ラベルの両方を同時に検索します。たとえば `{@VBG}` は動名詞（タグ）に、`{@nsubj}` は主語（依存関係）にマッチします。
+    `{@...}` 記法は、詳細タグと依存関係ラベルの両方を同時に検索します。たとえば `{@VBG}` は動名詞（タグ）に、`{@nsubj}` は主語（依存関係）に一致します。
 
 ### 中核項
 
@@ -135,7 +135,7 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 | `dobj` | 直接目的語 | *I see <strong>you</strong>.* |
 | `dative` | 与格（間接目的語） | *Give <strong>me</strong> a book.* |
 | `attr` | 属性 | *She is <strong>a teacher</strong>.* |
-| `agent` | 動作主（受動態のby句） | *Built <strong>by engineers</strong>.* |
+| `agent` | 動作主（受動態の by 句） | *Built <strong>by engineers</strong>.* |
 | `expl` | 虚辞 | <strong>*There</strong> is a problem.* |
 
 ### 節項
@@ -156,11 +156,11 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 | `amod` | 形容詞修飾語 | *a <strong>big</strong> house* |
 | `advmod` | 副詞修飾語 | *run <strong>quickly</strong>* |
 | `nummod` | 数量修飾語 | <strong>*three</strong> cats* |
-| `nmod` | 名詞修飾語 | *a cup of <strong>coffee</strong>* |
+| `nmod` | 名詞修飾語 | *long-<strong>term</strong> growth* |
 | `npadvmod` | 名詞句による副詞的修飾語 | <strong>*yesterday</strong>, <strong>this way</strong>* |
-| `quantmod` | 量化修飾語 | *about <strong>200</strong>* |
+| `quantmod` | 数を修飾する語 | *<strong>about</strong> 200* |
 | `appos` | 同格 | *Sam, <strong>my brother</strong>* |
-| `acl` | 形容詞節・関係節 | *the man <strong>who came</strong>* |
+| `acl` | 名詞を修飾する節（非定形） | *the people <strong>living</strong> there* |
 | `relcl` | 関係節修飾語 | *the book <strong>I read</strong>* |
 | `advcl` | 副詞節修飾語 | <strong>*If it rains</strong>, I stay.* |
 | `neg` | 否定修飾語 | *I do <strong>not</strong> agree.* |
@@ -204,50 +204,50 @@ TCSEのすべてのトランスクリプトデータは、[spaCy](https://spacy.
 | `parataxis` | 並列構造（ゆるい節接続） | *He said — <strong>I agree</strong>.* |
 | `intj` | 間投詞 | <strong>*Well</strong>, I think...* |
 | `dep` | 未分類の依存要素 | *（包括的カテゴリ）* |
-| `meta` | メタ修飾語 | *構造的マークアップ* |
+| `meta` | トランスクリプトの音の表示 | *(<strong>Applause</strong>)*、*(<strong>Video</strong>)* |
 
 ---
 
-## 形態素性 { #morph-features }
+## 形態素情報 { #morph-features }
 
-個々のトークンの文法的特性です。`{#feature}` 記法で部分一致検索ができます（例：`{#past}` は形態素アノテーションに "Past" を含むすべてのトークンにマッチ）。
+形態素情報は、個々のトークンの文法的な素性です。`{#feature}` 記法で部分一致検索ができます（例：`{#past}` は形態素アノテーションに "Past" を含むすべてのトークンに一致）。
 
 | 素性 | 値 | 検索例 | 説明 |
 | :--- | :--- | :--- | :--- |
-| `VerbForm` | Fin, Ger, Inf, Part | `{#ger}`, `{#inf}` | 定形、動名詞、不定詞、分詞 |
+| `VerbForm` | Fin, Ger, Inf, Part | `{#ger}`, `{#inf}` | 定形、動名詞、不定詞、分詞。このコーパスで Ger が付くのは *being* だけ |
 | `Tense` | Past, Pres | `{#past}`, `{#pres}` | 過去時制、現在時制 |
 | `Aspect` | Perf, Prog | `{#perf}`, `{#prog}` | 完了相、進行相 |
-| `Mood` | Ind | `{#ind}` | 直説法 |
-| `VerbType` | Mod | `{#mod}` | 法助動詞 |
+| `Mood` | Ind | `{#ind}` | 直説法（`{#ind}` は不定冠詞や不定代名詞にも一致します。定形の動詞はタグ `{@VBD}`・`{@VBP}`・`{@VBZ}` で探します） |
+| `VerbType` | Mod | `{#mod}` | おもに短縮形の法助動詞（*'ll*、*ca*、*wo*）と *ought*、*shall* に付く。法助動詞全体には `{@MD}` を使う |
 | `Number` | Sing, Plur | `{#sing}`, `{#plur}` | 単数、複数 |
 | `Person` | 1, 2, 3 | `{#person}` | 一人称、二人称、三人称 |
 | `Case` | Acc, Nom | `{#nom}`, `{#acc}` | 主格、対格 |
 | `Gender` | Fem, Masc, Neut | `{#fem}`, `{#masc}` | 文法的性（代名詞） |
-| `Degree` | Pos, Cmp, Sup | `{#cmp}`, `{#sup}` | 原級、比較級、最上級 |
-| `Definite` | Def, Ind | `{#def}`, `{#ind}` | 定・不定冠詞 |
+| `Degree` | Pos, Cmp, Sup | `{#sup}` | 原級、比較級、最上級。`{#cmp}` はすべての等位接続詞にも一致する（`ConjType` を参照）。比較級には <code>{@JJR&#124;RBR}</code> を使う |
+| `Definite` | Def, Ind | `{#def}` | 定冠詞・不定冠詞 |
 | `PronType` | Art, Dem, Ind, Prs, Rel | `{#dem}`, `{#rel}` | 冠詞、指示、不定、人称、関係 |
 | `Poss` | Yes | `{#poss}` | 所有 |
 | `Reflex` | Yes | `{#reflex}` | 再帰代名詞 |
 | `Polarity` | Neg | `{#neg}` | 否定極性（*not*） |
 | `NumType` | Card, Mult, Ord | `{#ord}` | 基数、倍数、序数 |
 | `Foreign` | Yes | `{#foreign}` | 外来語 |
-| `ConjType` | Cmp | `{#conjtype}` | 比較接続詞（*than*） |
+| `ConjType` | Cmp | `{#conjtype}` | 等位接続詞（*and*、*but*、*or*）。値はどれも Cmp |
 
 !!! note "受動態について"
-    spaCyの `en_core_web_lg` モデルは、英語の形態素性として受動態をアノテーションしません。受動態を検索するには、依存関係ラベルの `{@auxpass}`（受動態助動詞）や `{@nsubjpass}`（受動態の主語）を使用してください。
+    spaCy の `en_core_web_lg` モデルは、英語の形態素情報として受動態をアノテーションしません。受動態を検索するには、依存関係ラベルの `{@auxpass}`（受動態助動詞）や `{@nsubjpass}`（受動態の主語）を使用してください。
 
 ---
 
-## 固有表現タイプ { #ner-types }
+## 固有表現の型 { #ner-types }
 
-spaCyのNERモデルが認識する固有表現です。`%TYPE` 記法で検索できます（例：`%PERSON`、`say %ORG`）。詳しくは[固有表現検索](named-entity-search.md)も参照してください。
+spaCy の NER モデルが認識する固有表現です。`%TYPE` 記法で検索できます（例：`%PERSON`、`say %ORG`）。[固有表現を検索する](named-entity-search.md)を参照してください。
 
-| タイプ | 説明 | 例 |
+| 型 | 説明 | 例 |
 | :--- | :--- | :--- |
 | `PERSON` | 人物（架空含む） | *Obama, Einstein, Hamlet* |
 | `ORG` | 組織、企業、機関 | *Google, the UN, NASA* |
 | `GPE` | 国、都市、州 | *France, New York, California* |
-| `LOC` | GPE以外の場所：山、水域 | *the Alps, the Pacific, Antarctica* |
+| `LOC` | GPE 以外の場所：山、水域 | *the Alps, the Pacific, Antarctica* |
 | `FAC` | 施設：建物、空港、高速道路 | *the Eiffel Tower, JFK Airport* |
 | `NORP` | 国籍、宗教・政治グループ | *American, Buddhist, Republican* |
 | `DATE` | 絶対・相対的な日付や期間 | *tomorrow, last year, 2024* |
@@ -255,7 +255,7 @@ spaCyのNERモデルが認識する固有表現です。`%TYPE` 記法で検索�
 | `MONEY` | 金額 | *$5, 2 million euros* |
 | `PERCENT` | パーセンテージ | *fifty percent, 10%* |
 | `QUANTITY` | 測定値：重量、距離など | *5 kg, 2 miles, 100 degrees* |
-| `CARDINAL` | 他のタイプに該当しない数詞 | *five, hundred, 42* |
+| `CARDINAL` | 他の型に該当しない数詞 | *five, hundred, 42* |
 | `ORDINAL` | 序数 | *first, 42nd, third* |
 | `EVENT` | イベント名 | *World War II, the Olympics* |
 | `WORK_OF_ART` | 作品名 | *Hamlet, Mona Lisa* |
@@ -267,25 +267,26 @@ spaCyのNERモデルが認識する固有表現です。`%TYPE` 記法で検索�
 
 ## 検索構文サマリー { #search-syntax-summary }
 
-アドバンスト・サーチで使用可能なすべての検索記法のクイックリファレンスです。詳しい使い方と例については[検索クエリ構文](advanced-search-query-syntax.md)を参照してください。
+アドバンスト・サーチで使用可能なすべての検索記法のクイックリファレンスです。詳しい使い方と例については[アドバンスト・サーチのクエリ構文](advanced-search-query-syntax.md)を参照してください。
 
 | 構文 | 説明 | 例 |
 | :--- | :--- | :--- |
 | `word` | 表層形検索 | `help` |
 | `[lemma]` | レンマ（基本形）検索 | `[be]` → am, is, are, was, were, been, being |
-| `['s]` | リテラル表層形一致 | `['s]` → 's（所有格・短縮形） |
+| `['s]` | 所有格の *'s*（レンマ 's） | `{propn} ['s]` |
 | `word{pos}` | 表層形＋品詞フィルタ | `help{verb}`, `help{noun}` |
 | `[lemma]{pos}` | レンマ＋品詞フィルタ | `[help]{noun}` |
 | `{pos}` | 品詞のみ検索 | `{propn}`（任意の固有名詞） |
-| `{@tag_or_dep}` | Fine-Grainedタグまたは依存関係 | `{@VBG}`（動名詞）, `{@nsubj}`（主語） |
-| `{#morph}` | 形態素性 | `{#past}`（過去形）, `{#plur}`（複数形） |
+| `{@tag_or_dep}` | 詳細タグまたは依存関係 | `{@VBG}`（動名詞）, `{@nsubj}`（主語） |
+| `{#morph}` | 形態素情報 | `{#past}`（過去形）, `{#plur}`（複数形） |
 | `{-pos}` | 否定品詞フィルタ | `{-verb}`（動詞でない） |
 | `-word` | 否定語一致 | `-the` |
 | <code>a&#124;b</code> | OR（選択肢） | <code>help&#124;assist</code> |
-| `+prefix` | 前方一致 | `+un` → un..., under..., until... |
+| `prefix+` | 前方一致 | `un+` → un..., under..., until... |
+| `+suffix` | 後方一致 | `+ness` → happiness, business |
 | `{}` または `-_` | ワイルドカード（ちょうど1語） | `[make] {} {noun}` |
 | `*` | ワイルドカード（0語以上） | `to * surprise` |
 | `_` | 名詞チャンクプレースホルダー | `[give] _ _` |
-| `_{COND}` | 型付き名詞チャンク（root トークンへの条件: 品詞・`%TYPE`・`[lemma]`・<code>[a&#124;b]</code>・`=N`） | `_{pron}`, `_{%PERSON}`, <code>_{[part&#124;role]}</code> |
-| `^` | セグメント先頭 | `^ however` |
+| `_{COND}` | 型付き名詞チャンク（root トークンへの条件：品詞・`%TYPE`・`[lemma]`・<code>[a&#124;b]</code>・`=N`） | `_{pron}`, `_{%PERSON}`, <code>_{[part&#124;role]}</code> |
+| `^` | 文の先頭 | `^ however` |
 | `%TYPE` | 固有表現検索 | `%PERSON`, `say %ORG` |

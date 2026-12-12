@@ -1,6 +1,6 @@
 # Advanced search query syntax
 
-This page describes the query syntax of TCSE's advanced search mode. All annotations are produced by [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`).
+This page describes the query syntax of advanced search. All transcripts are annotated with [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`).
 
 ## Notation
 
@@ -10,32 +10,32 @@ This page describes the query syntax of TCSE's advanced search mode. All annotat
 | Part-of-speech | `{POS}` | `{n}`, `{v}`, `{adj}` |
 | Surface + POS | `SURFACE{POS}` (no space) | `help{v}`, `help{-v}` |
 | Lemma + POS | `[LEMMA]{POS}` (no space) | `[help]{n}`, `[be]{v}` |
-| Negative POS | `{-POS}` | `help{-v}` (help that is NOT a verb) |
+| Negative POS | `{-POS}` | `help{-v}` (*help* that is not a verb) |
 | Dependency / Tag | `{@DEP}` | `{@nsubj}`, `{@auxpass}` |
 | Morphological feature | `{#MORPH}` | `{#past}`, `{#mod}` |
 | Named entity | `%ENTITY` | `%PERSON`, `%ORG`, `%GPE` |
 | Logical OR | <code>A&#124;B</code> | <code>[news&#124;paper&#124;article]</code> |
 | AND condition (negative) | `A&B` | `-word1&word2` |
-| Segment onset | `^` | `^ having {v}` |
+| Sentence onset | `^` | `^ having {v}` |
 | Negative match | `-WORD` | `-rid` |
-| Prefix match | `+PREFIX` | `+un {adj}` |
-| Literal surface form | `['SURFACE']` | `['s]` |
+| Prefix match | `PREFIX+` | `un+ {adj}` |
+| Suffix match | `+SUFFIX` | `+ness` |
 | Noun chunk placeholder | `_` | `[give] _ _` |
 | Typed noun chunk | `_{COND}` | `[give] _{pron} _` |
-| Wildcard (one word) | `-_` or `{}` | `to -_ surprise` |
+| Wildcard (one word) | `{}` or `-_` | `to {} surprise` |
 | Wildcard (zero or more words) | `*` | `to * surprise` |
 
-### Wildcards: `_` vs `-_` vs `*`
+### Wildcards: `_` vs `{}` vs `*`
 
 | Notation | Matches | Use case |
 | :--- | :--- | :--- |
 | `_` | Exactly one **noun chunk** (may span multiple words) | `[give] _ _` matches "give the students a chance" |
-| `-_` (or `{}`) | Exactly one **word** (any word) | `to -_ surprise` matches "to my surprise", "to our surprise" |
-| `*` | Zero or more words (greedy) | `to * surprise` matches "to his great surprise" |
+| `{}` (or `-_`) | Exactly one **word**, not punctuation | `to {} surprise` matches "to my surprise", "to our surprise" |
+| `*` | Any number of words, including none | `to * surprise` matches "to his great surprise" |
 
 ### Typed noun chunks: `_{COND}`
 
-Available since v13.1.0 (August 2026). A bare `_` matches any noun chunk; `_{COND}` additionally constrains the chunk by its **head (root) token**. The condition uses the same mini-language as `{...}` on ordinary tokens:
+A bare `_` matches any noun chunk; `_{COND}` additionally constrains the chunk by its **head (root) token**. The condition uses the same mini-language as `{...}` on ordinary tokens:
 
 | Query | Matches |
 | :--- | :--- |
@@ -43,22 +43,22 @@ Available since v13.1.0 (August 2026). A bare `_` matches any noun chunk; `_{CON
 | <code>_{noun&#124;propn}</code> | a chunk headed by a common or proper noun |
 | `_{-pron}` | the complement: any noun chunk **not** headed by a pronoun |
 | `_{@nsubj}` | a chunk whose head bears the `nsubj` dependency |
-| `_{%PERSON}` | a chunk headed by a PERSON entity (since v13.2.0) |
-| `_{[life]}` | a chunk whose root lemma is *life* (since v13.5.0) |
-| <code>_{[part&#124;role]}</code> | a chunk whose root lemma is *part* or *role* (since v13.6.0) |
+| `_{%PERSON}` | a chunk headed by a PERSON entity |
+| `_{[life]}` | a chunk whose root lemma is *life* |
+| <code>_{[part&#124;role]}</code> | a chunk whose root lemma is *part* or *role* |
 
-- One-letter aliases (`_{v}`, `_{n}`, `_{pr}`) work as elsewhere. Avoid `{a}`: on its own it resolves to *adverb*, but inside combined conditions (`|`, `&`) it resolves to *adjective*. Write `{adj}` or `{adv}` explicitly.
+- Short aliases (`_{v}`, `_{n}`, `_{pr}`) work as elsewhere. Avoid `{a}`: on its own it resolves to *adverb*, but inside combined conditions (`|`, `&`) it resolves to *adjective*. Write `{adj}` or `{adv}` explicitly.
 - Conditions can combine with `|` (or), `&` (and), and `-` (negation).
-- `_{X}` and `_{-X}` partition the matches of bare `_` exactly, so complements can be used for exhaustive classification.
-- Since v13.5.0, a chunk condition can require a specific **root lemma**: `_{[life]}` matches chunks headed by the lemma *life* (*a life*, *the lives we lead*). It composes with other conditions (`_{[life]&noun}`) and can be negated (`_{-[life]}`)—e.g., `[live]{verb} _{[life]}` retrieves cognate-object pairs directly. Since v13.6.0 the lemma condition also accepts alternatives: `_{[part|role]}` matches chunks headed by either lemma, and `_{-[part|role]}` matches chunks headed by neither.
-- Conditions of different kinds mix freely in a disjunction: `_{pron|%PERSON}` matches a chunk headed by a pronoun **or** belonging to a PERSON entity—a practical way to say "a human referent."
-- Named-entity types are accepted since v13.2.0 (August 2026): `_{%PERSON}` matches a chunk whose head token belongs to a PERSON entity; types can be combined with `|` (`_{%PERSON|%ORG}`); the complement `_{-%PERSON}` includes chunks headed by non-entity tokens. Unknown type names are rejected.
+- `_{X}` and `_{-X}` divide the noun chunks that bare `_` matches into two groups with no overlap. The totals count sentences or segments, so a row that contains both kinds of chunk is counted in both.
+- A chunk condition can require a specific **root lemma**: `_{[life]}` matches chunks headed by the lemma *life* (*a life*, *the lives we lead*). It composes with other conditions (`_{[life]&noun}`) and can be negated (`_{-[life]}`)—e.g., `[live]{verb} _{[life]}` retrieves cognate-object pairs directly. The lemma condition also accepts alternatives: `_{[part|role]}` matches chunks headed by either lemma, and `_{-[part|role]}` matches chunks headed by neither.
+- Conditions of different kinds mix freely in a disjunction: `_{pron|%PERSON}` matches a chunk headed by a pronoun **or** belonging to a PERSON entity, that is, a human referent.
+- Named-entity types are accepted: `_{%PERSON}` matches a chunk whose head token belongs to a PERSON entity; types can be combined with `|` (`_{%PERSON|%ORG}`); the complement `_{-%PERSON}` includes chunks headed by non-entity tokens. Unknown type names are rejected.
 
-Example: `[give|send|tell|show|offer] _{pron} _` retrieves double-object (ditransitive) instances whose recipient is a pronoun; replacing `_{pron}` with `_{-pron}` retrieves all the others.
+Example: `[give|send|tell|show|offer] _{pron} _` finds candidates for double-object (ditransitive) instances in this word order. Whether the recipient is a pronoun is judged by the root of the first noun chunk; replacing `_{pron}` with `_{-pron}` finds the candidates whose recipient is not a pronoun.
 
 ### Lemma echo: `:N` and `=N`
 
-Available since v13.3.0 (August 2026). A slot can *bind* the lemma of whatever it matches by adding `:N` inside its condition (`{verb:1}`, `[dream]{verb:1}`); a later noun-chunk condition can then *reference* that binding with `=N`, matching a chunk whose **root lemma is the same lemma**.
+A slot can *bind* the lemma of whatever it matches by adding `:N` inside its condition (`{verb:1}`, `[dream]{verb:1}`); a later noun-chunk condition can then *reference* that binding with `=N`, matching a chunk whose **root lemma is the same lemma**.
 
 | Query | Matches |
 | :--- | :--- |
@@ -67,12 +67,12 @@ Available since v13.3.0 (August 2026). A slot can *bind* the lemma of whatever i
 | `... _{=1&@dobj}` | the echo combines with other chunk conditions |
 
 - `:N` can be attached to ordinary token conditions (`{verb:1}`) and to lemma slots (`[dream]{verb:1}`).
-- Since v13.4.0, `=N` also works inside ordinary token conditions: `{adv:1} [and] {=1&adv}` retrieves reduplicative adverb pairs (*over and over*, *again and again*).
+- `=N` also works inside ordinary token conditions: `{adv:1} [and] {=1&adv}` retrieves reduplicative adverb pairs (*over and over*, *again and again*).
 - `=N` must refer to a slot bound **earlier in the query**. Unbound or forward references, binding the same `N` twice, and negated echoes (`-=N`) are rejected as query errors.
 
-## POS Tags
+## POS tags
 
-Common POS tags used in queries (case-insensitive). For the complete list of all POS tags, fine-grained tags, dependency labels, and morphological features, see [Linguistic Reference](linguistic-reference.md).
+The table lists common POS tags for queries; case does not matter. See [Linguistic reference](linguistic-reference.md) for all POS tags, fine-grained tags, dependency labels, and morphological features.
 
 | Tag | Meaning | Tag | Meaning |
 | :--- | :--- | :--- | :--- |
@@ -85,24 +85,23 @@ Common POS tags used in queries (case-insensitive). For the complete list of all
 
 Use `{pron}` or `{pr}` for the Universal POS category, and `{@PRP}` for the fine-grained Penn Treebank tag. These are different query conditions; `{prp}` is not a POS alias. Use `{cconj}` for coordinating conjunctions or `{sconj}` for subordinating conjunctions; `{conj}` is not a POS alias.
 
-## Morphological Features
+## Morphological features
 
-Use `{#feature}` to search by morphological properties (partial matching on the morph annotation):
-The full annotation (e.g., `Tense: Past`) contains a space and cannot be typed inside a query; the value alone is the official form (`{#past}`, `{#plur}`, `{#prog}`). Matching is case-insensitive and partial.
+Use `{#feature}` to search by morphological features. Write the value alone (`{#past}`, `{#plur}`, `{#prog}`): the full annotation, such as `Tense: Past`, contains a space and cannot be typed in a query. Matching is case-insensitive and partial.
 
 | Feature | Matches |
 | :--- | :--- |
 | `{#past}` | Past tense forms (`Tense: Past`) |
-| `{#mod}` | Modal verbs (`VerbType: Mod`) |
-| `{#ger}` | Gerund forms (`VerbForm: Ger`) |
+| `{#mod}` | Tokens marked `VerbType: Mod`: mostly contracted forms such as *'ll*, *ca* (*can't*), *wo* (*won't*), and *ought*, *shall*. *would*, *could*, *should*, *can*, and *will* are not marked; use `{@MD}` for all modal verbs |
+| `{#ger}` | `VerbForm: Ger`, which in this corpus marks only *being*. For *-ing* forms in general, use `{@VBG}` |
 | `{#plur}` | Plural nouns/pronouns (`Number: Plur`) |
 
 !!! note "Passive voice"
     spaCy's `en_core_web_lg` model does not annotate passive voice in the morphological features for English. Use dependency labels instead: `{@auxpass}` (passive auxiliary) or `{@nsubjpass}` (passive nominal subject).
 
-## Named Entity Search
+## Named entity search
 
-Use `%ENTITY` notation to search for named entities. See [Named Entity Search](named-entity-search.md) for the full list of 18 entity types.
+Use `%ENTITY` notation to search for named entities. See [Search for named entities](named-entity-search.md) for the full list of 18 entity types.
 
 | Example | Matches |
 | :--- | :--- |
@@ -120,8 +119,8 @@ TCSE's corpus is tokenized by spaCy, which splits contractions into separate tok
 | `I'm going` | `I 'm going` | *I'm going to ...* |
 | `don't` | `do n't` | *don't, Don't* |
 | `let's` | `let 's` | *let's, Let's* |
-| `Tom's fine` | `Tom 's fine` | *Tom's fine* |
-| `can't [be]` | `ca n't [be]` | *can't be, can't have been* |
+| `John's` | `John 's` | *John's* |
+| `can't [be]` | `ca n't [be]` | *can't be* |
 
 To search for **all forms** of a verb including contractions, use lemma notation:
 
@@ -132,35 +131,35 @@ To search for **all forms** of a verb including contractions, use lemma notation
 | `I [have]` | *I have, I've, I had* |
 | `I [will]` | *I will, I'll* |
 
-To disambiguate *'s* (which can be *be*, *have*, or possessive), add a POS filter:
+*'s* can be *be*, *have*, or the possessive marker. Add a POS condition to tell them apart:
 
 | Input | Matches |
 | :--- | :--- |
 | `it's` | all uses of *it's* |
-| `it ['s]{aux}` | *it's* = *it is* (be) |
-| `it ['s]{part}` | *its* possessive (*it's* rarely used this way) |
-| `Tom [be]` | *Tom is, Tom's* (be), *Tom was* |
+| `it 's{aux}` | *it's* as *it is* or *it has* |
+| `'s{part}` | the possessive marker (*Tom's book*) |
+| `it [be]` | *it is, it's* (is), *it was* |
 
 !!! note "Already-split input"
     If you already type the contraction with a space (e.g., `I 'm`), TCSE will not double-split it. Both `I'm` and `I 'm` produce the same results.
 
 ## Examples
 
-| Example | Possible Matches |
+| Example | Possible matches |
 | :--- | :--- |
 | `[excite]` | *excite, excites, excited, exciting* |
-| `{n}` | nouns of any kind (except for pronouns) |
+| `{n}` | common nouns (not proper nouns or pronouns) |
 | `{v}` | verbs of any kind |
 | `to * surprise` | *to our surprise, to his surprise,* etc. |
 | <code>[read] {dt} [news&#124;paper&#124;article]</code> | *they read these articles, reading the paper,* etc. |
 | `^ having {v}` | *Having started the process, Having said that,* etc. |
 | `[help]{n}` | an aunt offered financial *help*, we called people for *help*, etc. |
-| `[help]{v} {p} {v}` | *helped us build*, *help you keep* away, etc. |
+| `[help]{v} {pr} {v}` | *helped us build*, *help you keep* away, etc. |
 | `[get] -rid of` | *get outside of, get ahead of, got tired of,* etc. |
 | `help{-v}` | *help* as a noun (not a verb) |
-| `+un {adj}` | words starting with "un" followed by an adjective |
+| `un+ {adj}` | a word beginning with *un* (other than *un* itself) followed by an adjective |
+| `+ness` | words ending in *ness* (*happiness*, *business*) |
 | `[give] _ _` | ditransitive "give" with two noun chunks |
-| `['s]` | the literal surface form "'s" |
 | `%PERSON said` | sentences where a named person said something |
 | `{@auxpass}` | passive auxiliary verbs (*was* built, *been* given) |
 | `{@nsubj} [be]` | nominal subjects followed by forms of "be" |

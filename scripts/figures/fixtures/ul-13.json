@@ -1,0 +1,19 @@
+{
+ "section": "using-tcse-for-language-learning-and-education",
+ "image": "13",
+ "kind": "page",
+ "page": {
+  "path": "/construction",
+  "steps": [
+   {
+    "wait": "#const-descriptions .const-item"
+   }
+  ],
+  "clip": [
+   "#category_filter",
+   "#const-descriptions"
+  ],
+  "height": 560,
+  "width": 1100
+ }
+}

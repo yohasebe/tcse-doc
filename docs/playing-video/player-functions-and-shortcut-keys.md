@@ -1,18 +1,19 @@
 # Player functions and shortcut keys
 
-TCSE's video player supports keyboard shortcuts for efficient navigation and control.
+The video controller is at the bottom right of the video window. Most buttons also have a shortcut key.
 
-**Player buttons and keyboard shortcuts**
-
-| Function | Shortcut Keys | Description |
+| Button | Shortcut keys | Function |
 | :--- | :--- | :--- |
-| RANDOM | — | Play a randomly selected talk |
-| PLAY / PAUSE | `SPACE`, `K`, `P`, `PAGEDOWN` | Play or pause the video |
-| REPEAT | `R`, `O`, `PAGEUP` | Replay the current segment |
-| STUDY MODE | `A` | Auto-pause after each segment |
-| TRANSLATION | `T` | Show or hide translation |
-| LISTENING MODE | `/` | Show or hide transcript text |
-| TALK INFO | `I` | Show information about the talk |
-| FONT S / M / L | `S`, `M`, `L` | Change font size (small, medium, large) |
-| FULLSCREEN | `ESC`, `E`, `B` | Toggle fullscreen and normal viewing modes |
-| GO TO TOP | — | Scroll to top of page |
+| Help (question mark) | — | Open this page |
+| Random (crossed arrows) | — | Play a randomly selected talk that has a video |
+| Play / Pause | `SPACE`, `K`, `P`, `PAGEDOWN` | Play or pause the video |
+| Repeat (circular arrow) | `R`, `O`, `PAGEUP` | Go back one segment and play it again (after a pause at the end of a segment, the segment you just heard) |
+| Pause after each segment (hourglass) | `A` | Pause the video at the end of each segment |
+| Translation (globe) | `T` | Show or hide the translation (shown only when a **Translation** language is chosen) |
+| Listening mode (crossed-out eye) | `/` | Hide or show the transcript and the talk information |
+| Talk information (i) | `I` | Pause the video and scroll up to the talk information |
+| S / M / L | `S`, `M`, `L` | Change the size of the transcript text |
+| Fullscreen (arrows) | `ESC`, `E`, `B` | Switch between the normal view and the fullscreen view |
+| Go to top (up arrow) | — | Scroll to the top of the window |
+
+In the fullscreen view, the listening mode and talk information buttons are hidden.

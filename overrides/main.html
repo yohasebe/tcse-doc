@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    // The table of contents on the right is hidden unless the reader has chosen to show it.
+    var tocShown = false;
+    try { tocShown = localStorage.getItem("tcse-toc") === "shown"; } catch (e) {}
+    if (!tocShown) document.documentElement.classList.add("tcse-toc-hidden");
+  </script>
+{% endblock %}
+
+{% macro pager(position) %}
+  {% if page.previous_page or page.next_page %}
+    <nav class="tcse-pager tcse-pager--{{ position }}" aria-label="{{ '前後のページ' if config.theme.language == 'ja' else 'Previous and next pages' }}">
+      {% if page.previous_page %}
+        <a href="{{ page.previous_page.url | url }}" class="tcse-pager__link tcse-pager__link--prev" rel="prev">
+          <span class="tcse-pager__arrow" aria-hidden="true">←</span>
+          <span class="tcse-pager__text">
+            <span class="tcse-pager__direction">{{ lang.t("footer.previous") }}</span>
+            <span class="tcse-pager__title">{{ page.previous_page.title }}</span>
+          </span>
+        </a>
+      {% endif %}
+      {% if page.next_page %}
+        <a href="{{ page.next_page.url | url }}" class="tcse-pager__link tcse-pager__link--next" rel="next">
+          <span class="tcse-pager__text">
+            <span class="tcse-pager__direction">{{ lang.t("footer.next") }}</span>
+            <span class="tcse-pager__title">{{ page.next_page.title }}</span>
+          </span>
+          <span class="tcse-pager__arrow" aria-hidden="true">→</span>
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endmacro %}
+
+{% block content %}
+  {{ pager("top") }}
+  {{ super() }}
+  {{ pager("bottom") }}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script>
+    document.querySelectorAll(".tcse-toc-toggle").forEach(function (button) {
+      var root = document.documentElement;
+      var sync = function () { button.setAttribute("aria-pressed", String(!root.classList.contains("tcse-toc-hidden"))); };
+      sync();
+      button.addEventListener("click", function () {
+        var hidden = root.classList.toggle("tcse-toc-hidden");
+        sync();
+        try { localStorage.setItem("tcse-toc", hidden ? "hidden" : "shown"); } catch (e) {}
+      });
+    });
+  </script>
+{% endblock %}

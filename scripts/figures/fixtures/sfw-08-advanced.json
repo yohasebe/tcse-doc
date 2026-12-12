@@ -1,0 +1,37 @@
+{
+ "section": "searching-for-words",
+ "image": "08",
+ "query": "[help] _ {v}",
+ "total": 214,
+ "talks": 187,
+ "rowsShown": 6,
+ "form": {
+  "advanced": true
+ },
+ "rows": [
+  {
+   "en": "Good teachers [[help]] [[their]] [[students]] [[find]] their own questions."
+  },
+  {
+   "en": "Maps [[help]] [[us]] [[see]] patterns that are hard to notice on the ground."
+  },
+  {
+   "en": "We wanted to [[help]] [[small]] [[farmers]] [[sell]] directly to their neighbors."
+  },
+  {
+   "en": "Simple tools can [[help]] [[people]] [[save]] water at home."
+  },
+  {
+   "en": "Her notes [[help]] [[the]] [[team]] [[remember]] what they decided."
+  },
+  {
+   "en": "Can music [[help]] [[patients]] [[recover]] faster after surgery?"
+  },
+  {
+   "en": "These questions [[help]] [[you]] [[think]] about the problem in a new way."
+  },
+  {
+   "en": "The new library will [[help]] [[local]] [[children]] [[read]] more books."
+  }
+ ]
+}

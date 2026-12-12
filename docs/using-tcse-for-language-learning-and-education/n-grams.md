@@ -1,62 +1,39 @@
 # N-grams
 
-You can look at n-grams of words in TED Talks. Click on the **Collocation** button on the main page to switch to Collocation mode.
+To look at n-grams in TED Talks, click **Collocation** under **Mode** to switch to Collocation mode, type a word, and click **SEARCH**. The **Network** tab usually opens first (the **2-gram** tab opens when there are too few words for a graph); click **2-gram** or another n-gram tab to see the tables described here.
 
-![Collocation mode on the main page](images/06.png){ width="600" }
+![Collocation button under Mode](images/06.png)
 
-An n-gram is a sequence of *n* consecutive items. Looking at the frequencies of n-grams tells you which sequences are well established in the language and which are not. In these tabs an item is a chunk rather than a word; the next section says what that changes.
+An n-gram is a sequence of *n* consecutive items. Their frequencies show which sequences are common in TED Talks.
 
 ## N-gram tabs
 
-TCSE offers four n-gram sizes:
+There are four n-gram tabs, **1-gram** to **4-gram**. Here *n* counts **items, not words**. A named entity (*the united states*, *new york*) and a group of nouns inside a longer noun phrase (*immune system*) each count as one item, so a 1-gram can be several words long. Other words are counted one by one, and articles inside a noun phrase are left out. See [Multi-word items](#multi-word-items) below.
 
-- **1-gram**: Frequencies of single items
-- **2-gram**: Sequences of two items (bigrams)
-- **3-gram**: Sequences of three items (trigrams)
-- **4-gram**: Sequences of four items
+The results for *wait* on the **2-gram** tab:
 
-Here *n* counts **items, not words**. A noun phrase chunk counts as one item, so a 1-gram can be several words long — *the united states* and *new york* both appear in the 1-gram table. This is why some rows in the results are wider than *n* words; see [Chunk-based n-grams](#chunk-based-n-grams) below.
+![2-gram results for wait](images/07.png)
 
-The **Colloc** and **Network** tabs use a separate word-level series in which every item is a single word. Because the two series count different units, the frequency of the same string can differ between them.
+Each row shows the n-gram, the part of speech of the search word (**Target POS**), the frequency (**Freq**), and the number of talks it occurs in (**Talks**). Rows are ordered by the number of talks, then by frequency, and up to 500 are shown. **ALL** lists n-grams that occur in two or more talks; **#1**, **#2**, and so on list those that occur in three or more. Click a row to search for its examples in the transcripts.
 
-Here is a sample output returned in response to the search key *wait*:
+The **Colloc** and **Network** tabs use a separate series in which every item is a single word. Because the two series count different units, the same string can have different frequencies in them.
 
-![Results (partial)](images/07.png)
+## Position of the search word
 
-## Position filter buttons
+Above the table is a list of positions: **ALL** shows n-grams with the search word in any position, **#1** only those where it comes first, **#2** only those where it comes second, and so on. Click a line to switch.
 
-When n-gram results are displayed, you will see a set of filter buttons above the results table:
+![2-gram results with wait in the first position](images/14.png)
 
-- **n-gram ALL**: Shows all n-grams containing the search term in any position (default)
-- **n-gram #1**: Shows only n-grams where the search term appears in position 1
-- **n-gram #2**: Shows only n-grams where the search term appears in position 2
-- (and so on, up to #n)
+## Multi-word items
 
-For example, when searching for *wait* in 2-gram mode, clicking **#1** shows n-grams where *wait* comes first (e.g., *wait for*, *wait until*), while **#2** shows n-grams where *wait* comes second (e.g., *can't wait*, *please wait*).
+Cells with a **light blue background** are items of more than one word: named entities and groups of nouns inside a longer noun phrase. Other cells are single words. The 1-gram results for *system*:
 
-![Position filter buttons and n-gram results](images/14.png)
+![1-gram results for system, with chunks in light blue](images/08.png)
 
-## Chunk-based n-grams
+## Named entities
 
-In the results table, some rows are displayed with a **light blue background**. These represent **noun phrase chunks** — multi-word units that function as a single grammatical unit (e.g., *immune system*, *solar system*). Rows without the light blue background are simple word-level n-grams.
+The tables also contain n-grams in which a named entity is replaced by its type, such as *wait %TIME* in the results for *wait*. They show how a word combines with types of entities rather than with particular names. To search for them directly, enter a type such as `%PERSON` or `%GPE`.
 
-![Chunk-based n-grams highlighted in light blue](images/08.png)
+## Collocation analysis and network
 
-This chunk-based analysis helps you identify meaningful multi-word expressions beyond simple word sequences. Click on any row to search for its instances in the transcript corpus.
-
-## NER-enhanced n-grams
-
-When you search for a named entity type (e.g., `%PERSON`, `%GPE`, `%ORG`), the n-gram tables display results where actual named entities are replaced with their type labels. For example, searching `%PERSON` in 2-gram mode might show entries like `%PERSON said` or `thank %PERSON`, revealing how different entity types interact with surrounding linguistic structures regardless of the specific entity name.
-
-## Collocation analysis
-
-The **Colloc 2** and **Colloc 3** tabs provide collocation analysis for your search term, with results grouped by lemma for accurate association measures. See [Collocation analysis](collocation-analysis.md) for details.
-
-## Collocation network
-
-The **Network** tab provides an interactive force-directed graph visualization of collocational relationships. See [Collocation Network](collocation-network.md) for details.
-
-!!! tip "Tips"
-    - Click on any n-gram in the results to search for its instances in the transcript corpus
-    - N-gram frequencies reflect actual usage patterns in TED Talks
-    - The Colloc and Network tabs use lemma-based aggregation to combine inflected forms
+The **Colloc 2** and **Colloc 3** tabs list collocations of the search word grouped by lemma; see [Collocation analysis](collocation-analysis.md). The **Network** tab draws them as a graph; see [Collocation network](collocation-network.md).

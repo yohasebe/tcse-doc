@@ -1,57 +1,43 @@
 # Find basic information about a talk
 
-In search results, click the **talk ID number** to open the talk information modal. (In talk search results, clicking the speaker name or title also opens the modal.)
+Click the talk ID in a result row to open the talk information panel. The segment number and the time in a result row also open it, and so do the speaker name and the title in the results of a talk information search and in the list of all talks.
 
-![Where to click](images/01.png)
+![The talk ID](images/01.svg)
 
-![Talk information modal](images/02.png)
+![The talk information panel](images/02.png)
 
-The talk information modal includes:
+*Example data for illustration, not taken from the corpus.*
 
-- Talk title (English and translation if available)
-- **Watch this talk on TCSE** link
-- Thumbnail image
-- **Recorded on** date
-- **Event** name (e.g. TEDWomen 2017)
-- **Number of elements** (tokens)
-- **Number of segments**
-- **Number of sentences**
-- **Duration** (min:sec)
-- **Words per minute** with speed indicator (very slow / slow / moderate / fast / very fast)
-- **Readability (FK)** Flesch-Kincaid score with difficulty indicator
-- **Vocabulary (CEFR)** distribution bar (A1–C2)
-- **Syntax Profile**: NP complexity, passive voice ratio, relative clauses ratio, subordination ratio
-- **Video Type** (e.g. TED Stage Talk, TED-Ed Original)
-- **Official TED page** link
-- **Speaker information from Wikipedia** (when available): name, date of birth, sex or gender, country of citizenship, occupation, description
-- **Synopsis**: talk description in English and translation (if available)
+The panel shows:
 
-## Vocabulary profile (CEFR)
+- The title, with its translation if a translation language is selected
+- **Watch this talk on TCSE**, which opens the video page
+- **Recorded on** and **Event**
+- **Number of elements** (tokens, including punctuation), **Number of segments**, and **Number of sentences**
+- **Duration**
+- **Words per minute**, with a label from *very slow* to *very fast*
+- **Readability (FK)**, the Flesch reading-ease score, with a label from *very easy* to *very difficult*
+- **Vocabulary (CEFR)** and **Syntax Profile** (see below)
+- **Video Type**
+- A link to the talk's official page on TED
+- Information about the speaker from Wikipedia, where available
+- **Synopsis**: the talk's description, with its translation if available
 
-The **Vocabulary (CEFR)** row shows a color-coded bar representing the distribution of vocabulary across six CEFR levels (Common European Framework of Reference for Languages):
+The two labels place the talk among all talks in the corpus: each label covers one fifth of the talks.
 
-| Level | Color | Description |
-| :--- | :--- | :--- |
-| **A1** | Green | Beginner — most basic vocabulary |
-| **A2** | Light green | Elementary |
-| **B1** | Yellow | Intermediate |
-| **B2** | Orange | Upper intermediate |
-| **C1** | Red | Advanced |
-| **C2** | Purple | Proficiency — most sophisticated vocabulary |
+## Vocabulary (CEFR)
 
-The width of each colored segment is proportional to the percentage of tokens at that level. Hover over any segment to see the exact percentage, token count, and type count (e.g., "B1: 25.3% (520 tokens / 180 types)").
+The bar shows how the tokens of the talk are distributed over the six CEFR levels, from A1 (green) through A2, B1, B2, and C1 to C2 (purple). The width of each part is the share of tokens at that level. Hover over a part to see its percentage and its numbers of tokens and types.
 
-A talk with a wider green/light-green area uses simpler vocabulary, while a talk with more orange/red/purple uses more advanced vocabulary. This helps learners choose talks appropriate for their level and helps educators assess text difficulty.
+Tokens without a CEFR level, such as names, numbers, and punctuation, are counted in the total but have no color, so the bar does not reach the right end.
 
-## Syntax profile
+## Syntax Profile
 
-The **Syntax Profile** row provides four metrics that characterize the syntactic complexity of the talk:
-
-| Metric | Description |
+| Measure | What it shows |
 | :--- | :--- |
-| **NP complexity** | Average number of words per noun phrase chunk. Higher values indicate more complex noun phrases with more modifiers. |
-| **Passive voice** | Percentage of clauses using passive constructions. Academic and formal talks tend to have higher passive rates. |
-| **Relative clauses** | Percentage of clauses that are relative clauses (e.g., "the person *who spoke*"). Higher values indicate more complex sentence embedding. |
-| **Subordination** | Percentage of clauses that are subordinate clauses (e.g., "*because* ...", "*although* ..."). Higher values indicate more complex sentence structures. |
+| **NP complexity** | The average length of noun chunks, in words |
+| **Passive voice** | The share of sentences with a passive subject |
+| **Relative clauses** | The share of sentences with a relative clause |
+| **Subordination** | The share of sentences with a subordinate clause: an adverbial clause, a clausal complement, a clausal modifier of a noun, or a relative clause |
 
-These metrics, together with the readability score and the CEFR vocabulary profile, summarize the linguistic complexity of a talk.
+The three shares count sentences, not clauses: a sentence with two relative clauses counts once.

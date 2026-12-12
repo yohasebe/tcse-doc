@@ -1,0 +1,84 @@
+{
+ "section": "obtaining-information-about-talks",
+ "kind": "transcript",
+ "rows": [
+  {
+   "time": "00:12",
+   "en": "As a child, I watched my grandmother keep a notebook.",
+   "tr": "子どものころ、祖母はノートをつけていました。"
+  },
+  {
+   "time": "00:17",
+   "en": "{{And}} every morning, she wrote down the [[weather]].",
+   "tr": "そして毎朝、その日の天気を書き留めていました。"
+  },
+  {
+   "time": "00:21",
+   "en": "How much [[rain]] fell, when the first [[frost]] came,",
+   "tr": "どれだけ雨が降ったか、いつ初霜が降りたか、"
+  },
+  {
+   "time": "00:25",
+   "en": "and how tall the [[wheat]] was by the end of June.",
+   "tr": "6月の終わりに麦がどれくらい伸びたか。"
+  },
+  {
+   "time": "00:30",
+   "en": "{{Now}}, I didn't think much of it at the time.",
+   "tr": "当時は特に気にも留めませんでした。"
+  },
+  {
+   "time": "00:34",
+   "en": "{{But}} years later, I took over the [[field]] myself,",
+   "tr": "でも何年もたって、私自身がその畑を継ぎました。"
+  },
+  {
+   "time": "00:39",
+   "en": "and I started keeping my own [[record]]s.",
+   "tr": "そして自分でも記録をつけ始めました。"
+  },
+  {
+   "time": "00:43",
+   "en": "{{So}} what can ten years of notes tell us?",
+   "tr": "では、10年分の記録から何が分かるでしょうか。"
+  },
+  {
+   "time": "00:49",
+   "en": "{{Well}}, it turns out, quite a lot.",
+   "tr": "実は、かなりたくさんのことが分かるのです。"
+  },
+  {
+   "time": "00:52",
+   "en": "The [[soil]] holds less water than it used to.",
+   "tr": "土は以前ほど水を保たなくなっています。"
+  },
+  {
+   "time": "00:56",
+   "en": "The [[harvest]] comes about nine days earlier.",
+   "tr": "収穫は9日ほど早くなりました。"
+  },
+  {
+   "time": "01:01",
+   "en": "{{And}} the dry weeks in summer are getting longer.",
+   "tr": "そして夏の乾いた週は長くなっています。"
+  },
+  {
+   "time": "01:06",
+   "en": "{{You know}}, none of this is dramatic on its own.",
+   "tr": "どれも、それだけでは大きな変化ではありません。"
+  },
+  {
+   "time": "01:10",
+   "en": "{{But}} put together, the pattern is hard to miss.",
+   "tr": "でもまとめてみると、その傾向は見逃しようがありません。"
+  }
+ ],
+ "speaker": "Lena Marlow",
+ "title": "What a single field can teach us about climate change",
+ "tr_title": "レナ・マーロウ: 1枚の畑が気候変動について教えてくれること",
+ "desc": "A farmer turned researcher walks through ten years of soil, rain, and harvest records from one field, and shows how small local measurements add up to a clear picture of climate change.",
+ "tr_desc": "農家から研究者になった話し手が、1枚の畑の10年分の土、雨、収穫の記録をたどり、小さな地域の測定が気候変動のはっきりした姿につながることを示します。",
+ "image": "07",
+ "matched": 8,
+ "rowsShown": 12
+}

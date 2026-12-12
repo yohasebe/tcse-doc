@@ -1,0 +1,67 @@
+{
+ "section": "searching-for-words",
+ "image": "06",
+ "query": "大切",
+ "total": 1287,
+ "talks": 812,
+ "rowsShown": 5,
+ "lang": {
+  "code": "ja",
+  "name": "Japanese"
+ },
+ "form": {
+  "translation": "3",
+  "target": "tr",
+  "enOnly": false
+ },
+ "rows": [
+  {
+   "en": "It is important to check the data before you draw any conclusions.",
+   "prev": " We started with a simple plan.",
+   "next": " That changed how we worked.",
+   "tr": "結論を出す前にデータを確かめることが大切です"
+  },
+  {
+   "en": "Sleep is one of the most important things we can do for our memory.",
+   "prev": " Let me give you one example.",
+   "next": " Here is what we found.",
+   "tr": "睡眠は記憶のためにできる最も大切なことの一つです"
+  },
+  {
+   "en": "Small habits are important because they add up over many years.",
+   "prev": " Nobody expected the result.",
+   "next": " Let me give you one example.",
+   "tr": "小さな習慣が大切なのは 長い年月で積み重なるからです"
+  },
+  {
+   "en": "Listening is just as important as speaking when you learn a new language.",
+   "prev": " That changed how we worked.",
+   "next": " Think about the last time this happened to you.",
+   "tr": "新しい言語を学ぶときは 話すことと同じくらい聞くことが大切です"
+  },
+  {
+   "en": "Water is important for every living thing on this planet, from the smallest cell to the largest forest.",
+   "prev": " So we tried again.",
+   "next": " And then something surprising happened.",
+   "tr": "水はこの惑星のあらゆる生き物にとって大切です 小さな細胞から大きな森まで"
+  },
+  {
+   "en": "I think it's important that we keep asking simple questions.",
+   "prev": " The numbers told a different story.",
+   "next": " So we tried again.",
+   "tr": "単純な問いを問い続けることが大切だと思います"
+  },
+  {
+   "en": "The most important lesson I learned that year came from a mistake.",
+   "prev": " Think about the last time this happened to you.",
+   "next": " Most people never notice this.",
+   "tr": "その年に学んだ一番大切な教訓は ある失敗から得たものでした"
+  },
+  {
+   "en": "Trust is important, but it takes time to build.",
+   "prev": " It took us a while to see it.",
+   "next": " Nobody expected the result.",
+   "tr": "信頼は大切ですが 築くには時間がかかります"
+  }
+ ]
+}

@@ -1,15 +1,19 @@
 # Show translation
 
-1. Input a search string
-2. Choose a **Translation** language from the dropdown
+Translations are shown in the list view. In KWIC view, click **List** first.
+
+1. Type a word or phrase in the search box
+2. Choose a language from **Translation**
 3. Make sure **Search Target** is set to **English Transcript**
-4. Uncheck **Include English only talks** to limit results to talks that have been translated in your chosen language
-5. Click on **SEARCH**
+4. Uncheck **Include English-only Talks** to see only talks that have a translation in that language
+5. Click **SEARCH**
 
-![Input Panel](images/01.png)
+![Settings for showing translations](images/01.svg)
 
-![Sample Results](images/02.png)
+![Results with translations](images/02.png)
 
-The translated text will appear alongside each English search result.
+*Example data for illustration, not taken from the corpus.*
 
-TCSE supports translations in **34 languages**. See the [FAQ](../faq.md#what-are-the-criteria-of-translation-language-choice) for the full list. Note that not all talks have translations in every language — the number of available talks varies by language.
+In the list view, the translation of each segment appears to the right of the English text. When **Include English-only Talks** is checked, results also come from talks that have no translation in the chosen language; their translation column is empty.
+
+When there is no saved setting, **Translation** starts with your browser's language if TCSE has translations in it. TCSE has translations in 34 languages ([list](../faq.md#what-are-the-criteria-of-translation-language-choice)). Not every talk is translated into every language, so the number of talks differs from language to language.

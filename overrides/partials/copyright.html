@@ -1,0 +1,17 @@
+{#-
+  Footer: the developer of TCSE and this documentation
+-#}
+<div class="md-copyright">
+  <div class="md-copyright__highlight">
+    © 2015–{{ build_date_utc.year }}
+    <a href="{{ config.extra.author_url }}" target="_blank" rel="noopener">{{ config.site_author }}</a>
+  </div>
+  {% if not config.extra.generator == false %}
+    <div>
+      Made with
+      <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+        Material for MkDocs
+      </a>
+    </div>
+  {% endif %}
+</div>

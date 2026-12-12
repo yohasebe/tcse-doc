@@ -1,0 +1,37 @@
+{
+ "section": "searching-for-words",
+ "image": "12",
+ "query": "%PERSON said",
+ "total": 1394,
+ "talks": 903,
+ "rowsShown": 6,
+ "form": {
+  "advanced": true
+ },
+ "rows": [
+  {
+   "en": "And then [[Maria]] [[said]], \"Let's try it one more time.\""
+  },
+  {
+   "en": "[[Kenji]] [[said]] the bridge would be finished by spring."
+  },
+  {
+   "en": "When I asked about the plan, [[Amara]] [[said]] nothing for a long time."
+  },
+  {
+   "en": "[[Tom]] [[said]] that the hardest part was starting."
+  },
+  {
+   "en": "As [[Lena]] [[said]], the numbers alone do not tell the whole story."
+  },
+  {
+   "en": "My grandmother [[Rosa]] [[said]] you should always plant more than you need."
+  },
+  {
+   "en": "Later, [[Daniel]] [[said]] he had known the answer all along."
+  },
+  {
+   "en": "[[Priya]] [[said]] the test results surprised everyone in the lab."
+  }
+ ]
+}

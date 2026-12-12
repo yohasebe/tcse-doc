@@ -1,11 +1,11 @@
 # Check location of a segment
 
-Each search result row displays position information for the segment on its left side:
+Each result row shows where the segment is in its talk.
 
-![Segment location info](images/08.png)
+![Location information in a result row](images/08.svg)
 
-- **Talk ID** (e.g. `172109`): the unique identifier of the talk
-- **Relative position** (e.g. `[0.65]`): position within the talk (0 = beginning, 1 = end)
-- **Total duration** (e.g. `[11:53]`): total playing time of the talk
-- **Segment number** (e.g. `82`): the segment's sequential number within the talk
-- **Time** (e.g. `08:01`): the start time of the segment
+1. **Talk ID**: the number of the talk. Click it to open the [talk information panel](find-basic-information-about-a-talk.md).
+2. **Segment number and relative position**: the upper number is the segment's position in the talk, counted from the start. The lower number is the segment number divided by the total number of segments in the talk, truncated to two decimal places; the last segment is 1.
+3. **Time and duration**: the upper value is the time at which the segment starts. The lower value is the length of the whole talk.
+
+Clicking the segment number or the time also opens the talk information panel.

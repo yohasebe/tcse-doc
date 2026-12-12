@@ -13,9 +13,11 @@ theme:
   features:
     - navigation.sections
     - navigation.expand
-    - navigation.footer
     - search.highlight
     - content.tabs
+
+extra:
+  author_url: https://yohasebe.com
 
 extra_css:
   - stylesheets/custom.css
@@ -32,6 +34,7 @@ plugins:
         - locale: ja
           name: 日本語
           build: true
+          site_author: 長谷部陽一郎
           nav:
             - ホーム: index.md
             - はじめの一歩: getting-started.md
@@ -40,17 +43,17 @@ plugins:
             - 語句の検索:
               - トランスクリプトを検索: searching-for-words/search-for-words-in-ted-transcripts.md
               - 対訳を表示: searching-for-words/show-translation.md
-              - 翻訳テキストで検索: searching-for-words/search-in-translation.md
+              - 対訳テキストで検索: searching-for-words/search-in-translation.md
               - アドバンスト・サーチ: searching-for-words/search-in-advanced-mode.md
-              - 検索クエリ構文: searching-for-words/advanced-search-query-syntax.md
+              - アドバンスト・サーチのクエリ構文: searching-for-words/advanced-search-query-syntax.md
               - KWIC コンコーダンス: searching-for-words/kwic-concordance-view.md
-              - 固有表現検索: searching-for-words/named-entity-search.md
+              - 固有表現を検索: searching-for-words/named-entity-search.md
               - 言語アノテーション リファレンス: searching-for-words/linguistic-reference.md
-              - ビデオタイプフィルタ: searching-for-words/video-type-filter.md
-              - 検索結果のエクスポート: searching-for-words/export-search-results.md
+              - 動画タイプで絞り込む: searching-for-words/video-type-filter.md
+              - 検索結果をエクスポート: searching-for-words/export-search-results.md
             - トークの検索:
               - トーク情報で検索: finding-talks/search-in-talk-information.md
-              - 対訳とトーク情報検索: finding-talks/search-in-talk-information-in-translated-language.md
+              - 対訳を使ってトークを探す: finding-talks/search-in-talk-information-in-translated-language.md
               - 全トーク一覧: finding-talks/list-all-available-talks.md
               - 類似トピックのトーク: finding-talks/find-talks-of-similar-topics.md
             - トーク情報の取得:
@@ -59,25 +62,25 @@ plugins:
               - 全文表示: obtaining-information-about-talks/show-transcripts-in-full-length.md
               - セグメント位置: obtaining-information-about-talks/check-location-of-a-segment.md
               - 拡張セグメント: obtaining-information-about-talks/switch-to-expanded-segment-mode.md
-              - 統語情報: obtaining-information-about-talks/check-syntactic-information.md
-              - 翻訳の表示: obtaining-information-about-talks/show-translation-of-transcripts.md
-              - テキストハイライト: obtaining-information-about-talks/text-highlight.md
+              - 構文情報: obtaining-information-about-talks/check-syntactic-information.md
+              - トランスクリプトの対訳: obtaining-information-about-talks/show-translation-of-transcripts.md
+              - キーワードなどのハイライト: obtaining-information-about-talks/text-highlight.md
             - ビデオ再生:
               - セグメントを再生: playing-video/play-a-segment-of-a-talk.md
-              - 翻訳を表示: playing-video/show-translation-on-video.md
-              - フルスクリーン: playing-video/switch-to-fullscreen.md
+              - 動画で対訳を表示: playing-video/show-translation-on-video.md
+              - 全画面表示: playing-video/switch-to-fullscreen.md
               - ランダム再生: playing-video/play-a-randomly-selected-talk.md
               - ショートカットキー: playing-video/player-functions-and-shortcut-keys.md
-              - セグメント後に一時停止: playing-video/pause-video-after-segment.md
+              - セグメントごとに一時停止: playing-video/pause-video-after-segment.md
               - 10秒前から再生: playing-video/start-video-earlier.md
-              - 同期の微調整: playing-video/fine-tune-sync.md
-              - フォントサイズ変更: playing-video/change-fontsize.md
+              - ずれを直す: playing-video/fine-tune-sync.md
+              - 文字の大きさ: playing-video/change-fontsize.md
             - 語学学習・教育:
-              - セグメントURL: using-tcse-for-language-learning-and-education/get-unique-url-of-a-segment.md
+              - セグメントの URL: using-tcse-for-language-learning-and-education/get-unique-url-of-a-segment.md
               - 再生速度: using-tcse-for-language-learning-and-education/change-play-speed.md
               - 一時停止して確認: using-tcse-for-language-learning-and-education/using-pause-and-check.md
-              - Nグラム: using-tcse-for-language-learning-and-education/n-grams.md
-              - 構文・熟語: using-tcse-for-language-learning-and-education/constructions.md
+              - N グラム: using-tcse-for-language-learning-and-education/n-grams.md
+              - 熟語・構文: using-tcse-for-language-learning-and-education/constructions.md
               - コロケーション分析: using-tcse-for-language-learning-and-education/collocation-analysis.md
               - コロケーション・ネットワーク: using-tcse-for-language-learning-and-education/collocation-network.md
 
@@ -86,23 +89,23 @@ nav:
   - Getting started: getting-started.md
   - FAQ: faq.md
   - Changelog: changelog.md
-  - Searching for Words:
+  - Searching for words:
     - Search in transcripts: searching-for-words/search-for-words-in-ted-transcripts.md
     - Show translation: searching-for-words/show-translation.md
     - Search in translation: searching-for-words/search-in-translation.md
     - Search in advanced mode: searching-for-words/search-in-advanced-mode.md
     - Advanced search query syntax: searching-for-words/advanced-search-query-syntax.md
     - KWIC concordance view: searching-for-words/kwic-concordance-view.md
-    - Named entity search: searching-for-words/named-entity-search.md
+    - Search for named entities: searching-for-words/named-entity-search.md
     - Linguistic reference: searching-for-words/linguistic-reference.md
-    - Video type filter: searching-for-words/video-type-filter.md
+    - Filter by video type: searching-for-words/video-type-filter.md
     - Export search results: searching-for-words/export-search-results.md
-  - Finding Talks:
+  - Finding talks:
     - Search in talk information: finding-talks/search-in-talk-information.md
-    - Translation and talk information: finding-talks/search-in-talk-information-in-translated-language.md
+    - Find talks with translations: finding-talks/search-in-talk-information-in-translated-language.md
     - List all available talks: finding-talks/list-all-available-talks.md
     - Find talks of similar topics: finding-talks/find-talks-of-similar-topics.md
-  - Obtaining Information about Talks:
+  - Obtaining information about talks:
     - Basic information: obtaining-information-about-talks/find-basic-information-about-a-talk.md
     - Keywords of a talk: obtaining-information-about-talks/show-keywords-of-a-talk.md
     - Full-length transcripts: obtaining-information-about-talks/show-transcripts-in-full-length.md
@@ -110,8 +113,8 @@ nav:
     - Expanded segment mode: obtaining-information-about-talks/switch-to-expanded-segment-mode.md
     - Syntactic information: obtaining-information-about-talks/check-syntactic-information.md
     - Translation of transcripts: obtaining-information-about-talks/show-translation-of-transcripts.md
-    - Text highlight: obtaining-information-about-talks/text-highlight.md
-  - Playing Video:
+    - Highlight keywords and markers: obtaining-information-about-talks/text-highlight.md
+  - Playing video:
     - Play a segment: playing-video/play-a-segment-of-a-talk.md
     - Show translation on video: playing-video/show-translation-on-video.md
     - Fullscreen mode: playing-video/switch-to-fullscreen.md
@@ -121,7 +124,7 @@ nav:
     - Start video earlier: playing-video/start-video-earlier.md
     - Fine-tune sync: playing-video/fine-tune-sync.md
     - Change font size: playing-video/change-fontsize.md
-  - Language Learning & Education:
+  - Language learning and education:
     - Segment URL: using-tcse-for-language-learning-and-education/get-unique-url-of-a-segment.md
     - Play speed: using-tcse-for-language-learning-and-education/change-play-speed.md
     - Pause and check: using-tcse-for-language-learning-and-education/using-pause-and-check.md
@@ -129,6 +132,9 @@ nav:
     - Constructions: using-tcse-for-language-learning-and-education/constructions.md
     - Collocation analysis: using-tcse-for-language-learning-and-education/collocation-analysis.md
     - Collocation network: using-tcse-for-language-learning-and-education/collocation-network.md
+
+hooks:
+  - hooks/figure_size.py
 
 markdown_extensions:
   - tables

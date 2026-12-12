@@ -1,0 +1,50 @@
+{
+ "section": "searching-for-words",
+ "image": "04",
+ "query": "important",
+ "total": 4218,
+ "talks": 2073,
+ "rowsShown": 6,
+ "rows": [
+  {
+   "en": "It is important to check the data before you draw any conclusions.",
+   "prev": " We started with a simple plan.",
+   "next": " That changed how we worked."
+  },
+  {
+   "en": "What matters most is not the tool itself but how we use it, and that is an important difference that we often forget when something new arrives.",
+   "prev": " Let me give you one example.",
+   "next": " Here is what we found."
+  },
+  {
+   "en": "Sleep is one of the most important things we can do for our memory.",
+   "prev": " Nobody expected the result.",
+   "next": " Let me give you one example."
+  },
+  {
+   "en": "Small habits are important because they add up over many years.",
+   "prev": " That changed how we worked.",
+   "next": " Think about the last time this happened to you."
+  },
+  {
+   "en": "That was the most important question nobody had asked yet.",
+   "prev": " So we tried again.",
+   "next": " And then something surprising happened."
+  },
+  {
+   "en": "Listening is just as important as speaking when you learn a new language.",
+   "prev": " The numbers told a different story.",
+   "next": " So we tried again."
+  },
+  {
+   "en": "Here is the important part: the pattern only appears when you look at thousands of examples side by side.",
+   "prev": " Think about the last time this happened to you.",
+   "next": " Most people never notice this."
+  },
+  {
+   "en": "Water is important for every living thing on this planet, from the smallest cell to the largest forest.",
+   "prev": " It took us a while to see it.",
+   "next": " Nobody expected the result."
+  }
+ ]
+}

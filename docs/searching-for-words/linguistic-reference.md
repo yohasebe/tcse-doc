@@ -1,24 +1,24 @@
-# Linguistic Reference
+# Linguistic reference
 
-All transcript data in TCSE is annotated using [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`). This page lists the linguistic annotation categories used in TCSE's Advanced Search.
+All transcripts are annotated with [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`). This page lists the annotation categories used in advanced search.
 
 !!! tip "Quick links"
-    - [Universal POS Tags](#universal-pos-tags)
-    - [Fine-Grained Tags (Penn Treebank)](#fine-grained-tags-penn-treebank)
-    - [Dependency Labels](#dependency-labels)
-    - [Morphological Features](#morphological-features)
-    - [Named Entity Types](#named-entity-types)
-    - [Advanced Search Syntax Summary](#advanced-search-syntax-summary)
+    - [Universal POS tags](#universal-pos-tags)
+    - [Fine-grained tags (Penn Treebank)](#fine-grained-tags-penn-treebank)
+    - [Dependency labels](#dependency-labels)
+    - [Morphological features](#morphological-features)
+    - [Named entity types](#named-entity-types)
+    - [Advanced search syntax summary](#advanced-search-syntax-summary)
 
 ---
 
-## Universal POS Tags
+## Universal POS tags
 
-Coarse-grained part-of-speech categories based on [Universal Dependencies](https://universaldependencies.org/u/pos/). Used in Advanced Search with `{pos}` notation (e.g., `help{verb}`, `[be]{aux}`).
+These are the coarse-grained part-of-speech categories of [Universal Dependencies](https://universaldependencies.org/u/pos/). Search for them with `{pos}` (e.g., `help{verb}`, `[be]{aux}`).
 
 **Shorthand aliases** are available for frequently used tags — for example, `{v}` can be used instead of `{verb}`. The alias `{a}` resolves differently depending on context and is best avoided: on its own it resolves to `{adv}`, but inside combined conditions (`|`, `&`) it resolves to `adj`. Use `{adj}` / `{adv}` (or `{j}` / `{r}`) instead.
 
-| Tag | Part of Speech | Search | Aliases | Type | Examples |
+| Tag | Part of speech | Search | Aliases | Type | Examples |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `ADJ` | Adjective | `{adj}` | `{j}`, `{jj}` | Open | *big, old, green, first* |
 | `ADV` | Adverb | `{adv}` | `{r}`, `{rb}` | Open | *very, well, exactly, tomorrow* |
@@ -41,9 +41,9 @@ Coarse-grained part-of-speech categories based on [Universal Dependencies](https
 
 ---
 
-## Fine-Grained Tags (Penn Treebank)
+## Fine-grained tags (Penn Treebank)
 
-Detailed POS tags following the [Penn Treebank tagset](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html). Searchable with `{@tag}` notation (e.g., `{@VBG}` for gerunds/present participles).
+These are the fine-grained tags of the [Penn Treebank tagset](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html). Search for them with `{@tag}` (e.g., `{@VBG}` for gerunds and present participles).
 
 ### Nouns
 
@@ -84,7 +84,7 @@ Detailed POS tags following the [Penn Treebank tagset](https://www.ling.upenn.ed
 | `RBS` | Adverb, superlative | *fastest, best, most* |
 | `WRB` | Wh-adverb | *where, when, why, how* |
 
-### Pronouns & Determiners
+### Pronouns and determiners
 
 | Tag | Description | Examples |
 | :--- | :--- | :--- |
@@ -119,14 +119,14 @@ Detailed POS tags following the [Penn Treebank tagset](https://www.ling.upenn.ed
 
 ---
 
-## Dependency Labels
+## Dependency labels
 
-Syntactic dependency relations showing how words relate to each other in a sentence. Searchable with `{@label}` notation (e.g., `{@nsubj}` for nominal subjects).
+Dependency labels show how the words of a sentence relate to each other. Search for them with `{@label}` (e.g., `{@nsubj}` for nominal subjects).
 
 !!! note
     The `{@...}` notation searches both fine-grained tags and dependency labels simultaneously. For example, `{@VBG}` matches gerunds (tag) while `{@nsubj}` matches nominal subjects (dependency).
 
-### Core Arguments
+### Core arguments
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
@@ -138,7 +138,7 @@ Syntactic dependency relations showing how words relate to each other in a sente
 | `agent` | Agent (passive by-phrase) | *Built <strong>by engineers</strong>.* |
 | `expl` | Expletive | <strong>*There</strong> is a problem.* |
 
-### Clausal Arguments
+### Clausal arguments
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
@@ -156,11 +156,11 @@ Syntactic dependency relations showing how words relate to each other in a sente
 | `amod` | Adjectival modifier | *a <strong>big</strong> house* |
 | `advmod` | Adverbial modifier | *run <strong>quickly</strong>* |
 | `nummod` | Numeric modifier | <strong>*three</strong> cats* |
-| `nmod` | Nominal modifier | *a cup of <strong>coffee</strong>* |
+| `nmod` | Nominal modifier | *long-<strong>term</strong> growth* |
 | `npadvmod` | Noun phrase as adverbial modifier | <strong>*yesterday</strong>, <strong>this way</strong>* |
-| `quantmod` | Quantifier modifier | *about <strong>200</strong>* |
+| `quantmod` | Modifier of a number | *<strong>about</strong> 200* |
 | `appos` | Appositional modifier | *Sam, <strong>my brother</strong>* |
-| `acl` | Adjectival/relative clause | *the man <strong>who came</strong>* |
+| `acl` | Clausal modifier of a noun (non-finite) | *the people <strong>living</strong> there* |
 | `relcl` | Relative clause modifier | *the book <strong>I read</strong>* |
 | `advcl` | Adverbial clause modifier | <strong>*If it rains</strong>, I stay.* |
 | `neg` | Negation modifier | *I do <strong>not</strong> agree.* |
@@ -168,7 +168,7 @@ Syntactic dependency relations showing how words relate to each other in a sente
 | `predet` | Predeterminer | <strong>*all</strong> the people* |
 | `poss` | Possession modifier | <strong>*my</strong> book* |
 
-### Prepositional & Case
+### Prepositions and case
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
@@ -177,7 +177,7 @@ Syntactic dependency relations showing how words relate to each other in a sente
 | `pcomp` | Complement of preposition | *instead of <strong>going</strong>* |
 | `case` | Case marking | *John <strong>'s</strong> book* |
 
-### Coordination & Connectors
+### Coordination and connectors
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
@@ -204,43 +204,43 @@ Syntactic dependency relations showing how words relate to each other in a sente
 | `parataxis` | Parataxis (loosely joined clause) | *He said — <strong>I agree</strong>.* |
 | `intj` | Interjection | <strong>*Well</strong>, I think...* |
 | `dep` | Unclassified dependent | *(catch-all)* |
-| `meta` | Meta modifier | *structural markup* |
+| `meta` | Sound markers in the transcript | *(<strong>Applause</strong>)*, *(<strong>Video</strong>)* |
 
 ---
 
-## Morphological Features
+## Morphological features
 
-Grammatical properties of individual tokens. Searchable with `{#feature}` notation using partial matching (e.g., `{#past}` matches any token containing "Past" in its morphological annotation).
+Morphological features are grammatical properties of individual tokens. Search for them with `{#feature}`, which matches part of the annotation (e.g., `{#past}` matches any token whose morphological annotation contains "Past").
 
 | Feature | Values | Search example | Description |
 | :--- | :--- | :--- | :--- |
-| `VerbForm` | Fin, Ger, Inf, Part | `{#ger}`, `{#inf}` | Finite, gerund, infinitive, participle |
+| `VerbForm` | Fin, Ger, Inf, Part | `{#ger}`, `{#inf}` | Finite, gerund, infinitive, participle. In this corpus, Ger marks only *being* |
 | `Tense` | Past, Pres | `{#past}`, `{#pres}` | Past or present tense |
 | `Aspect` | Perf, Prog | `{#perf}`, `{#prog}` | Perfect or progressive aspect |
-| `Mood` | Ind | `{#ind}` | Indicative mood |
-| `VerbType` | Mod | `{#mod}` | Modal verb |
+| `Mood` | Ind | `{#ind}` | Indicative mood (`{#ind}` also matches indefinite articles and pronouns; for finite verbs use the tags `{@VBD}`, `{@VBP}`, and `{@VBZ}`) |
+| `VerbType` | Mod | `{#mod}` | Marked mostly on contracted modals (*'ll*, *ca*, *wo*) and *ought*, *shall*; use `{@MD}` for all modal verbs |
 | `Number` | Sing, Plur | `{#sing}`, `{#plur}` | Singular or plural |
 | `Person` | 1, 2, 3 | `{#person}` | 1st, 2nd, or 3rd person |
 | `Case` | Acc, Nom | `{#nom}`, `{#acc}` | Nominative or accusative case |
 | `Gender` | Fem, Masc, Neut | `{#fem}`, `{#masc}` | Grammatical gender (pronouns) |
-| `Degree` | Pos, Cmp, Sup | `{#cmp}`, `{#sup}` | Positive, comparative, superlative |
-| `Definite` | Def, Ind | `{#def}`, `{#ind}` | Definite or indefinite article |
+| `Degree` | Pos, Cmp, Sup | `{#sup}` | Positive, comparative, superlative. `{#cmp}` also matches every coordinating conjunction (see `ConjType`); use <code>{@JJR&#124;RBR}</code> for comparatives |
+| `Definite` | Def, Ind | `{#def}` | Definite or indefinite article |
 | `PronType` | Art, Dem, Ind, Prs, Rel | `{#dem}`, `{#rel}` | Article, demonstrative, indefinite, personal, relative |
 | `Poss` | Yes | `{#poss}` | Possessive |
 | `Reflex` | Yes | `{#reflex}` | Reflexive pronoun |
 | `Polarity` | Neg | `{#neg}` | Negative polarity (*not*) |
 | `NumType` | Card, Mult, Ord | `{#ord}` | Cardinal, multiplicative, ordinal |
 | `Foreign` | Yes | `{#foreign}` | Foreign word |
-| `ConjType` | Cmp | `{#conjtype}` | Comparative conjunction (*than*) |
+| `ConjType` | Cmp | `{#conjtype}` | Coordinating conjunction (*and*, *but*, *or*); the value is Cmp for all of them |
 
 !!! note "Passive voice"
     spaCy's `en_core_web_lg` model does not annotate passive voice in the morphological features for English. Use dependency labels instead: `{@auxpass}` (passive auxiliary) or `{@nsubjpass}` (passive nominal subject).
 
 ---
 
-## Named Entity Types
+## Named entity types
 
-Named entities recognized by spaCy's NER model. Searchable with `%TYPE` notation (e.g., `%PERSON`, `say %ORG`). See also [Named Entity Search](named-entity-search.md).
+Named entities are recognized by spaCy's named entity recognizer. Search for them with `%TYPE` (e.g., `%PERSON`, `say %ORG`). See [Search for named entities](named-entity-search.md).
 
 | Type | Description | Examples |
 | :--- | :--- | :--- |
@@ -265,15 +265,15 @@ Named entities recognized by spaCy's NER model. Searchable with `%TYPE` notation
 
 ---
 
-## Advanced Search Syntax Summary
+## Advanced search syntax summary
 
-Quick reference for all search notation available in Advanced Search mode. For detailed usage and examples, see [Advanced Search Query Syntax](advanced-search-query-syntax.md).
+This table lists the notation of advanced search. See [Advanced search query syntax](advanced-search-query-syntax.md) for details and examples.
 
 | Syntax | Description | Example |
 | :--- | :--- | :--- |
 | `word` | Surface form search | `help` |
 | `[lemma]` | Lemma (base form) search | `[be]` → am, is, are, was, were, been, being |
-| `['s]` | Literal surface match | `['s]` → 's (possessive/contraction) |
+| `['s]` | Possessive *'s* (lemma 's) | `{propn} ['s]` |
 | `word{pos}` | Surface + POS filter | `help{verb}`, `help{noun}` |
 | `[lemma]{pos}` | Lemma + POS filter | `[help]{noun}` |
 | `{pos}` | POS-only search | `{propn}` (any proper noun) |
@@ -282,10 +282,11 @@ Quick reference for all search notation available in Advanced Search mode. For d
 | `{-pos}` | Negative POS filter | `{-verb}` (not a verb) |
 | `-word` | Negative word match | `-the` |
 | <code>a&#124;b</code> | OR alternatives | <code>help&#124;assist</code> |
-| `+prefix` | Prefix match | `+un` → un..., under..., until... |
+| `prefix+` | Prefix match | `un+` → un..., under..., until... |
+| `+suffix` | Suffix match | `+ness` → happiness, business |
 | `{}` or `-_` | Wildcard (exactly one word) | `[make] {} {noun}` |
 | `*` | Wildcard (zero or more words) | `to * surprise` |
 | `_` | Noun chunk placeholder | `[give] _ _` |
 | `_{COND}` | Typed noun chunk (root-token condition: POS, `%TYPE`, `[lemma]`, <code>[a&#124;b]</code>, `=N`) | `_{pron}`, `_{%PERSON}`, <code>_{[part&#124;role]}</code> |
-| `^` | Start of segment | `^ however` |
+| `^` | Start of sentence | `^ however` |
 | `%TYPE` | Named entity search | `%PERSON`, `say %ORG` |

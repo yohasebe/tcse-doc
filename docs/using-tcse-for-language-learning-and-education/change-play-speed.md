@@ -1,14 +1,4 @@
 # Change play speed
 
-TCSE uses an HTML5 `<video>` player that supports native playback speed control.
+Use the menu of the video player to change the play speed. In Chrome and Edge, click the three-dot icon at the bottom right of the video and choose **Playback speed**. In Safari, right-click the video. The available speeds depend on the browser.
 
-Select one of the available speed options from the `Play speed` dropdown in the configuration panel before making a search:
-
-- 0.5x (half speed)
-- 0.75x
-- 1.0x (normal speed)
-- 1.25x
-- 1.5x
-- 2.0x (double speed)
-
-Slower speeds are useful for listening practice with difficult content, while faster speeds help advanced learners improve their processing speed.

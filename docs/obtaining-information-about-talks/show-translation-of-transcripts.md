@@ -1,10 +1,14 @@
 # Show translation of transcripts
 
-1. Select a **Translation** language
-2. Choose a talk and click on the **list-items** icon (the icon with horizontal lines, located next to the play button in each search result row)
+1. Choose a language from **Translation** and search for a word or phrase
+2. Click the transcript icon in a result row
 
-![Search results with list-items icon](images/16.png)
+![The Translation setting](images/16.svg)
 
-The translated text appears below the original English transcript.
+The full transcript then shows the translation of each segment below it.
 
-![Translated text below English transcript](images/18.png)
+![A full transcript with its translation](images/18.png)
+
+*Example data for illustration, not taken from the corpus.*
+
+The search results themselves also show the translation of each segment. See [Show translation](../searching-for-words/show-translation.md).

@@ -1,0 +1,30 @@
+{
+ "section": "using-tcse-for-language-learning-and-education",
+ "image": "07",
+ "kind": "page",
+ "page": {
+  "path": "/ngram",
+  "query": "wait",
+  "steps": [
+   {
+    "wait": "#result-container svg circle, #result-container table td",
+    "sleep": 3000
+   },
+   {
+    "click": "[id=\"2gram_panel\"]",
+    "sleep": 3000
+   },
+   {
+    "wait": "#ntable-2-0 tbody td"
+   },
+   {
+    "eval": "document.activeElement && document.activeElement.blur()"
+   }
+  ],
+  "clip": [
+   "#tab-buttons",
+   "#result-container"
+  ],
+  "height": 620
+ }
+}

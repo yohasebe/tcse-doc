@@ -46,6 +46,17 @@
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
     {% endif %}
+    {#- The same entries as the table of contents on the right, which leaves out a lone page title. -#}
+    {% set toc = page.toc if page else [] %}
+    {% set first = toc | first %}
+    {% if first and first.level == 1 %}
+      {% set toc = first.children %}
+    {% endif %}
+    {% if toc | length > 0 %}
+      <button type="button" class="md-header__button md-icon tcse-toc-toggle" aria-pressed="false" title="{{ lang.t('toc') }}" aria-label="{{ lang.t('toc') }}">
+        {% include ".icons/material/format-list-bulleted.svg" %}
+      </button>
+    {% endif %}
     {% if "material/search" in config.plugins %}
       {% set search = config.plugins["material/search"] | attr("config") %}
       {% if search.enabled %}

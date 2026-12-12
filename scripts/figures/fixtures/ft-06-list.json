@@ -1,0 +1,59 @@
+{
+ "section": "finding-talks",
+ "image": "06",
+ "kind": "list",
+ "query": "",
+ "total": 5656,
+ "talks": 5656,
+ "rowsShown": 20,
+ "talks_data": [
+  {
+   "speaker": "Nora Fielding",
+   "title": "How bees decide where to live"
+  },
+  {
+   "speaker": "Kenji Arai",
+   "title": "The quiet power of small libraries"
+  },
+  {
+   "speaker": "Maya Lindgren",
+   "title": "Why we remember songs"
+  },
+  {
+   "speaker": "David Osei",
+   "title": "Building bridges out of bamboo"
+  },
+  {
+   "speaker": "Clara Benoit",
+   "title": "What octopuses know"
+  },
+  {
+   "speaker": "Ravi Menon",
+   "title": "Teaching math with paper folding"
+  },
+  {
+   "speaker": "Elena Sokolova",
+   "title": "The science of a good night's sleep"
+  },
+  {
+   "speaker": "Jonah Weller",
+   "title": "Maps that tell stories"
+  },
+  {
+   "speaker": "Amina Haddad",
+   "title": "Clean water for a growing town"
+  },
+  {
+   "speaker": "Felix Brandt",
+   "title": "How a river shapes a city"
+  },
+  {
+   "speaker": "Sofia Marin",
+   "title": "Learning a language at sixty"
+  },
+  {
+   "speaker": "Hugo Laurent",
+   "title": "The life of a forest after a fire"
+  }
+ ]
+}

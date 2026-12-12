@@ -1,12 +1,11 @@
 # Show keywords of a talk
 
-1. Choose a talk
-2. Click the **keywords** icon
-3. The upper part of the panel shows keywords extracted based on TF-IDF of all the content words of the talk
-4. The lower part shows **similar talks** — talks that share similar keywords and topics
+Click the keywords icon in a result row to open the keyword panel of that talk.
 
-![Keywords icon](images/03.png)
+![The keywords icon](../finding-talks/images/07.svg)
 
-![Keywords and similar talks](images/05.png)
+![The keyword panel](../finding-talks/images/08.png)
 
-See also: [Find talks of similar topics](../finding-talks/find-talks-of-similar-topics.md)
+*Example data for illustration, not taken from the corpus.*
+
+The upper part of the panel shows the nouns most characteristic of the talk, ranked by TF-IDF. The lower part lists the five most similar talks. See [Find talks of similar topics](../finding-talks/find-talks-of-similar-topics.md) for how both are computed.

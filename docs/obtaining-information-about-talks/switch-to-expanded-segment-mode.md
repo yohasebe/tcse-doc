@@ -1,17 +1,19 @@
 # Switch to expanded segment mode
 
-An **expanded segment** is composed by concatenating one or more segments so that the resulting unit contains at least one whole sentence. A **normal segment**, on the other hand, can be a fragment of a sentence.
+Transcripts come in segments, the units of the subtitles. A segment is often only part of a sentence. An **expanded segment** joins consecutive segments so that it holds one or more whole sentences.
 
-**Expanded segments are used by default**, as they provide more natural, complete context for each search result.
+Search results use expanded segments by default. To use plain segments, uncheck **Use Expanded Segments** and search again.
 
-To switch between modes, check or uncheck **Use Expanded Segments** before making a new search.
+![The Use Expanded Segments setting](images/09.svg)
 
-![Input panel](images/09.png)
+With plain segments, a result may be a fragment of a sentence:
 
-**In normal segment mode**
+![Results with plain segments](images/10.png)
 
-![Sample (normal segment)](images/10.png)
+With expanded segments, each result is a complete sentence or more:
 
-**In expanded segment mode**
+![Results with expanded segments](images/11.png)
 
-![Sample (expanded segment)](images/11.png)
+*Example data for illustration, not taken from the corpus.*
+
+The setting also decides what a result is counted as: the total in the results counts segments or expanded segments, shown as "(segment)" or "(sentence)" after the number.
