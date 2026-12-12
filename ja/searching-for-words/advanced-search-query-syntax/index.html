@@ -1,0 +1,2655 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="TED Corpus Search Engine - User Guide">
+      
+      
+        <meta name="author" content="長谷部陽一郎">
+      
+      
+        <link rel="canonical" href="https://yohasebe.github.io/tcse-doc/ja/searching-for-words/advanced-search-query-syntax/">
+      
+      
+        <link rel="prev" href="../search-in-advanced-mode/">
+      
+      
+        <link rel="next" href="../kwic-concordance-view/">
+      
+      
+        
+          <link rel="alternate" href="../../../searching-for-words/advanced-search-query-syntax/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ja">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>アドバンスト・サーチのクエリ構文 - TCSE Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <script>
+    // The table of contents on the right is hidden unless the reader has chosen to show it.
+    var tocShown = false;
+    try { tocShown = localStorage.getItem("tcse-toc") === "shown"; } catch (e) {}
+    if (!tocShown) document.documentElement.classList.add("tcse-toc-hidden");
+  </script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../../" title="TCSE Documentation" class="md-header__button md-logo" aria-label="TCSE Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/images/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            <span class="tcse-brand-red">TCSE</span> <span class="tcse-brand-dark">Documentation</span>
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              アドバンスト・サーチのクエリ構文
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../searching-for-words/advanced-search-query-syntax/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+    
+      
+    
+    
+      <button type="button" class="md-header__button md-icon tcse-toc-toggle" aria-pressed="false" title="目次" aria-label="目次">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="TCSE Documentation" class="md-nav__button md-logo" aria-label="TCSE Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/images/favicon.png" alt="logo">
+
+    </a>
+    TCSE Documentation
+  </label>
+  
+  <div class="tcse-launch-btn-wrap">
+    <a href="https://yohasebe.com/tcse" target="_blank" class="tcse-launch-btn">
+      <span class="tcse-launch-red">TCSE</span> <span class="tcse-launch-dark">Search Engine</span>
+    </a>
+  </div>
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ホーム
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめの一歩
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よくある質問
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    更新履歴
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    語句の検索
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    語句の検索
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search-for-words-in-ted-transcripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トランスクリプトを検索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../show-translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    対訳を表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search-in-translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    対訳テキストで検索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search-in-advanced-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アドバンスト・サーチ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アドバンスト・サーチのクエリ構文
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アドバンスト・サーチのクエリ構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        記法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="記法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ワイルドカード：_ と {} と *
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_cond" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        型付き名詞チャンク：_{COND}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#n-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        レンマ照応：:N と =N
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        品詞タグ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        形態素情報
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        固有表現検索
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        縮約形の扱い
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用例
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kwic-concordance-view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KWIC コンコーダンス
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../named-entity-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    固有表現を検索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linguistic-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語アノテーション リファレンス
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-type-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    動画タイプで絞り込む
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export-search-results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    検索結果をエクスポート
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トークの検索
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    トークの検索
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../finding-talks/search-in-talk-information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トーク情報で検索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../finding-talks/search-in-talk-information-in-translated-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    対訳を使ってトークを探す
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../finding-talks/list-all-available-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    全トーク一覧
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../finding-talks/find-talks-of-similar-topics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    類似トピックのトーク
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トーク情報の取得
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    トーク情報の取得
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obtaining-information-about-talks/find-basic-information-about-a-talk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基本情報
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obtaining-information-about-talks/show-keywords-of-a-talk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    キーワード
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obtaining-information-about-talks/show-transcripts-in-full-length/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    全文表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obtaining-information-about-talks/check-location-of-a-segment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    セグメント位置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obtaining-information-about-talks/switch-to-expanded-segment-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡張セグメント
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obtaining-information-about-talks/check-syntactic-information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    構文情報
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obtaining-information-about-talks/show-translation-of-transcripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トランスクリプトの対訳
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obtaining-information-about-talks/text-highlight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    キーワードなどのハイライト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビデオ再生
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ビデオ再生
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/play-a-segment-of-a-talk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    セグメントを再生
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/show-translation-on-video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    動画で対訳を表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/switch-to-fullscreen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    全画面表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/play-a-randomly-selected-talk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ランダム再生
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/player-functions-and-shortcut-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ショートカットキー
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/pause-video-after-segment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    セグメントごとに一時停止
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/start-video-earlier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10秒前から再生
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/fine-tune-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ずれを直す
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../playing-video/change-fontsize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文字の大きさ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    語学学習・教育
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    語学学習・教育
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using-tcse-for-language-learning-and-education/get-unique-url-of-a-segment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    セグメントの URL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using-tcse-for-language-learning-and-education/change-play-speed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    再生速度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using-tcse-for-language-learning-and-education/using-pause-and-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    一時停止して確認
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using-tcse-for-language-learning-and-education/n-grams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N グラム
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using-tcse-for-language-learning-and-education/constructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    熟語・構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using-tcse-for-language-learning-and-education/collocation-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コロケーション分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../using-tcse-for-language-learning-and-education/collocation-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コロケーション・ネットワーク
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        記法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="記法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ワイルドカード：_ と {} と *
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_cond" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        型付き名詞チャンク：_{COND}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#n-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        レンマ照応：:N と =N
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        品詞タグ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        形態素情報
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        固有表現検索
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        縮約形の扱い
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        使用例
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+    <nav class="tcse-pager tcse-pager--top" aria-label="前後のページ">
+      
+        <a href="../search-in-advanced-mode/" class="tcse-pager__link tcse-pager__link--prev" rel="prev">
+          <span class="tcse-pager__arrow" aria-hidden="true">←</span>
+          <span class="tcse-pager__text">
+            <span class="tcse-pager__direction">前</span>
+            <span class="tcse-pager__title">アドバンスト・サーチ</span>
+          </span>
+        </a>
+      
+      
+        <a href="../kwic-concordance-view/" class="tcse-pager__link tcse-pager__link--next" rel="next">
+          <span class="tcse-pager__text">
+            <span class="tcse-pager__direction">次</span>
+            <span class="tcse-pager__title">KWIC コンコーダンス</span>
+          </span>
+          <span class="tcse-pager__arrow" aria-hidden="true">→</span>
+        </a>
+      
+    </nav>
+  
+
+  
+                  
+
+
+
+<h1 id="_1">アドバンスト・サーチのクエリ構文</h1>
+<p>このページでは、TCSE のアドバンスト・サーチで使えるクエリ構文を説明します。すべてのトランスクリプトは <a href="https://spacy.io/">spaCy</a> 3.8（<code>en_core_web_lg</code>）で解析しています。</p>
+<h2 id="_2">記法</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">目的</th>
+<th style="text-align: left;">記法</th>
+<th style="text-align: left;">例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">レンマ（基本形）</td>
+<td style="text-align: left;"><code>[LEMMA]</code></td>
+<td style="text-align: left;"><code>[be]</code>, <code>[help]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">品詞</td>
+<td style="text-align: left;"><code>{POS}</code></td>
+<td style="text-align: left;"><code>{n}</code>, <code>{v}</code>, <code>{adj}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">表層形 + 品詞</td>
+<td style="text-align: left;"><code>SURFACE{POS}</code>（スペースなし）</td>
+<td style="text-align: left;"><code>help{v}</code>, <code>help{-v}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">レンマ + 品詞</td>
+<td style="text-align: left;"><code>[LEMMA]{POS}</code>（スペースなし）</td>
+<td style="text-align: left;"><code>[help]{n}</code>, <code>[be]{v}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">否定品詞</td>
+<td style="text-align: left;"><code>{-POS}</code></td>
+<td style="text-align: left;"><code>help{-v}</code>（動詞でない help）</td>
+</tr>
+<tr>
+<td style="text-align: left;">依存関係 / タグ</td>
+<td style="text-align: left;"><code>{@DEP}</code></td>
+<td style="text-align: left;"><code>{@nsubj}</code>, <code>{@auxpass}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">形態素情報</td>
+<td style="text-align: left;"><code>{#MORPH}</code></td>
+<td style="text-align: left;"><code>{#past}</code>, <code>{#mod}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">固有表現</td>
+<td style="text-align: left;"><code>%ENTITY</code></td>
+<td style="text-align: left;"><code>%PERSON</code>, <code>%ORG</code>, <code>%GPE</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">論理和（OR）</td>
+<td style="text-align: left;"><code>A&#124;B</code></td>
+<td style="text-align: left;"><code>[news&#124;paper&#124;article]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">AND 条件（否定）</td>
+<td style="text-align: left;"><code>A&amp;B</code></td>
+<td style="text-align: left;"><code>-word1&amp;word2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">文の先頭</td>
+<td style="text-align: left;"><code>^</code></td>
+<td style="text-align: left;"><code>^ having {v}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">否定</td>
+<td style="text-align: left;"><code>-WORD</code></td>
+<td style="text-align: left;"><code>-rid</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">前方一致</td>
+<td style="text-align: left;"><code>PREFIX+</code></td>
+<td style="text-align: left;"><code>un+ {adj}</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">後方一致</td>
+<td style="text-align: left;"><code>+SUFFIX</code></td>
+<td style="text-align: left;"><code>+ness</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">名詞チャンク</td>
+<td style="text-align: left;"><code>_</code></td>
+<td style="text-align: left;"><code>[give] _ _</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">型付き名詞チャンク</td>
+<td style="text-align: left;"><code>_{COND}</code></td>
+<td style="text-align: left;"><code>[give] _{pron} _</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ワイルドカード（1語）</td>
+<td style="text-align: left;"><code>{}</code> または <code>-_</code></td>
+<td style="text-align: left;"><code>to {} surprise</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ワイルドカード（0語以上）</td>
+<td style="text-align: left;"><code>*</code></td>
+<td style="text-align: left;"><code>to * surprise</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_">ワイルドカード：<code>_</code> と <code>{}</code> と <code>*</code></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">記法</th>
+<th style="text-align: left;">一致するもの</th>
+<th style="text-align: left;">使用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>_</code></td>
+<td style="text-align: left;">1つの<strong>名詞チャンク</strong>（複数語にまたがる場合あり）</td>
+<td style="text-align: left;"><code>[give] _ _</code> は "give the students a chance" に一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{}</code>（または <code>-_</code>）</td>
+<td style="text-align: left;">句読点以外の任意の<strong>1語</strong></td>
+<td style="text-align: left;"><code>to {} surprise</code> は "to my surprise", "to our surprise" に一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*</code></td>
+<td style="text-align: left;">0語以上の任意の語</td>
+<td style="text-align: left;"><code>to * surprise</code> は "to his great surprise" に一致</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_cond">型付き名詞チャンク：<code>_{COND}</code></h3>
+<p><code>_</code> は任意の名詞チャンクに一致しますが、<code>_{COND}</code> はチャンクの<strong>主要部（root トークン）</strong>に条件を付けられます。条件部は通常のトークンに使う <code>{...}</code> と同じミニ言語です。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">検索式</th>
+<th style="text-align: left;">見つかるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>_{pron}</code></td>
+<td style="text-align: left;">代名詞を主要部とする名詞チャンク（<em>me</em>, <em>them</em> など）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_{noun&#124;propn}</code></td>
+<td style="text-align: left;">普通名詞または固有名詞が主要部のチャンク</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_{-pron}</code></td>
+<td style="text-align: left;">補集合：代名詞主要部<strong>でない</strong>すべての名詞チャンク</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_{@nsubj}</code></td>
+<td style="text-align: left;">主要部が <code>nsubj</code> 依存関係を持つチャンク</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_{%PERSON}</code></td>
+<td style="text-align: left;">PERSON の固有表現を主要部とするチャンク</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_{[life]}</code></td>
+<td style="text-align: left;">root のレンマが <em>life</em> のチャンク</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>_{[part&#124;role]}</code></td>
+<td style="text-align: left;">root のレンマが <em>part</em> または <em>role</em> のチャンク</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>品詞の略記（<code>_{v}</code>, <code>_{n}</code>, <code>_{pr}</code> など）も使えます。ただし <code>{a}</code> は避けてください。単独では<em>副詞</em>（adv）として扱われますが、<code>|</code> や <code>&amp;</code> を含む複合条件の中では<em>形容詞</em>（adj）として扱われます。<code>{adj}</code>・<code>{adv}</code> を明示的に書くのが確実です</li>
+<li><code>|</code>（OR）・<code>&amp;</code>（AND）・<code>-</code>（否定）を組み合わせられます</li>
+<li><code>_{X}</code> と <code>_{-X}</code> は、素の <code>_</code> が一致する名詞チャンクを、重なりのない2つに分けます。ただし件数は文かセグメントを数えるので、両方の種類のチャンクを含む行は両方に数えられます</li>
+<li>チャンク条件で<strong>root のレンマ</strong>を直接指定できます。<code>_{[life]}</code> はレンマ <em>life</em> を主要部とするチャンク（<em>a life</em>・<em>the lives we lead</em>）に一致します。他の条件との合成（<code>_{[life]&amp;noun}</code>）や否定（<code>_{-[life]}</code>）も可能です。例えば <code>[live]{verb} _{[life]}</code> は同族目的語のペアを直接回収します。レンマ条件に選択肢も書けます。<code>_{[part|role]}</code> はどちらかのレンマを主要部とするチャンクに、<code>_{-[part|role]}</code> はどちらでもないチャンクに一致します</li>
+<li>種類の異なる条件は論理和の中で自由に混ぜられます。<code>_{pron|%PERSON}</code> は主要部が代名詞<strong>または</strong> PERSON の固有表現であるチャンク、つまり人を指すチャンクに一致します</li>
+<li>固有表現の型も使えます。<code>_{%PERSON}</code> は主要部のトークンが PERSON の固有表現に属するチャンクに一致し、<code>|</code> で型を組み合わせられます（<code>_{%PERSON|%ORG}</code>）。補集合 <code>_{-%PERSON}</code> は、主要部が固有表現でないチャンクも含みます。未知の型名はエラーになります</li>
+</ul>
+<p>例：<code>[give|send|tell|show|offer] _{pron} _</code> は、この語順に合う二重目的語構文の候補を探します。受領者が代名詞かどうかは、最初の名詞チャンクの主要部で判定します。<code>_{pron}</code> を <code>_{-pron}</code> に替えると、受領者が代名詞でない候補を探します。</p>
+<h3 id="n-n">レンマ照応：<code>:N</code> と <code>=N</code></h3>
+<p>スロットの条件に <code>:N</code> を付けると、そのスロットが一致した語の<strong>レンマを束縛</strong>できます（<code>{verb:1}</code>・<code>[dream]{verb:1}</code>）。後続の名詞チャンク条件で <code>=N</code> と書くと、<strong>root のレンマが同じ</strong>チャンクに一致します。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">検索式</th>
+<th style="text-align: left;">見つかるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>{noun:1} [after] _{=1}</code></td>
+<td style="text-align: left;">N-<em>after</em>-N 型の畳語: <em>study after study</em>, <em>year after year</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[dream]{verb:1} * _{=1}</code></td>
+<td style="text-align: left;">同族目的語: <em>dream a dream</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>... _{=1&amp;@dobj}</code></td>
+<td style="text-align: left;">照応は他のチャンク条件と組み合わせ可能</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>:N</code> は通常のトークン条件（<code>{verb:1}</code>）にもレンマスロット（<code>[dream]{verb:1}</code>）にも付けられます</li>
+<li>通常のトークン条件の中でも <code>=N</code> を使えます。<code>{adv:1} [and] {=1&amp;adv}</code> は反復副詞のペア（<em>over and over</em>・<em>again and again</em>）を回収します</li>
+<li><code>=N</code> は<strong>検索式の中でそれより前に</strong>束縛されたスロットを参照する必要があります。未束縛・前方参照、同じ <code>N</code> の重複束縛、否定形（<code>-=N</code>）は検索式のエラーになります</li>
+</ul>
+<h2 id="_3">品詞タグ</h2>
+<p>検索式でよく使う品詞タグです（大文字・小文字は区別しません）。すべての品詞タグ、詳細タグ、依存関係ラベル、形態素情報の一覧は<a href="../linguistic-reference/">言語アノテーション リファレンス</a>を参照してください。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">タグ</th>
+<th style="text-align: left;">意味</th>
+<th style="text-align: left;">タグ</th>
+<th style="text-align: left;">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>{n}</code></td>
+<td style="text-align: left;">名詞</td>
+<td style="text-align: left;"><code>{v}</code></td>
+<td style="text-align: left;">動詞</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{adj}</code></td>
+<td style="text-align: left;">形容詞</td>
+<td style="text-align: left;"><code>{adv}</code></td>
+<td style="text-align: left;">副詞</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{p}</code></td>
+<td style="text-align: left;">前置詞</td>
+<td style="text-align: left;"><code>{dt}</code></td>
+<td style="text-align: left;">限定詞</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{pron}</code> / <code>{pr}</code></td>
+<td style="text-align: left;">代名詞</td>
+<td style="text-align: left;"><code>{cconj}</code> / <code>{sconj}</code></td>
+<td style="text-align: left;">等位接続詞 / 従位接続詞</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{num}</code></td>
+<td style="text-align: left;">数詞</td>
+<td style="text-align: left;"><code>{part}</code></td>
+<td style="text-align: left;">小辞</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{intj}</code></td>
+<td style="text-align: left;">間投詞</td>
+<td style="text-align: left;"><code>{aux}</code></td>
+<td style="text-align: left;">助動詞</td>
+</tr>
+</tbody>
+</table>
+<p>Universal POS の代名詞には <code>{pron}</code> または <code>{pr}</code>、Penn Treebank の詳細タグには <code>{@PRP}</code> を使います。これらは別の検索条件で、<code>{prp}</code> は品詞の短縮形ではありません。等位接続詞には <code>{cconj}</code>、従位接続詞には <code>{sconj}</code> を使い、<code>{conj}</code> は品詞の短縮形として使えません。</p>
+<h2 id="_4">形態素情報</h2>
+<p><code>{#feature}</code> で形態素情報を指定して検索します。値だけを書きます（<code>{#past}</code>・<code>{#plur}</code>・<code>{#prog}</code>）。<code>Tense: Past</code> のような注釈全体は空白を含むので、検索式には書けません。大文字と小文字は区別せず、部分一致で探します。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">素性</th>
+<th style="text-align: left;">一致するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>{#past}</code></td>
+<td style="text-align: left;">過去時制の形式（<code>Tense: Past</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{#mod}</code></td>
+<td style="text-align: left;"><code>VerbType: Mod</code> が付いた語。おもに <em>'ll</em>、<em>ca</em>（<em>can't</em>）、<em>wo</em>（<em>won't</em>）のような短縮形と <em>ought</em>、<em>shall</em>。<em>would</em>、<em>could</em>、<em>should</em>、<em>can</em>、<em>will</em> には付いていないので、法助動詞全体には <code>{@MD}</code> を使う</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{#ger}</code></td>
+<td style="text-align: left;"><code>VerbForm: Ger</code>。このコーパスでは <em>being</em> だけに付いている。<em>-ing</em> 形全般には <code>{@VBG}</code> を使う</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{#plur}</code></td>
+<td style="text-align: left;">複数形の名詞・代名詞（<code>Number: Plur</code>）</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">受動態について</p>
+<p>spaCy の <code>en_core_web_lg</code> モデルは、英語の受動態を形態素情報としてアノテーションしません。受動態の検索には依存関係ラベルを使ってください。<code>{@auxpass}</code>（受動態助動詞）または <code>{@nsubjpass}</code>（受動態主語）。</p>
+</div>
+<h2 id="_5">固有表現検索</h2>
+<p><code>%ENTITY</code> 記法で固有表現を検索できます。18種類の固有表現の型の一覧は<a href="../named-entity-search/">固有表現を検索する</a>を参照してください。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">例</th>
+<th style="text-align: left;">一致するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>%PERSON said</code></td>
+<td style="text-align: left;">人名の後に "said" が続くもの</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>%ORG</code></td>
+<td style="text-align: left;">組織名</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>in %GPE</code></td>
+<td style="text-align: left;">"in" の後に国名・都市名が続くもの</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>%DATE</code></td>
+<td style="text-align: left;">日付表現</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">縮約形の扱い</h2>
+<p>TCSE のコーパスは spaCy でトークン化されており、縮約形は別々のトークンに分割されます。例えば <em>I'm</em> は <em>I</em> + <em>'m</em> の2トークンとして格納されています。アドバンスト・サーチでは、入力された縮約形が<strong>自動的に分割</strong>されるため、自然な表記のまま検索できます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">入力</th>
+<th style="text-align: left;">解釈</th>
+<th style="text-align: left;">一致するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>I'm going</code></td>
+<td style="text-align: left;"><code>I 'm going</code></td>
+<td style="text-align: left;"><em>I'm going to ...</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>don't</code></td>
+<td style="text-align: left;"><code>do n't</code></td>
+<td style="text-align: left;"><em>don't, Don't</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>let's</code></td>
+<td style="text-align: left;"><code>let 's</code></td>
+<td style="text-align: left;"><em>let's, Let's</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>John's</code></td>
+<td style="text-align: left;"><code>John 's</code></td>
+<td style="text-align: left;"><em>John's</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>can't [be]</code></td>
+<td style="text-align: left;"><code>ca n't [be]</code></td>
+<td style="text-align: left;"><em>can't be</em></td>
+</tr>
+</tbody>
+</table>
+<p>縮約形を含む動詞の<strong>すべての活用形</strong>を検索するには、レンマ記法を使います。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">入力</th>
+<th style="text-align: left;">一致するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>I [be]</code></td>
+<td style="text-align: left;"><em>I am, I'm, I was, I were</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[do] n't</code></td>
+<td style="text-align: left;"><em>don't, doesn't, didn't</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>I [have]</code></td>
+<td style="text-align: left;"><em>I have, I've, I had</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>I [will]</code></td>
+<td style="text-align: left;"><em>I will, I'll</em></td>
+</tr>
+</tbody>
+</table>
+<p><em>'s</em> は <em>be</em>、<em>have</em>、所有格のどれにもなります。品詞の条件を付けると区別できます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">入力</th>
+<th style="text-align: left;">一致するもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>it's</code></td>
+<td style="text-align: left;"><em>it's</em> のすべての用法</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>it 's{aux}</code></td>
+<td style="text-align: left;"><em>it is</em> または <em>it has</em> の <em>it's</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>'s{part}</code></td>
+<td style="text-align: left;">所有格の <em>'s</em>（<em>Tom's book</em>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>it [be]</code></td>
+<td style="text-align: left;"><em>it is, it's</em>（is）、<em>it was</em></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">手動で分割済みの入力</p>
+<p>すでにスペースで区切って入力した場合（例：<code>I 'm</code>）、二重に分割されることはありません。<code>I'm</code> と <code>I 'm</code> は同じ結果を返します。</p>
+</div>
+<h2 id="_7">使用例</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">例</th>
+<th style="text-align: left;">一致する表現</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>[excite]</code></td>
+<td style="text-align: left;"><em>excite, excites, excited, exciting</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{n}</code></td>
+<td style="text-align: left;">普通名詞（固有名詞と代名詞を除く）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{v}</code></td>
+<td style="text-align: left;">あらゆる動詞</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>to * surprise</code></td>
+<td style="text-align: left;"><em>to our surprise, to his surprise</em> 等</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[read] {dt} [news&#124;paper&#124;article]</code></td>
+<td style="text-align: left;"><em>they read these articles, reading the paper</em> 等</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>^ having {v}</code></td>
+<td style="text-align: left;"><em>Having started the process, Having said that</em> 等</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[help]{n}</code></td>
+<td style="text-align: left;">an aunt offered financial <em>help</em>, we called people for <em>help</em> 等</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[help]{v} {pr} {v}</code></td>
+<td style="text-align: left;"><em>helped us build</em>, <em>help you keep</em> away 等</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[get] -rid of</code></td>
+<td style="text-align: left;"><em>get outside of, get ahead of, got tired of</em> 等</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>help{-v}</code></td>
+<td style="text-align: left;">名詞としての <em>help</em>（動詞ではない）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>un+ {adj}</code></td>
+<td style="text-align: left;"><em>un</em> で始まる語（<em>un</em> そのものを除く）の後に形容詞が続くもの</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>+ness</code></td>
+<td style="text-align: left;"><em>ness</em> で終わる語（<em>happiness</em>、<em>business</em>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[give] _ _</code></td>
+<td style="text-align: left;">二重目的語の "give"（名詞チャンク2つ）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>%PERSON said</code></td>
+<td style="text-align: left;">人名が何かを言った文</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{@auxpass}</code></td>
+<td style="text-align: left;">受動態助動詞（<em>was</em> built, <em>been</em> given）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{@nsubj} [be]</code></td>
+<td style="text-align: left;">主語名詞の後に "be" の活用形が続くもの</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>{#past} {#past}</code></td>
+<td style="text-align: left;">過去時制トークンが2つ連続するもの</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+  
+    <nav class="tcse-pager tcse-pager--bottom" aria-label="前後のページ">
+      
+        <a href="../search-in-advanced-mode/" class="tcse-pager__link tcse-pager__link--prev" rel="prev">
+          <span class="tcse-pager__arrow" aria-hidden="true">←</span>
+          <span class="tcse-pager__text">
+            <span class="tcse-pager__direction">前</span>
+            <span class="tcse-pager__title">アドバンスト・サーチ</span>
+          </span>
+        </a>
+      
+      
+        <a href="../kwic-concordance-view/" class="tcse-pager__link tcse-pager__link--next" rel="next">
+          <span class="tcse-pager__text">
+            <span class="tcse-pager__direction">次</span>
+            <span class="tcse-pager__title">KWIC コンコーダンス</span>
+          </span>
+          <span class="tcse-pager__arrow" aria-hidden="true">→</span>
+        </a>
+      
+    </nav>
+  
+
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    © 2015–2026
+    <a href="https://yohasebe.com" target="_blank" rel="noopener">長谷部陽一郎</a>
+  </div>
+  
+    <div>
+      Made with
+      <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+        Material for MkDocs
+      </a>
+    </div>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.expand", "search.highlight", "content.tabs"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+  
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  <script>
+    document.querySelectorAll(".tcse-toc-toggle").forEach(function (button) {
+      var root = document.documentElement;
+      var sync = function () { button.setAttribute("aria-pressed", String(!root.classList.contains("tcse-toc-hidden"))); };
+      sync();
+      button.addEventListener("click", function () {
+        var hidden = root.classList.toggle("tcse-toc-hidden");
+        sync();
+        try { localStorage.setItem("tcse-toc", hidden ? "hidden" : "shown"); } catch (e) {}
+      });
+    });
+  </script>
+
+  </body>
+</html>
