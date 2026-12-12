@@ -4,6 +4,7 @@ Main changes to TCSE by version.
 
 ## v13
 
+- **Narrow screens** (v13.10.0) — pages no longer scroll sideways; N-gram and collocation tables scroll on their own. List text is shown at normal weight, and secondary text is darker.
 - **Full transcript view** (v13.9.2) — redesigned; the translation line appears only when there is one. Help links open the documentation in the language of the interface.
 - **Interface text** (v13.9.1) — the remaining English text is translated. One-word slots in advanced search no longer match punctuation.
 - **Saved settings** (v13.9.0) — the settings panel and the list or KWIC view are kept in the browser. **Reset to defaults** clears them.
