@@ -2,6 +2,10 @@
 
 Main changes to TCSE by version.
 
+## v14
+
+- **New interface** (v14.0.0) — TCSE runs without Bootstrap. Analysis has two levels of tabs, word links in N-gram and collocation tables, and a resizable network graph with a list of connections. Controls and dialogs work with the keyboard, and the video player lists its shortcuts.
+
 ## v13
 
 - **Narrow screens** (v13.10.0) — pages no longer scroll sideways; N-gram and collocation tables scroll on their own. List text is shown at normal weight, and secondary text is darker.

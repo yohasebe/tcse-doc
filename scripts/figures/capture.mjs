@@ -13,6 +13,7 @@ import puppeteer from 'puppeteer';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DOCS = path.resolve(here, '../../docs');
 const FIXTURES = path.join(here, 'fixtures');
+const UI = JSON.parse(fs.readFileSync(path.join(here, 'ui-text.json'), 'utf8'));
 const BASE = process.env.TCSE_URL || 'http://localhost:8080/tcse';
 // Window width for the captures: about the width of a documentation page, so the
 // figures are shown near the size of the interface rather than scaled down.
@@ -37,7 +38,9 @@ const dropColons = page => page.evaluate(() => document.querySelectorAll('.doc-p
 // A tooltip left open by the last click would show up in the figure without a reason.
 const dropTooltips = async page => {
   await page.mouse.move(0, 0);
-  await page.evaluate(() => document.querySelectorAll('.tooltip').forEach(e => e.remove()));
+  await page.evaluate(() => {
+    if (!document.activeElement.matches('#modal-text')) document.activeElement.blur();
+  });
 };
 const withHeading = fx => ({ ...fx, heading: `${PH(fx.speaker)} ${PH(fx.title)}`, tr_title: PH(fx.tr_title) });
 const pad = n => String(n).padStart(2, '0');
@@ -137,7 +140,7 @@ async function trimRight(page, clip, margin = 16) {
       range.selectNodeContents(n);
       for (const r of range.getClientRects()) if (inside(r)) max = Math.max(max, r.right + sx);
     }
-    for (const e of document.querySelectorAll('img, svg, canvas, video, input, select, textarea, button, .glyphicon, [style*="outline"], body > div[style*="z-index: 100000"]')) {
+    for (const e of document.querySelectorAll('img, svg, canvas, video, input, select, textarea, button, [style*="outline"], body > div[style*="z-index: 100000"]')) {
       const r = e.getBoundingClientRect();
       if (inside(r)) max = Math.max(max, r.right + sx);
     }
@@ -145,6 +148,16 @@ async function trimRight(page, clip, margin = 16) {
   }, clip);
   const width = Math.min(clip.width, Math.ceil(right + margin - clip.x));
   return width > 0 && width < clip.width * 0.9 ? { ...clip, width } : clip;
+}
+
+async function dialogClip(page) {
+  // Include all of the scrollable content in the still image.
+  await page.addStyleTag({ content: '.tcse-dialog::backdrop{background:white}.tcse-dialog-body{max-height:none}' });
+  return page.$eval('dialog.tcse-dialog[open]', dialog => {
+    const b = dialog.getBoundingClientRect();
+    const m = 12;
+    return { x: b.left - m, y: b.top + window.scrollY - m, width: b.width + 2 * m, height: b.height + 2 * m };
+  });
 }
 
 async function capture(browser, name, fx, ui) {
@@ -157,6 +170,7 @@ async function capture(browser, name, fx, ui) {
   page.on('request', req => {
     const hit = req.method() === 'POST' && Object.keys(answers).find(p => req.url().endsWith(p));
     if (hit) req.respond({ status: 200, contentType: 'application/json', body: answers[hit] });
+    else if (req.method() === 'POST') req.abort();
     else req.continue();
   });
   await page.goto(`${BASE}/${ui}`, { waitUntil: 'networkidle2' });
@@ -193,21 +207,17 @@ async function capture(browser, name, fx, ui) {
   if (fx.modal === 'url') {
     // The URL box of the clip icon; the local address is shown as the public one.
     // The row shown in the schematic figure of the clip icon (talk 900175)
-    await page.click("#response_table .glyphicon-paperclip[talk_id='900175']");
-    await page.waitForSelector('#info_panel #modal-text', { visible: true });
+    await page.click("#response_table .talk_copy[talk_id='900175']");
+    await page.waitForSelector('dialog[open] #modal-text', { visible: true });
     await new Promise(r => setTimeout(r, 800));
     await page.evaluate(() => {
       const t = document.querySelector('#modal-text');
       t.value = t.value.replace(/^https?:\/\/[^/]+\/tcse/, 'https://yohasebe.com/tcse');
+      if (!t.value.startsWith('https://yohasebe.com/tcse/v/900175/')) throw new Error('Unexpected video URL');
       t.focus();
       t.select();
     });
-    await page.addStyleTag({ content: '.modal-backdrop{opacity:0!important}#info_panel{background:#fff}' });
-    clip = await page.evaluate(() => {
-      const b = document.querySelector('#info_panel .modal-content').getBoundingClientRect();
-      const m = 12;
-      return { x: b.left - m, y: b.top + window.scrollY - m, width: b.width + 2 * m, height: b.height + 2 * m };
-    });
+    clip = await dialogClip(page);
   } else if (fx.clip === 'controls') {
     // The buttons above the results, with a ring around the ones the text is about.
     await page.evaluate(({ ring, color }) => {
@@ -228,12 +238,7 @@ async function capture(browser, name, fx, ui) {
     await page.waitForSelector(fx.talk_info ? '#modal_info_panel .tcse-talk-info-table' : '#modal_info_panel .wcloud', { visible: true });
     await new Promise(r => setTimeout(r, 800));
     // Capture the panel on white, with a margin, so its rounded corners show cleanly.
-    await page.addStyleTag({ content: '.modal-backdrop{opacity:0!important}#modal_info_panel{background:#fff}' });
-    clip = await page.evaluate(() => {
-      const b = document.querySelector('#modal_info_panel .modal-content').getBoundingClientRect();
-      const m = 12;
-      return { x: b.left - m, y: b.top + window.scrollY - m, width: b.width + 2 * m, height: b.height + 2 * m };
-    });
+    clip = await dialogClip(page);
   } else {
     clip = await page.evaluate(n => {
       const top = document.querySelector('#result-container').getBoundingClientRect();
@@ -322,7 +327,7 @@ async function captureSegment(browser, name, fx, ui) {
   await page.goto(`${BASE}${SEGMENT_URL}/${fx.lang_id || 0}/f/f`, { waitUntil: 'networkidle2' });
   await page.addStyleTag({ content: PH_CSS });
   const clip = await page.evaluate(fx => {
-    const h = document.querySelector('h4.text-primary');
+    const h = document.querySelector('h4.tcse-blue');
     h.innerHTML = fx.heading;
     const tr = h.nextElementSibling;
     if (tr && tr.matches('p')) tr.remove();
@@ -353,32 +358,37 @@ async function captureVideo(browser, name, fx, ui) {
   page.on('request', r => (/ted\.com|tedcdn|\.m3u8|\.ts(\?|$)/.test(r.url()) ? r.abort() : r.continue()));
   await page.goto(`${BASE}/v/2559/segment/8/${fx.lang_id || 0}/f/f/14/100`, { waitUntil: 'networkidle2' });
   await page.addStyleTag({ content: PH_CSS + '#whirl-ctrl,#timeout_alert{display:none!important}#ted_video{background:#000}' });
-  await page.evaluate((fx, poster) => {
+  await page.evaluate((fx, poster, scale) => {
     const vid = document.querySelector('#ted_video');
     vid.removeAttribute('src');
     vid.setAttribute('poster', poster);
     vid.load();
+    document.querySelector('#play_pause').disabled = false;
     const info = document.querySelector('.video_info');
     info.querySelector('h4').innerHTML = fx.heading;
     const trt = info.querySelector('h4 + div');
     if (trt) { if (fx.lang_id) trt.innerHTML = fx.tr_title; else trt.remove(); }
     const cells = [...info.querySelectorAll('.info_table td')];
     const vals = ['May 14, 2021', fx.event_ph, '12:18', 'TED Stage Talk',
-      "168.2 <span class='label lv3'>medium</span>", "64.3 <span class='label lv2'>easy</span>", fx.speaker_ph];
-    cells.forEach((td, i) => { if (vals[i] !== undefined) td.innerHTML = vals[i]; });
-    const ps = [...info.querySelectorAll(':scope > p')];
-    ps.slice(-2).forEach(p => { if (p.className) { if (fx.lang_id) p.textContent = fx.tr_desc; else p.remove(); } else p.textContent = fx.desc; });
+      `168.2 <span class='tcse-badge lv3'>${scale.medium}</span>`, `64.3 <span class='tcse-badge lv2'>${scale.easy}</span>`, fx.speaker_ph];
+    cells.forEach((td, i) => { if (i < vals.length) td.innerHTML = vals[i]; else td.closest('tr').remove(); });
+    info.querySelector(':scope > p:not([class]):has(b) + p').textContent = fx.desc;
+    const translated = info.querySelector(':scope > p[class^="lcode_"]');
+    if (translated) {
+      if (fx.lang_id) translated.textContent = fx.tr_desc;
+      else translated.remove();
+    }
     const tr = !!fx.lang_id;
     const lcode = (document.querySelector('td.sec_tr') || {}).className || 'sec_tr lcode_en';
     document.querySelector('#fulltext_table tbody').innerHTML = fx.rows.map((r, i) => {
       const [m, s2] = r.time.split(':').map(Number);
       // Row 8 is the searched segment of the page URL, which the server marks as matched
       return `<tr id='${i + 1}' class='segline p_init${i + 1 === 8 ? ' matched' : ''}${i + 1 === fx.video.current ? ' highlighted' : ''}'>` +
-        `<td class='seq'>${i + 1}</td><td class='cog'><span class='glyphicon glyphicon-time'></span></td><td class='time'>${r.time}</td>` +
+        `<td class='seq'>${i + 1}</td><td class='cog'>${TCSE.icon('clock')}</td><td class='time'>${r.time}</td>` +
         `<td class='sec' millisec='${(m * 60 + s2) * 1000}'><span class='en'>${r.en.replace(/\[\[|\]\]|\{\{|\}\}/g, '')}</span><br /></td>` +
         `<td class='${lcode}'><span class='tr'>${tr ? r.tr : ''}</span></td></tr>`;
     }).join('');
-  }, { ...withHeading(fx), event_ph: PH(fx.event), speaker_ph: PH(fx.speaker) }, POSTER);
+  }, { ...withHeading(fx), event_ph: PH(fx.event), speaker_ph: PH(fx.speaker) }, POSTER, UI[ui].ui_scale_words);
   await page.evaluate(({ ringColor, ...v }) => {
     // Script-level variables of the page, so they are set by name.
     duration = 738; // eslint-disable-line no-undef

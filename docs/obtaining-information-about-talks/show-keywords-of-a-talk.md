@@ -2,6 +2,8 @@
 
 Click the keywords icon in a result row to open the keyword panel of that talk.
 
+On narrow screens, open **Details** in the row and choose **Show Talk Keywords**.
+
 ![The keywords icon](../finding-talks/images/07.svg)
 
 ![The keyword panel](../finding-talks/images/08.png)

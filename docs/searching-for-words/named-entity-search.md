@@ -16,7 +16,7 @@ TCSE can search for named entities found by spaCy's named entity recognizer. In 
 
 ## Entity types in the Collocation mode
 
-Entity types also work in the **Collocation** mode. On the **1-gram** tab, `%PERSON` shows how often person names occur in the corpus. On the 2-gram and longer tabs, you can see frequent patterns with entities, such as `%PERSON said` or `in %GPE`. Clicking an n-gram opens the matching advanced search.
+Entity types also work in the **Collocation** mode. Choose **N-gram**, then **1 word**: a search for `%PERSON` shows how often person names occur in the corpus. With **2 words** or more selected, you can see frequent patterns with entities, such as `%PERSON said` or `in %GPE`. Clicking a word in an n-gram opens the matching advanced search.
 
 ## Entity types
 

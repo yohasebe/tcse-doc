@@ -10,7 +10,7 @@
     "sleep": 1500
    },
    {
-    "click": "#const-descriptions a.const_description"
+    "click": "#const-descriptions .const_description"
    },
    {
     "wait": "#construction_list",

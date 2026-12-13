@@ -30,8 +30,8 @@ export async function searchForm(m, t, spec) {
   };
   const as = (id, c) => ({ id, ...c });
 
-  const q = await input(m, MARGIN, 0, 340, spec.query || '');
-  const b = await button(m, MARGIN + 364, 2, t.button_search, { h: 30 });
+  const q = await input(m, MARGIN, 0, 420, spec.query || '');
+  const b = await button(m, MARGIN + 444, 0, t.button_search);
   addRow([as('query', q), as('search', b)]);
 
   for (const id of spec.show || []) {
@@ -65,9 +65,9 @@ export async function searchForm(m, t, spec) {
       const c = await checkbox(m, a.box.x + a.box.w + 16, 0, !!set.stop, [{ t: t.stop_automatically, weight: 700 }]);
       addRow([as('earlier', a), as('stop', c)]);
     } else if (id === 'talkButtons') {
-      const opts = { fill: '#fff', color: COLOR.primary, stroke: COLOR.border, size: 11, weight: 400, h: 26, padX: 10 };
+      const opts = { fill: '#fff', color: COLOR.blue, stroke: COLOR.border };
       const a = await button(m, MARGIN, 0, t.list_all_talks, opts);
-      const c = await button(m, a.box.x + a.box.w + 8, 0, t.feeling_lucky, opts);
+      const c = await button(m, a.box.x + a.box.w + 8, 0, t.feeling_lucky, { ...opts, color: COLOR.muted });
       addRow([as('listAll', a), as('lucky', c)]);
     }
   }

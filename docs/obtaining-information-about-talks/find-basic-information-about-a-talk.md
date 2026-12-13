@@ -2,6 +2,8 @@
 
 Click the talk ID in a result row to open the talk information panel. The segment number and the time in a result row also open it, and so do the speaker name and the title in the results of a talk information search and in the list of all talks.
 
+Use Tab and Shift+Tab to move between controls in the dialog. Press Escape to close it and return focus to the control that opened it.
+
 ![The talk ID](images/01.svg)
 
 ![The talk information panel](images/02.png)

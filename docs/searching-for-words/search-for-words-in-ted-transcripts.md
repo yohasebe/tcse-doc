@@ -9,6 +9,10 @@
 
 *Example data for illustration, not taken from the corpus.*
 
+On narrow screens, open **Details** in a result row to see the full transcript, the talk keywords or the direct video URL. The URL is available only for talks with video.
+
+Use Tab to enter the results, the arrow keys to move between controls, and Enter or Space to activate one. A tooltip appears when you point at an icon or move keyboard focus to it. Press Escape to dismiss it.
+
 ## What a search matches
 
 A search looks for the text anywhere in the English transcripts and ignores case. It also matches inside longer words: `important` finds *importantly* as well. A match that is a whole word is shown in red; a match inside a longer word has a yellow background. The search text must be at least two characters long and cannot contain `_`. Matches are not highlighted when the search text contains `*` or characters other than letters and spaces.

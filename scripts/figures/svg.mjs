@@ -6,7 +6,8 @@ export const COLOR = {
   primaryLight: '#76b2c4',
   danger: '#a94442',
   text: '#333',
-  muted: '#777',
+  muted: '#696969',
+  blue: '#337ab7',
   border: '#ccc',
   inputBorder: '#ddd',
   rowBg: '#f9f9f9',
@@ -80,20 +81,20 @@ export function svgDoc(w, h, body, label) {
 
 // Controls. Each returns {svg, box} where box is the area to ring.
 
-export async function button(m, x, y, label, { fill = COLOR.primary, color = '#fff', size = 12, weight = 700, h = 30, padX = 14, stroke } = {}) {
+export async function button(m, x, y, label, { fill = COLOR.primary, color = '#fff', size = 14, weight = 700, h = 34, padX = 12, stroke } = {}) {
   const w = Math.ceil(await m(label, size, weight)) + padX * 2;
   const svg = rect(x, y, w, h, { fill, rx: 4, stroke: stroke || 'none' }) +
     text(x + w / 2, y + h / 2 + size * 0.36, label, { size, weight, fill: color, anchor: 'middle' });
   return { svg, box: { x, y, w, h } };
 }
 
-export async function input(m, x, y, w, value, { h = 34, size = 15 } = {}) {
-  const svg = rect(x, y, w, h, { fill: '#fff', stroke: COLOR.primary, sw: 2, rx: 4 }) +
+export async function input(m, x, y, w, value, { h = 34, size = 14 } = {}) {
+  const svg = rect(x, y, w, h, { fill: '#fff', stroke: COLOR.border, rx: 4 }) +
     (value ? text(x + 12, y + h / 2 + size * 0.36, value, { size }) : '');
   return { svg, box: { x, y, w, h } };
 }
 
-export async function select(m, x, y, value, { size = 12, h = 26, minW = 140 } = {}) {
+export async function select(m, x, y, value, { size = 14, h = 34, minW = 200 } = {}) {
   const w = Math.max(minW, Math.ceil(await m(value, size)) + 40);
   const cx = x + w - 14, cy = y + h / 2;
   const svg = rect(x, y, w, h, { fill: '#fff', stroke: COLOR.border, rx: 4 }) +

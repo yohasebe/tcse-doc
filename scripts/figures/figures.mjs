@@ -3,7 +3,7 @@
 import { COLOR, rect, bar, ring, step, text, arrow, svgDoc } from './svg.mjs';
 import { searchForm } from './forms.mjs';
 
-const BADGES = ['#5bc0de', '#d9534f', '#f0ad4e', '#5bc0de', '#d9534f', '#f0ad4e', '#5bc0de'];
+const BADGES = ['rgba(220,80,70,0.8)', 'rgba(100,185,200,0.8)', 'rgba(220,150,80,0.8)'];
 
 // The results toolbar: view toggle, then pagination.
 function toolbar(x, y, label, out) {
@@ -20,7 +20,7 @@ function toolbar(x, y, label, out) {
 }
 
 function rowHead(x, cy, i, out) {
-  out.push(rect(x, cy - 6, 16, 12, { fill: BADGES[i], rx: 3 }));
+  out.push(rect(x, cy - 6, 16, 12, { fill: BADGES[i % BADGES.length], rx: 3 }));
   out.push(rect(x + 24, cy - 4, 30, 8, { fill: COLOR.primary, rx: 4, opacity: 0.85 }));
 }
 
@@ -149,11 +149,11 @@ FIGURES['searching-for-words/13'] = (m, t, ctx) => videoTypes(m, t, ctx.videoTyp
 
 // One result row with its icons; `mark` rings one part: id, position, time, text, keywords, play, link, sentence.
 const ICON = {
-  text: (x, y) => [0, 4, 8, 12].map(d => rect(x, y + d, 16, 2, { fill: '#444' })).join(''),
-  keywords: (x, y) => `<path d="M${x + 4} ${y} h6 l7 7 l-6 6 l-7 -7 v-6 z" fill="#444"/><circle cx="${x + 6.5}" cy="${y + 3}" r="1.4" fill="#fff"/>` +
-    `<path d="M${x + 1} ${y + 2} v5 l7 7" stroke="#444" stroke-width="1.6" fill="none"/>`,
-  play: (x, y) => `<path d="M${x + 3} ${y} L${x + 15} ${y + 7} L${x + 3} ${y + 14} z" fill="${COLOR.danger}"/>`,
-  link: (x, y) => `<path d="M${x + 11} ${y + 3} L${x + 4} ${y + 10} a2.5 2.5 0 0 0 3.5 3.5 L${x + 15} ${y + 6} a4 4 0 0 0 -5.5 -5.5 L${x + 2} ${y + 8}" stroke="#444" stroke-width="1.5" fill="none"/>`,
+  text: (x, y) => [0, 4, 8, 12].map(d => rect(x, y + d, 16, 1.5, { fill: COLOR.text, rx: 0.75 })).join(''),
+  keywords: (x, y) => `<path d="M${x + 4} ${y} h6 l7 7 l-6 6 l-7 -7 v-6 z" fill="${COLOR.text}"/><circle cx="${x + 6.5}" cy="${y + 3}" r="1.4" fill="#fff"/>` +
+    `<path d="M${x + 1} ${y + 2} v5 l7 7" stroke="${COLOR.text}" stroke-width="1.6" fill="none"/>`,
+  play: (x, y) => `<path d="M${x + 4} ${y + 1} q0 -1 1 -0.5 l10 6 q1 0.5 0 1 l-10 6 q-1 0.5 -1 -0.5 z" fill="${COLOR.danger}"/>`,
+  link: (x, y) => `<path d="M${x + 11} ${y + 3} L${x + 4} ${y + 10} a2.5 2.5 0 0 0 3.5 3.5 L${x + 15} ${y + 6} a4 4 0 0 0 -5.5 -5.5 L${x + 2} ${y + 8}" stroke="${COLOR.text}" stroke-width="1.5" fill="none"/>`,
 };
 
 export async function resultRow(m, t, mark, { sentence = 'Sleep is important for memory.', keyword = 'important' } = {}) {
@@ -161,7 +161,7 @@ export async function resultRow(m, t, mark, { sentence = 'Sleep is important for
   const y = 20, h = 46, cy = y + h / 2;
   out.push(rect(10, y, 760, h, { fill: COLOR.rowBg }));
   const parts = {};
-  out.push(rect(20, cy - 8, 18, 16, { fill: '#d9534f', rx: 3 }), text(29, cy + 4.5, '3', { size: 11, weight: 700, fill: '#fff', anchor: 'middle' }));
+  out.push(rect(20, cy - 8, 18, 16, { fill: BADGES[2], rx: 3 }), text(29, cy + 4.5, '3', { size: 11, weight: 700, fill: '#fff', anchor: 'middle' }));
   out.push(text(52, cy + 5, '900175', { size: 14, weight: 700, fill: COLOR.primary }));
   parts.id = { x: 47, y: cy - 13, w: 58, h: 26 };
   out.push(text(152, cy - 3, '107', { size: 12, fill: '#555', anchor: 'end' }), text(152, cy + 13, '[0.79]', { size: 12, fill: '#555', anchor: 'end' }));
@@ -173,12 +173,14 @@ export async function resultRow(m, t, mark, { sentence = 'Sleep is important for
   // Sentence with the keyword in red.
   const [before, after] = sentence.split(keyword);
   let tx = 350;
-  out.push(text(tx, cy + 5, before, { size: 13, weight: 700, fill: '#555' }));
-  tx += await m(before, 13, 700);
-  out.push(text(tx, cy + 5, keyword, { size: 13, weight: 700, fill: COLOR.danger }));
-  tx += await m(keyword, 13, 700);
-  out.push(text(tx, cy + 5, after, { size: 13, weight: 700, fill: '#555' }));
-  tx += await m(after, 13, 700);
+  out.push(text(tx, cy + 5, before, { size: 14, fill: '#555' }));
+  tx += await m(before, 14);
+  const matchWidth = await m(keyword, 14, 700);
+  out.push(rect(tx, cy - 9, matchWidth, 18, { fill: COLOR.keyBg }));
+  out.push(text(tx, cy + 5, keyword, { size: 14, weight: 700, fill: COLOR.danger }));
+  tx += matchWidth;
+  out.push(text(tx, cy + 5, after, { size: 14, fill: '#555' }));
+  tx += await m(after, 14);
   parts.sentence = { x: 336, y: cy - 13, w: tx - 332, h: 26 };
   // mark: one part to ring, or {part: step number} for several numbered parts.
   if (typeof mark === 'string') out.push(ring(parts[mark], 3));

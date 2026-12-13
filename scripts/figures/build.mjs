@@ -24,7 +24,7 @@ const live = await browser.newPage();
 await live.goto(`${BASE}/en`, { waitUntil: 'networkidle2' });
 const ctx = {
   videoTypes: await live.$$eval('#vd_type_table tr', rows => rows.map(tr => {
-    const label = tr.querySelector('span.label');
+    const label = tr.querySelector('span.tcse-badge');
     const box = tr.querySelector('input[name="vd_type_checkboxes"]');
     if (!label || !box) return null;
     return { name: label.textContent.trim(), count: Number(box.dataset.count),

@@ -11,6 +11,9 @@
     "sleep": 3000
    },
    {
+    "click": "#ngram_panel"
+   },
+   {
     "click": "[id=\"1gram_panel\"]",
     "sleep": 3000
    },

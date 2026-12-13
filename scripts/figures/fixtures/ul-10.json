@@ -11,8 +11,7 @@
     "sleep": 3000
    },
    {
-    "click": "#colloc_2gram_panel",
-    "sleep": 3000
+    "click": "#collocation_panel"
    },
    {
     "wait": "#result-container table.collocation-table tbody td"

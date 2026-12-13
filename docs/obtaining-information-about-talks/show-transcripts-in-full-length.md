@@ -2,6 +2,8 @@
 
 Click the transcript icon in a result row to open the whole transcript of that talk in a new window.
 
+On narrow screens, open **Details** in the row and choose **Show All Segments**.
+
 ![The transcript icon](images/06.svg)
 
 ![The full transcript](images/07.png)

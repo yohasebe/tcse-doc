@@ -7,6 +7,7 @@ Click **Constructions** under **Mode** to switch to Construction mode. The page 
 ## Categories
 
 The constructions are in six categories. Click a category button to show only that category; the number in each button is the number of constructions in it.
+On narrow screens, choose a category from the drop-down list.
 
 - **Collocation**: verb + preposition and adjective + preposition patterns (*accuse _ of*, *afraid of*)
 - **Discourse**: discourse markers and connectors (*as a matter of fact*, *as a result*)

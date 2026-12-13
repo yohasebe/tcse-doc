@@ -6,11 +6,13 @@ Collocation analysis shows which words frequently co-occur with your search word
 
 1. Click **Collocation** under **Mode** to switch to Collocation mode
 2. Type a word and click **SEARCH**
-3. Click the **Colloc 2** or **Colloc 3** tab
+3. Choose **Collocation** in the top row of tabs, then **2 words** or **3 words** in the second row
 
-**Colloc 2** lists pairs of two adjacent words that contain the search word; **Colloc 3** lists sequences of three words.
+Use **Tab** to reach the active tab in each row. **Left** and **Right** switch tabs within that row. **Home** selects the first tab and **End** the last.
 
-![Colloc 2 results for decision, sorted by MI](images/10.png)
+Choose **2 words** for adjacent pairs containing the search word or **3 words** for sequences of three words.
+
+![Two-word results for decision, sorted by MI](images/10.png)
 
 ## Sort options
 
@@ -25,14 +27,16 @@ Use the **Sort by** buttons to sort the list by one of these measures. Click **C
 
 ## Lemma-based grouping
 
-Collocation results are **grouped by lemma** (base form), so the inflected forms of a pair appear as one entry. Searching for *make* in Colloc 2 gives, among others:
+Collocation results are **grouped by lemma** (base form), so the inflected forms of a pair appear as one entry. Searching for *make* in the two-word table gives, among others:
 
 - *make + mistake* — combining *make mistakes*, *makes mistakes*, *made mistakes* and *making mistakes*
 - *make + decision* — combining the inflected forms of the same two words
 
-The frequency shown for each pair is the sum over those forms. Hover over a lemma to see the surface forms that were aggregated. Click a row to search for its examples with lemma search syntax (`[lemma]{pos}`). The search uses one part of speech for each word, so its count can differ from **Freq**.
+The frequency shown for each pair is the sum over those forms. When a lemma has more than one form, the **Forms** button shows their count. Click it to open or close the list.
 
-Colloc 2 counts **adjacent** pairs, so *make a mistake* is not part of *make + mistake*: the article sits between the two words, which puts that phrase in the three-word series behind Colloc 3.
+Click any word link in the row to search for examples of the whole combination with lemma search syntax (`[lemma]{pos}`). Use the arrow keys to move between word links and Enter to follow one. The search uses one part of speech for each word, so its count can differ from **Freq**.
+
+The two-word table counts **adjacent** pairs. In *make a mistake*, the article separates *make* and *mistake*, so look for the phrase in the three-word table.
 
 ### What the numbers cover
 

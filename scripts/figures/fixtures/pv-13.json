@@ -86,7 +86,7 @@
   "from": 5,
   "to": 10,
   "ring": [
-   "tr[id=\"8\"] td.cog span"
+   "tr[id=\"8\"] td.cog svg"
   ],
   "scroll": false
  },

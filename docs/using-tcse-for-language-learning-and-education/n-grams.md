@@ -1,6 +1,8 @@
 # N-grams
 
-To look at n-grams in TED Talks, click **Collocation** under **Mode** to switch to Collocation mode, type a word, and click **SEARCH**. The **Network** tab usually opens first (the **2-gram** tab opens when there are too few words for a graph); click **2-gram** or another n-gram tab to see the tables described here.
+Click **Collocation** under **Mode**, type a word and click **SEARCH**. The top row of tabs selects the analysis. Choose **N-gram**, then select **1 word**, **2 words**, **3 words** or **4 words** in the second row. The **Network** tab usually opens first. If there are too few words for a graph, TCSE opens **N-gram** with **2 words** selected.
+
+Use **Tab** to reach the active tab in each row. **Left** and **Right** switch tabs within that row. **Home** selects the first tab and **End** the last.
 
 ![Collocation button under Mode](images/06.png)
 
@@ -8,19 +10,19 @@ An n-gram is a sequence of *n* consecutive items. Their frequencies show which s
 
 ## N-gram tabs
 
-There are four n-gram tabs, **1-gram** to **4-gram**. Here *n* counts **items, not words**. A named entity (*the united states*, *new york*) and a group of nouns inside a longer noun phrase (*immune system*) each count as one item, so a 1-gram can be several words long. Other words are counted one by one, and articles inside a noun phrase are left out. See [Multi-word items](#multi-word-items) below.
+Here *n* counts **items**. A named entity (*the united states*, *new york*) and a group of nouns inside a longer noun phrase (*immune system*) each count as one item, so a 1-gram can be several words long. Other words are counted one by one, and articles inside a noun phrase are left out. See [Multi-word items](#multi-word-items) below.
 
-The results for *wait* on the **2-gram** tab:
+Results for *wait* with **2 words** selected.
 
 ![2-gram results for wait](images/07.png)
 
-Each row shows the n-gram, the part of speech of the search word (**Target POS**), the frequency (**Freq**), and the number of talks it occurs in (**Talks**). Rows are ordered by the number of talks, then by frequency, and up to 500 are shown. **ALL** lists n-grams that occur in two or more talks; **#1**, **#2**, and so on list those that occur in three or more. Click a row to search for its examples in the transcripts.
+Each row shows the n-gram, the part of speech of the search word (**Target POS**), the frequency (**Freq**), and the number of talks it occurs in (**Talks**). Rows are ordered by the number of talks, then by frequency, and up to 500 are shown. **All** lists n-grams that occur in two or more talks; **1st word**, **2nd word**, and so on list those that occur in three or more. Click any word link in a row to find examples of the whole n-gram in the transcripts. Use the arrow keys to move between links and Enter to follow one.
 
-The **Colloc** and **Network** tabs use a separate series in which every item is a single word. Because the two series count different units, the same string can have different frequencies in them.
+The **Collocation** and **Network** tabs use a separate series in which every item is a single word. Because the two series count different units, the same string can have different frequencies in them.
 
 ## Position of the search word
 
-Above the table is a list of positions: **ALL** shows n-grams with the search word in any position, **#1** only those where it comes first, **#2** only those where it comes second, and so on. Click a line to switch.
+Use the buttons above the table to choose the position of the search word. **All** includes every position. Choose **1st word** to see sequences that start with the search word, or **2nd word** for sequences where it comes second.
 
 ![2-gram results with wait in the first position](images/14.png)
 
@@ -36,4 +38,4 @@ The tables also contain n-grams in which a named entity is replaced by its type,
 
 ## Collocation analysis and network
 
-The **Colloc 2** and **Colloc 3** tabs list collocations of the search word grouped by lemma; see [Collocation analysis](collocation-analysis.md). The **Network** tab draws them as a graph; see [Collocation network](collocation-network.md).
+The **2 words** and **3 words** tabs under **Collocation** list collocations of the search word grouped by lemma; see [Collocation analysis](collocation-analysis.md). The **Network** tab draws them as a graph; see [Collocation network](collocation-network.md).
