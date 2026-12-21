@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 597 146" width="597" height="146" role="img" aria-label="I'm feeling lucky">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 168" width="674" height="168" role="img" aria-label="I'm feeling lucky">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9aa0a6"/></marker></defs>
-<rect x="0" y="0" width="597" height="146" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
-<g transform="translate(0 26)"><rect x="44" y="0" width="420" height="34" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/><rect x="488" y="0" width="79" height="34" rx="4" fill="#1b809e" stroke="none" stroke-width="1"/><text x="527.5" y="22.04" font-family="'Noto Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">SEARCH</text></g>
-<g transform="translate(0 86)"><rect x="44" y="0" width="110" height="34" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/><text x="99" y="22.04" font-family="'Noto Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#337ab7" text-anchor="middle" style="white-space:pre">List All Talks</text><rect x="162" y="0" width="140" height="34" rx="4" fill="#fff" stroke="#ccc" stroke-width="1"/><text x="232" y="22.04" font-family="'Noto Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#696969" text-anchor="middle" style="white-space:pre">I'm feeling lucky</text></g>
-<rect x="157" y="81" width="150" height="44" rx="7" fill="none" stroke="#f0ad4e" stroke-width="3"/>
+<rect x="0" y="0" width="674" height="168" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<g transform="translate(0 26)"><g stroke="rgb(194, 202, 211)" stroke-width="1">
+    <path d="M535 0 H50 q-6 0 -6 6 v28 q0 6 6 6 H535Z" fill="#fff"/>
+    <path d="M535 0 H638 q6 0 6 6 v28 q0 6 -6 6 H535Z" fill="rgb(20, 111, 139)"/>
+  </g><text x="56" y="25" font-family="'Noto Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="400" fill="#333" text-anchor="start" style="white-space:pre"></text><g transform="translate(551 12)" fill="none" stroke="rgb(255, 255, 255)" stroke-width="2">
+    <circle cx="6" cy="6" r="5"/><path d="M10 10l5 5" stroke-linecap="round"/>
+  </g><text x="575" y="25" font-family="'Noto Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="rgb(255, 255, 255)" text-anchor="start" style="white-space:pre">SEARCH</text></g>
+<g transform="translate(0 92)"><text x="44" y="14.68" font-family="'Noto Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="rgb(20, 111, 139)" text-anchor="start" style="white-space:pre">List All Talks</text><text x="44" y="44.68" font-family="'Noto Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="rgb(20, 111, 139)" text-anchor="start" style="white-space:pre">I'm feeling lucky</text></g>
+<rect x="39" y="117" width="109" height="30" rx="7" fill="none" stroke="#f0ad4e" stroke-width="3"/>
 </svg>

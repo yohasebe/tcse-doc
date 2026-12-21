@@ -1,6 +1,6 @@
 # Constructions
 
-Click **Constructions** under **Mode** to switch to Construction mode. The page lists **1,167 constructions**, from fixed expressions to partly schematic patterns.
+Click **Constructions** in the header to switch to Construction mode. The page lists **1,167 constructions**, from fixed expressions to partly schematic patterns.
 
 ![List of constructions](images/13.png)
 

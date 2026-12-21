@@ -1,7 +1,7 @@
 # Search in advanced mode
 
 1. Type a query in the [advanced search syntax](advanced-search-query-syntax.md)
-2. Make sure **Search Target** is set to **English Transcript**
+2. Make sure **Search Target** is set to **English**
 3. Check **Advanced Search**
 4. Click **SEARCH**
 

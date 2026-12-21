@@ -21,13 +21,27 @@ const measure = await makeMeasurer(page);
 // Facts read from the running TCSE page, for figures that show them.
 const BASE = process.env.TCSE_URL || 'http://localhost:8080/tcse';
 const live = await browser.newPage();
+await live.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
 await live.goto(`${BASE}/en`, { waitUntil: 'networkidle2' });
+const controls = await live.evaluate(() => {
+  const selected = getComputedStyle(document.querySelector('#lang_en').parentElement);
+  const search = getComputedStyle(document.querySelector('#execute'));
+  return {
+    match: search.getPropertyValue('--tcse-match').trim(),
+    queryWidth: parseFloat(search.getPropertyValue('--tcse-query-rest')),
+    queryHeight: parseFloat(search.height),
+    selected: selected.backgroundColor, selectedText: selected.color,
+    search: search.backgroundColor, searchText: search.color,
+    border: getComputedStyle(document.querySelector('[role="radiogroup"]')).borderColor,
+    link: getComputedStyle(document.querySelector('#list_all')).color,
+  };
+});
 const ctx = {
-  videoTypes: await live.$$eval('#vd_type_table tr', rows => rows.map(tr => {
-    const label = tr.querySelector('span.tcse-badge');
+  videoTypes: await live.$$eval('#vd_type_table label', rows => rows.map(tr => {
+    const label = tr.querySelector('.tcse-vdot');
     const box = tr.querySelector('input[name="vd_type_checkboxes"]');
     if (!label || !box) return null;
-    return { name: label.textContent.trim(), count: Number(box.dataset.count),
+    return { name: box.dataset.name, count: Number(box.dataset.count),
              color: getComputedStyle(label).backgroundColor };
   }).filter(Boolean)),
 };
@@ -38,7 +52,7 @@ for (const [id, make] of Object.entries(FIGURES)) {
   if (only.length && !only.includes(id)) continue;
   const [section, name] = id.split('/');
   for (const lang of ['en', 'ja']) {
-    const svg = await make(measure, { ...UI[lang], lang }, ctx);
+    const svg = await make(measure, { ...UI[lang], lang, controls }, ctx);
     const file = path.join(DOCS, section, 'images', lang === 'en' ? `${name}.svg` : `${name}.ja.svg`);
     fs.writeFileSync(file, svg);
     console.log(path.relative(DOCS, file));

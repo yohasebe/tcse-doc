@@ -5,17 +5,19 @@
 
 ![The search box](images/03.svg)
 
+The search box widens as you type a long query and shrinks as you delete text. On narrow screens it uses the full available width.
+
 ![Search results](images/04.png)
 
 *Example data for illustration, not taken from the corpus.*
 
 On narrow screens, open **Details** in a result row to see the full transcript, the talk keywords or the direct video URL. The URL is available only for talks with video.
 
-Use Tab to enter the results, the arrow keys to move between controls, and Enter or Space to activate one. A tooltip appears when you point at an icon or move keyboard focus to it. Press Escape to dismiss it.
+Use Tab to enter the results, the arrow keys to move between controls, and Enter or Space to activate one. Pause over an icon for about 0.4 seconds to see its description at the bottom left of the screen. With keyboard focus, the description appears immediately. Press Escape to dismiss it.
 
 ## What a search matches
 
-A search looks for the text anywhere in the English transcripts and ignores case. It also matches inside longer words: `important` finds *importantly* as well. A match that is a whole word is shown in red; a match inside a longer word has a yellow background. The search text must be at least two characters long and cannot contain `_`. Matches are not highlighted when the search text contains `*` or characters other than letters and spaces.
+A search looks for the text anywhere in the English transcripts and ignores case. It also matches inside longer words: `important` finds *importantly* as well. Both kinds of matches appear in bold red text. The search text must be at least two characters long and cannot contain `_`. Matches are not highlighted when the search text contains `*` or characters other than letters and spaces.
 
 To search by part of speech, lemma, or grammatical relation, use [advanced search](search-in-advanced-mode.md).
 
@@ -31,9 +33,11 @@ When **Use Expanded Segments** is checked (the default), segment boundaries are 
 
 ## Pages
 
-Results are shown 200 at a time. Use the page numbers above or below the results, or **Prev 200** and **Next 200**, to move between pages. The [KWIC view](kwic-concordance-view.md) shows the same results with the keyword aligned in the center.
+Results are shown 200 at a time. Use the page numbers above or below the results, or the left and right arrows, to move between pages. The [KWIC view](kwic-concordance-view.md) shows the same results with the keyword aligned in the center.
 
 ## Result order
+
+Open **More settings** → **Results** to change the order.
 
 Results are shown in random order by default, so that the first page is not filled by the same few talks.
 

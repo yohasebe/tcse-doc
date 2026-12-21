@@ -9,4 +9,8 @@ Run them from `scripts/` after `npm install`.
 
 Screenshots of talks use invented speakers, titles, and text from the fixtures; names and titles are shown as gray blocks. Screenshots of n-gram statistics and of the construction list show the corpus data as it is.
 
-`ui-text.json` is a copy of `public/js/ui_text.json` from TCSE. Copy it again when the interface text changes, then rebuild the figures.
+`ui-text.json` is taken from TCSE. To refresh it without the two messages containing contact addresses, run this from `scripts/`, then rebuild the figures.
+
+```sh
+node -e 'const ui = require(process.argv[1]); for (const t of Object.values(ui)) { delete t.using_and_citing_text; delete t.biblio_message; } process.stdout.write(JSON.stringify(ui))' ../../tcse/public/js/ui_text.json > figures/ui-text.json
+```

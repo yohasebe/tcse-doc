@@ -2,6 +2,17 @@
 
 Main changes to TCSE by version.
 
+## v15
+
+- **Display and search results** (v15.0.0) — Choose a light or dark theme and a display density. Set the text size to Standard or Large. Wide screens show talk details and context beside results. Translation names follow the interface language.
+- **New talks** (v15.0.0) — 288 talks are added. The corpus has 6,707 talks. 19 of the new talks have a Japanese translation.
+- **New translations** (v15.0.0) — Translations in 31 languages are added to 1,216 talks.
+- **Collocations** (v15.0.0) — Tables group matches by lemma and part of speech before applying thresholds. The network shows MI for one connection at a time. A link from an inflected form keeps that form.
+- **Talk ratings** (v15.0.0) — Speed and difficulty use only talks with valid measurements for each scale. Reading ease is labeled Flesch.
+- **Corrected data** (v15.0.0) — Some translations are matched to different English lines. Sentence durations and speaking speed are recalculated. Noun chunks before punctuation are found, so searches such as `_ .` return more rows.
+- **Rebuilt statistics** (v15.0.0) — Similar talks are compared over all words of both talks, so the lists differ from earlier versions. Construction counts equal the number of rows in the search they open. Counts and scores differ slightly from earlier versions.
+- **Exports** (v15.0.0) — Advanced Search exports list every word of a matched noun chunk or named entity. Export again any earlier files that need them.
+
 ## v14
 
 - **New interface** (v14.0.0) — TCSE runs without Bootstrap. Analysis has two levels of tabs, word links in N-gram and collocation tables, and a resizable network graph with a list of connections. Controls and dialogs work with the keyboard, and the video player lists its shortcuts.

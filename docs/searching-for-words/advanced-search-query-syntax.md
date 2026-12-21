@@ -54,6 +54,12 @@ A bare `_` matches any noun chunk; `_{COND}` additionally constrains the chunk b
 - Conditions of different kinds mix freely in a disjunction: `_{pron|%PERSON}` matches a chunk headed by a pronoun **or** belonging to a PERSON entity, that is, a human referent.
 - Named-entity types are accepted: `_{%PERSON}` matches a chunk whose head token belongs to a PERSON entity; types can be combined with `|` (`_{%PERSON|%ORG}`); the complement `_{-%PERSON}` includes chunks headed by non-entity tokens. Unknown type names are rejected.
 
+`[give|send|tell|show|offer] _ _` finds forms of any of the five lemmas followed by two noun chunks. In *gave us a second chance*, the chunks are *us* and *a second chance*. Check the context to see whether each match is a double-object construction.
+
+![Two noun chunks after one of five verbs](images/14.png)
+
+*Example data for illustration, not taken from the corpus.*
+
 Example: `[give|send|tell|show|offer] _{pron} _` finds candidates for double-object (ditransitive) instances in this word order. Whether the recipient is a pronoun is judged by the root of the first noun chunk; replacing `_{pron}` with `_{-pron}` finds the candidates whose recipient is not a pronoun.
 
 ### Lemma echo: `:N` and `=N`

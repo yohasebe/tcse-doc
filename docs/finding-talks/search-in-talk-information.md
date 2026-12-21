@@ -12,7 +12,7 @@ A talk information search finds talks rather than sentences. It looks in the tit
 
 *Example data for illustration, not taken from the corpus.*
 
-Each result shows the talk's title, description, and extracted keywords, with the search words in red. The icons on the first line open the full transcript, the keyword panel, and the video, and show the URL of the video.
+Each result shows the talk's title, description, and extracted keywords, with matches highlighted. The icons on the first line open the full transcript, the keyword panel, and the video, and show the URL of the video.
 
 ## How talks are matched
 

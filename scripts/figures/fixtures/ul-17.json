@@ -7,7 +7,7 @@
   "query": "decision",
   "steps": [
    {
-    "wait": "#result-container svg circle",
+    "wait": "#result-container svg[role=group]",
     "sleep": 3000
    },
    {
@@ -17,7 +17,6 @@
   "clip": [
    "#tab-buttons",
    "#result-container"
-  ],
-  "height": 880
+  ]
  }
 }

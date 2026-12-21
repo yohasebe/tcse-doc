@@ -1,6 +1,6 @@
 # Play a randomly selected talk
 
-Click **I'm feeling lucky**. A video window opens with a randomly selected talk that has a video, starting from the beginning. If a **Translation** language is chosen, the talk is selected from the talks that have a translation in that language.
+Under **More settings** → **Talks**, click **I'm feeling lucky**. A video window opens with a randomly selected talk that has a video, starting from the beginning. If a **Translation** language is chosen, the talk is selected from the talks that have a translation in that language.
 
 ![I'm feeling lucky button](images/08.svg)
 

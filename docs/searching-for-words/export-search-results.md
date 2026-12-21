@@ -9,7 +9,7 @@ You can save the results of a search in transcripts as data files for analysis i
 
 ![TSV and JSON buttons above the results](images/19.png)
 
-The file contains the **page shown on the screen** (up to 200 results). To save other pages, move to them with **Prev 200**, **Next 200**, or the page numbers, and export again.
+The file contains the **page shown on the screen** (up to 200 results). To save other pages, move to them with the page numbers or the left and right arrows, and export again.
 
 ## Export formats
 
@@ -118,7 +118,7 @@ Besides the version 3 objects above, the metadata has these fields:
 
 To run the same search again, use `conditions`. `app_version` and `corpus.updated_at` tell you whether the application or the corpus has changed since; if they have, the results can differ.
 
-After an export, the buttons are disabled for 5 seconds. Point at a button to see how long remains.
+After an export, the buttons are disabled for 5 seconds. Pause over a button or move keyboard focus to it to see the remaining time at the bottom left of the screen.
 
 ## License
 

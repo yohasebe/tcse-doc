@@ -10,7 +10,7 @@ TCSE is created by [Yoichiro Hasebe](https://yohasebe.com) (`yohasebe@gmail.com`
 
 ## What version of TCSE is currently running?
 
-The current version is **14.0.0**, containing **6,419 TED Talks**. All transcripts are annotated with [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`): part-of-speech tagging, lemmatization, dependency parsing, morphological analysis, and named entity recognition.
+The current version is **15.0.0**, containing **6,707 TED Talks**. All transcripts are annotated with [spaCy](https://spacy.io/) 3.8 (`en_core_web_lg`): part-of-speech tagging, lemmatization, dependency parsing, morphological analysis, and named entity recognition.
 
 ## How should I cite TCSE?
 
@@ -24,7 +24,7 @@ TCSE is updated periodically with newly added talks, transcriptions, and transla
 
 TCSE has translations in **34 languages** besides English, the language of the original talks. The number of translated talks differs from language to language.
 
-See the main page of TCSE for numbers of talks translated in each of the languages.
+On the main page, open **Number of Translated Talks** under **Corpus information** for counts by language. Language names and their order follow the interface language.
 
 **List of translation languages available on TCSE**
 

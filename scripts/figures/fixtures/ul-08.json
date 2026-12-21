@@ -7,7 +7,7 @@
   "query": "system",
   "steps": [
    {
-    "wait": "#result-container svg circle, #result-container table td",
+    "wait": "#result-container svg[role=group], #result-container table td",
     "sleep": 3000
    },
    {

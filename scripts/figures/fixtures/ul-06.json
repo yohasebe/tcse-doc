@@ -12,16 +12,11 @@
     "eval": "document.activeElement && document.activeElement.blur()"
    }
   ],
-  "clip": [
-   "#message",
-   "#text",
-   "#to_construction_mode"
-  ],
+  "clip": ".tcse-search-header",
   "ring": [
    "#to_ngram_mode"
   ],
-  "margin": 12,
-  "height": 68,
+  "margin": 0,
   "width": 1100
  }
 }

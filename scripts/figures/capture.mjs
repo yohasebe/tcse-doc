@@ -27,8 +27,10 @@ const POSTER = 'data:image/svg+xml,' + encodeURIComponent(fs.readFileSync(path.j
 // Invented speakers, titles, and events are shown as gray blocks, so that no one
 // takes them for real talks. The text inside only sets the width.
 const PH = t => (t ? `<span class='doc-ph'>${t}</span>` : '');
+// Titles are escaped by the interface. Mask them after it has rendered them.
+const title = t => t ? `⟦${t}⟧` : '';
 const PH_CSS = '.doc-ph,.doc-ph *{color:transparent!important;border-color:transparent!important}' +
-  '.doc-ph{background:#d6dbe1;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
+  '.doc-ph *{background:transparent!important}.doc-ph{background:#d6dbe1;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
   '#to-top{display:none!important}';
 // The interface writes "speaker: title"; between two blocks the colon is dropped.
 const dropColons = page => page.evaluate(() => document.querySelectorAll('.doc-ph').forEach(e => {
@@ -55,8 +57,8 @@ function talkRows(fx) {
     const [type, tag] = TYPES[i % 3];
     const total = 420 + (i * 97) % 900;
     return {
-      talk_id: String(900101 + i * 37), en_title: PH(t.title), en_speaker: PH(t.speaker), en_desc: t.desc || '',
-      keywords: t.keywords || '', tr_title: PH(t.tr_title), tr_desc: t.tr_desc || '',
+      talk_id: String(900101 + i * 37), en_title: title(t.title), en_speaker: title(t.speaker), en_desc: t.desc || '',
+      keywords: t.keywords || '', tr_title: title(t.tr_title), tr_desc: t.tr_desc || '',
       num_elements: String(1500 + i * 113), num_segments: String(180 + i * 11), num_sentences: String(120 + i * 7),
       duration: String(total * 1000), total_sec: String(total), length: clock(total),
       wpm: String(150 + (i * 13) % 40), flesch_kincaid: String(55 + (i * 7) % 25),
@@ -71,10 +73,10 @@ function talkRows(fx) {
 function keywordPanel(fx) {
   const k = fx.keywords_panel;
   return {
-    title: `${PH(k.speaker)} ${PH(k.title)}`,
+    title: `${title(k.speaker)} ${title(k.title)}`,
     kwords: k.words.map((w, i) => ({ lemma: w, pos: 'noun', wf_in_talk: 20 - Math.floor(i / 3), tfidf: 16000 - i * 400 })),
     similar_talks: k.similar.map((t, i) => ({
-      id: String(900501 + i * 41), speaker: PH(t.speaker), title: PH(t.title), duration: String(600000 + i * 45000),
+      id: String(900501 + i * 41), speaker: title(t.speaker), title: title(t.title), duration: String(600000 + i * 45000),
       slug: 'example', hls_url: 'https://example.invalid/manifest.m3u8', poster: '', csim: String(Math.round((0.5812 - i * 0.0317) * 10000) / 10000),
     })),
   };
@@ -83,7 +85,7 @@ function keywordPanel(fx) {
 function talkInfo(fx) {
   const k = fx.talk_info;
   return {
-    talk_id: '900101', en_speaker: PH(k.speaker), en_title: PH(k.title), en_desc: k.desc, tr_title: PH(k.tr_title), tr_desc: k.tr_desc || '',
+    talk_id: '900101', en_speaker: title(k.speaker), en_title: title(k.title), en_desc: k.desc, tr_title: title(k.tr_title), tr_desc: k.tr_desc || '',
     recorded_on: '2021-05-14', date: 'May 14, 2021', event: PH(k.event), slug: 'example',
     num_elements: '2412', num_segments: '231', num_sentences: '148', duration: '738000', total_sec: '738', length: '12:18',
     wpm: '168.2', scale_wpm: 'medium', speed: '3', flesch_kincaid: '64.3', scale_flesch_kincaid: 'easy', difficulty: '2',
@@ -99,10 +101,10 @@ function talkInfo(fx) {
 function response(fx) {
   if (fx.kind === 'talks') {
     return { total: fx.total, offset: 0, targets: talkRows(fx), flag: true, check: 't',
-      message: 'Search completed successfully', lang: fx.lang || { code: 'en', name: 'English' } };
+      message: 'Search completed successfully', lang: fx.lang || { code: '', name: '' } };
   }
   if (fx.kind === 'list') {
-    return { total: fx.total, offset: 0, targets: talkRows(fx), flag: true, lang: fx.lang || { code: 'en', name: 'English' } };
+    return { total: fx.total, offset: 0, targets: talkRows(fx), flag: true, lang: fx.lang || { code: '', name: '' } };
   }
   const targets = fx.rows.map((r, i) => {
     const num = 60 + (i * 37) % 140, order = 1 + (i * 53) % num;
@@ -121,7 +123,7 @@ function response(fx) {
   return {
     total: fx.total, offset: 0, targets, flag: true, check: 't', num_talks: fx.talks,
     message: 'Search completed successfully',
-    lang: fx.lang || { code: 'en', name: 'English' },
+    lang: fx.lang || { code: '', name: '' },
   };
 }
 
@@ -160,9 +162,30 @@ async function dialogClip(page) {
   });
 }
 
-async function capture(browser, name, fx, ui) {
+async function drawRings(page, selectors) {
+  // Rings are drawn as separate boxes, so the element's own styles cannot tint them.
+  await page.evaluate(({ ring, color }) => {
+    for (const sel of ring) {
+      const r = document.querySelector(sel).getBoundingClientRect();
+      const pad = Math.min(5, r.top + window.scrollY);
+      const d = document.createElement('div');
+      Object.assign(d.style, { position: 'absolute', left: `${r.left + window.scrollX - pad}px`, top: `${r.top + window.scrollY - pad}px`,
+        width: `${r.width + 2 * pad}px`, height: `${r.height + 2 * pad}px`, border: `3px solid ${color}`, borderRadius: '7px',
+        boxSizing: 'border-box', zIndex: 100000, pointerEvents: 'none' });
+      document.body.appendChild(d);
+    }
+  }, { ring: selectors, color: COLOR.ring });
+}
+
+async function lightPage(browser) {
   const page = await browser.newPage();
-  await page.setViewport({ width: fx.talk_info || fx.keywords_panel || fx.modal || fx.lang ? 1100 : WIDTH, height: fx.talk_info ? 2000 : 1400, deviceScaleFactor: 2 });
+  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+  return page;
+}
+
+async function capture(browser, name, fx, ui) {
+  const page = await lightPage(browser);
+  await page.setViewport({ width: fx.talk_info || fx.keywords_panel || fx.modal || fx.lang || fx.view ? 1100 : WIDTH, height: fx.talk_info ? 2000 : 1400, deviceScaleFactor: 2 });
   const answers = { [fx.kind === 'list' ? '/list' : '/execute']: JSON.stringify(response(fx)) };
   if (fx.keywords_panel) answers['/get_keywords'] = JSON.stringify(keywordPanel(fx));
   if (fx.talk_info) answers['/get_talk_info'] = JSON.stringify(talkInfo(fx));
@@ -203,6 +226,13 @@ async function capture(browser, name, fx, ui) {
   await new Promise(r => setTimeout(r, 800));
   await page.evaluate(() => window.scrollTo(0, 0));
 
+  const maskTitles = () => page.evaluate(() => {
+    for (const el of document.querySelectorAll('#response_table, dialog[open]')) {
+      for (const item of el.querySelectorAll('td, h4, p')) {
+        if (item.textContent.includes('⟦')) item.innerHTML = item.innerHTML.replace(/⟦(.*?)⟧/gs, '<span class="doc-ph">$1</span>');
+      }
+    }
+  });
   let clip;
   if (fx.modal === 'url') {
     // The URL box of the clip icon; the local address is shown as the public one.
@@ -220,31 +250,25 @@ async function capture(browser, name, fx, ui) {
     clip = await dialogClip(page);
   } else if (fx.clip === 'controls') {
     // The buttons above the results, with a ring around the ones the text is about.
-    await page.evaluate(({ ring, color }) => {
-      const r = document.querySelector(ring).getBoundingClientRect();
-      const d = document.createElement('div');
-      Object.assign(d.style, { position: 'absolute', left: `${r.left + window.scrollX - 5}px`, top: `${r.top + window.scrollY - 5}px`,
-        width: `${r.width + 10}px`, height: `${r.height + 10}px`, border: `3px solid ${color}`, borderRadius: '7px',
-        boxSizing: 'border-box', zIndex: 100000, pointerEvents: 'none' });
-      document.body.appendChild(d);
-    }, { ring: fx.ring, color: COLOR.ring });
+    await drawRings(page, [fx.ring]);
     clip = await page.evaluate(() => {
-      const b = document.querySelector('#page_controller').getBoundingClientRect();
-      const m = 12;
-      return { x: b.left - m, y: b.top + window.scrollY - m, width: b.width + 2 * m, height: b.height + 2 * m };
+      const b = document.querySelector('.tcse-result-toolbar').getBoundingClientRect();
+      return { x: b.left, y: b.top + window.scrollY, width: b.width, height: b.height };
     });
   } else if (fx.talk_info || fx.keywords_panel) {
     await page.click(fx.talk_info ? '#response_table .talk_id' : '#response_table .talk_kw');
     await page.waitForSelector(fx.talk_info ? '#modal_info_panel .tcse-talk-info-table' : '#modal_info_panel .wcloud', { visible: true });
     await new Promise(r => setTimeout(r, 800));
+    await maskTitles();
     // Capture the panel on white, with a margin, so its rounded corners show cleanly.
     clip = await dialogClip(page);
   } else {
+    await maskTitles();
     clip = await page.evaluate(n => {
       const top = document.querySelector('#result-container').getBoundingClientRect();
       const rows = [...document.querySelectorAll('#response_table tr')].filter(r => r.offsetHeight > 0 && r.querySelector('td'));
       const last = rows[Math.min(n, rows.length) - 1].getBoundingClientRect();
-      return { x: top.left, y: top.top + window.scrollY, width: top.width, height: last.bottom - top.top + 12 };
+      return { x: top.left, y: top.top + window.scrollY, width: top.width, height: last.bottom - top.top };
     }, fx.rowsShown || 8);
     clip = await trimRight(page, clip);
   }
@@ -263,7 +287,7 @@ async function capture(browser, name, fx, ui) {
 // In rows, [[word]] is a keyword and {{word}} a discourse marker.
 const TRANSCRIPT_URL = '/p/2559/310140/8/t/segment';
 async function captureTranscript(browser, name, fx, ui) {
-  const page = await browser.newPage();
+  const page = await lightPage(browser);
   await page.setViewport({ width: WIDTH, height: 1400, deviceScaleFactor: 2 });
   await page.goto(`${BASE}/${ui}`, { waitUntil: 'networkidle2' });
   await page.goto(`${BASE}${TRANSCRIPT_URL}/${fx.lang_id || 0}`, { waitUntil: 'networkidle2' });
@@ -306,7 +330,7 @@ async function captureTranscript(browser, name, fx, ui) {
     const segs = document.querySelectorAll('.tcse-transcript__seg');
     const last = segs[Math.min(n, segs.length) - 1].getBoundingClientRect();
     const list = document.querySelector('.tcse-transcript').getBoundingClientRect();
-    return { x: list.left - 8, y: top.top + window.scrollY - 8, width: list.width + 16, height: last.bottom - top.top + 16 };
+    return { x: list.left - 8, y: top.top + window.scrollY - 8, width: list.width + 16, height: last.bottom - top.top + 8 };
   }, fx.from || '.tcse-synopsis-box', fx.rowsShown || 12);
   clip = await trimRight(page, clip);
   const file = path.join(DOCS, fx.section, 'images', ui === 'en' ? `${name}.png` : `${name}.ja.png`);
@@ -317,23 +341,59 @@ async function captureTranscript(browser, name, fx, ui) {
   console.log(path.relative(DOCS, file));
 }
 
-// The segment details page shows the analysis of a real, very short sentence
-// ("This is really important."); only the talk it belongs to is replaced.
-const SEGMENT_URL = '/t/168206/20710/116/segment';
+const SEGMENT_URL = '/t/463/759927/88/segment';
 async function captureSegment(browser, name, fx, ui) {
-  const page = await browser.newPage();
-  await page.setViewport({ width: WIDTH, height: 1400, deviceScaleFactor: 2 });
+  const page = await lightPage(browser);
+  await page.setViewport({ width: WIDTH, height: 710, deviceScaleFactor: 2 });
   await page.goto(`${BASE}/${ui}`, { waitUntil: 'networkidle2' });
   await page.goto(`${BASE}${SEGMENT_URL}/${fx.lang_id || 0}/f/f`, { waitUntil: 'networkidle2' });
   await page.addStyleTag({ content: PH_CSS });
   const clip = await page.evaluate(fx => {
-    const h = document.querySelector('h4.tcse-blue');
-    h.innerHTML = fx.heading;
-    const tr = h.nextElementSibling;
-    if (tr && tr.matches('p')) tr.remove();
-    const top = h.getBoundingClientRect();
-    const t = document.querySelector('#target_table').getBoundingClientRect();
-    return { x: t.left - 8, y: top.top + window.scrollY - 8, width: t.width + 16, height: t.bottom - top.top + 16 };
+    const main = document.querySelector('.tcse-syntax');
+    main.querySelector('h1').innerHTML = fx.heading;
+    main.querySelector('h1 + p')?.remove();
+    const sentence = main.querySelector('.syntax-sentence');
+    const body = main.querySelector('#target_table tbody');
+    const template = body.rows[0];
+    sentence.replaceChildren();
+    body.replaceChildren();
+    main.querySelector('.syntax-key .syntax-entity')?.remove();
+    main.querySelector('.syntax-overview > .syntax-translation a').textContent = fx.translation;
+    main.querySelector('details summary').textContent = main.querySelector('summary').textContent.replace(/\d+/, '3');
+    main.querySelectorAll('details .syntax-translation').forEach(el => el.remove());
+    const heading = main.querySelector('.syntax-analysis h2');
+    heading.textContent = heading.textContent.replace(/\d+/, fx.tokens.length);
+    let parent = sentence;
+    fx.tokens.forEach(([word, ...fields], i) => {
+      const n = i + 1;
+      if (i && word !== '.') parent.append(' ');
+      if (fx.chunks.some(([start]) => start === n)) {
+        parent = document.createElement('span');
+        parent.className = 'syntax-chunk';
+        sentence.append(parent);
+      }
+      const button = document.createElement('button');
+      button.textContent = word;
+      parent.append(button);
+      if (fx.chunks.some(([, end]) => end === n)) parent = sentence;
+      const row = template.cloneNode(true);
+      [n, word.toLowerCase(), ...fields].forEach((value, j) => {
+        const cell = row.cells[j];
+        cell.replaceChildren();
+        if (j === 1 || (j >= 2 && j <= 6 && value !== '.')) {
+          const el = document.createElement(j === 1 ? 'button' : 'a');
+          el.textContent = value;
+          cell.append(el);
+        } else cell.textContent = value;
+      });
+      if (n === 2) {
+        row.classList.add('is-marked');
+        button.classList.add('is-marked');
+      }
+      body.append(row);
+    });
+    const box = main.getBoundingClientRect();
+    return { x: box.left, y: box.top + window.scrollY, width: box.width, height: box.height };
   }, withHeading(fx));
   const file = path.join(DOCS, fx.section, 'images', ui === 'en' ? `${name}.png` : `${name}.ja.png`);
   await dropColons(page);
@@ -349,7 +409,7 @@ async function captureSegment(browser, name, fx, ui) {
 //            overlay: true to show the paused-video text, clip: 'page'|'video'|'controller'|'rows'}
 async function captureVideo(browser, name, fx, ui) {
   const v = fx.video;
-  const page = await browser.newPage();
+  const page = await lightPage(browser);
   // Fullscreen fills the window: give it the shape of the video and the controller.
   const vw = v.width || WIDTH;
   await page.setViewport({ width: vw, height: v.height || (v.mode === 'full' ? Math.round(vw * 9 / 16) + 42 : 900), deviceScaleFactor: 2 });
@@ -370,7 +430,8 @@ async function captureVideo(browser, name, fx, ui) {
     if (trt) { if (fx.lang_id) trt.innerHTML = fx.tr_title; else trt.remove(); }
     const cells = [...info.querySelectorAll('.info_table td')];
     const vals = ['May 14, 2021', fx.event_ph, '12:18', 'TED Stage Talk',
-      `168.2 <span class='tcse-badge lv3'>${scale.medium}</span>`, `64.3 <span class='tcse-badge lv2'>${scale.easy}</span>`, fx.speaker_ph];
+      '168.2', `3 / 5 <small class="tcse-muted">(${scale.medium})</small>`,
+      `2 / 5 <small class="tcse-muted">(${scale.easy})</small>`, '64.3', fx.speaker_ph];
     cells.forEach((td, i) => { if (i < vals.length) td.innerHTML = vals[i]; else td.closest('tr').remove(); });
     info.querySelector(':scope > p:not([class]):has(b) + p').textContent = fx.desc;
     const translated = info.querySelector(':scope > p[class^="lcode_"]');
@@ -383,9 +444,9 @@ async function captureVideo(browser, name, fx, ui) {
     document.querySelector('#fulltext_table tbody').innerHTML = fx.rows.map((r, i) => {
       const [m, s2] = r.time.split(':').map(Number);
       // Row 8 is the searched segment of the page URL, which the server marks as matched
-      return `<tr id='${i + 1}' class='segline p_init${i + 1 === 8 ? ' matched' : ''}${i + 1 === fx.video.current ? ' highlighted' : ''}'>` +
+      return `<tr id='${i + 1}' class='segline p_init${i + 1 === 8 ? ' matched' : ''}${i + 1 === fx.video.current ? ' highlighted curr' : ''}'>` +
         `<td class='seq'>${i + 1}</td><td class='cog'>${TCSE.icon('clock')}</td><td class='time'>${r.time}</td>` +
-        `<td class='sec' millisec='${(m * 60 + s2) * 1000}'><span class='en'>${r.en.replace(/\[\[|\]\]|\{\{|\}\}/g, '')}</span><br /></td>` +
+        `<td class='sec' millisec='${(m * 60 + s2) * 1000}'><span class='en'><strong>${r.en.replace(/\[\[|\]\]|\{\{|\}\}/g, '')}</strong></span><br /></td>` +
         `<td class='${lcode}'><span class='tr'>${tr ? r.tr : ''}</span></td></tr>`;
     }).join('');
   }, { ...withHeading(fx), event_ph: PH(fx.event), speaker_ph: PH(fx.speaker) }, POSTER, UI[ui].ui_scale_words);
@@ -400,9 +461,12 @@ async function captureVideo(browser, name, fx, ui) {
     for (const sel of v.ring || []) {
       const el = document.querySelector(sel);
       el.style.outline = '3px solid ' + ringColor;
-      el.style.outlineOffset = '2px';
+      el.style.outlineOffset = v.clip === 'controller' ? '-3px' : '2px';
+      el.style.position = 'relative';
+      el.style.zIndex = '1';
       el.style.borderRadius = '4px';
     }
+    if (v.mode === 'full') document.querySelector('#videobox').scrollIntoView();
     // As during playback, bring the current segment into view below the video.
     const cur = document.querySelector('tr.segline.highlighted');
     if (cur && v.mode !== 'full' && v.scroll !== false) {
@@ -421,7 +485,16 @@ async function captureVideo(browser, name, fx, ui) {
       const a = rows[(v.from || 1) - 1].getBoundingClientRect(), z = rows[Math.min(v.to || 8, rows.length) - 1].getBoundingClientRect();
       b = { left: a.left, top: a.top, width: a.width, bottom: z.bottom };
       b.height = b.bottom - b.top;
-    } else return { x: 0, y: window.scrollY, width: window.innerWidth, height: window.innerHeight };
+    } else {
+      const video = box('#videobox');
+      const ctrl = box('#vctrl');
+      if (v.mode === 'full') return { x: 0, y: video.top + window.scrollY, width: window.innerWidth, height: ctrl.bottom - video.top };
+      const rows = [...document.querySelectorAll('tr.segline')];
+      const first = rows.find(row => row.getBoundingClientRect().bottom > ctrl.bottom + 1);
+      window.scrollBy(0, first.getBoundingClientRect().top - ctrl.bottom);
+      const last = rows.filter(row => row.getBoundingClientRect().bottom <= window.innerHeight).pop();
+      return { x: 0, y: window.scrollY, width: window.innerWidth, height: last.getBoundingClientRect().bottom };
+    }
     // The controller bar is its own frame; a margin would show the page around it.
     const pad = v.clip === 'controller' ? 0 : 4;
     return { x: Math.max(0, b.left - pad), y: b.top + window.scrollY - pad, width: b.width + pad * 2, height: b.height + pad * 2 };
@@ -441,11 +514,12 @@ async function captureVideo(browser, name, fx, ui) {
 //           height: max clip height, ring: [selectors], width}
 async function capturePage(browser, name, fx, ui) {
   const g = fx.page;
-  const page = await browser.newPage();
+  const page = await lightPage(browser);
   await page.setViewport({ width: g.width || WIDTH, height: 1600, deviceScaleFactor: 2 });
   await page.goto(`${BASE}${g.path}/${ui}`, { waitUntil: 'networkidle2' });
   await page.evaluate(() => { try { localStorage.clear(); } catch (e) { /* none saved */ } });
   await page.reload({ waitUntil: 'networkidle2' });
+  await page.addStyleTag({ content: PH_CSS });
   if (g.query !== undefined) {
     await page.type('#text', g.query);
     await page.click('#execute');
@@ -457,25 +531,19 @@ async function capturePage(browser, name, fx, ui) {
     if (st.eval) await page.evaluate(st.eval);
     await new Promise(r => setTimeout(r, st.sleep || 500));
   }
-  // Rings are drawn as separate boxes, so the element's own styles cannot tint them.
-  await page.evaluate(({ ring, color }) => {
-    for (const sel of ring || []) {
-      const r = document.querySelector(sel).getBoundingClientRect();
-      const d = document.createElement('div');
-      Object.assign(d.style, { position: 'absolute', left: `${r.left + window.scrollX - 5}px`, top: `${r.top + window.scrollY - 5}px`,
-        width: `${r.width + 10}px`, height: `${r.height + 10}px`, border: `3px solid ${color}`, borderRadius: '7px',
-        boxSizing: 'border-box', zIndex: 100000, pointerEvents: 'none' });
-      document.body.appendChild(d);
-    }
-  }, { ring: g.ring, color: COLOR.ring });
+  if (g.ring) await drawRings(page, g.ring);
   const clip = await page.evaluate(g => {
     // clip may list several elements; the capture covers all of them.
     const rs = [].concat(g.clip).map(sel => document.querySelector(sel).getBoundingClientRect());
     const left = Math.min(...rs.map(r => r.left)), top = Math.min(...rs.map(r => r.top));
     const b = { left, top, width: Math.max(...rs.map(r => r.right)) - left, height: Math.max(...rs.map(r => r.bottom)) - top };
     const m = g.margin ?? 8;
-    return { x: Math.max(0, b.left - m), y: b.top + window.scrollY - m, width: b.width + 2 * m,
-      height: Math.min(b.height, g.height || 1e9) + 2 * m };
+    const bottom = b.top + (g.height || b.height);
+    const rows = [...document.querySelectorAll('#result-container tbody tr, .const-item')]
+      .map(row => row.getBoundingClientRect()).filter(r => r.height && r.bottom <= bottom);
+    const end = g.height && b.height > g.height && rows.length
+      ? Math.max(...rows.map(r => r.bottom)) : b.top + b.height + m;
+    return { x: Math.max(0, b.left - m), y: b.top + window.scrollY - m, width: b.width + 2 * m, height: end - b.top + m };
   }, g);
   const file = path.join(DOCS, fx.section, 'images', ui === 'en' ? `${name}.png` : `${name}.ja.png`);
   await page.screenshot({ path: file, clip, captureBeyondViewport: true });

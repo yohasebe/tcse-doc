@@ -2,9 +2,11 @@
 
 Click the play icon in a search result row. The video opens in a separate window and starts at the segment of that row.
 
+The player uses the same interface language as the search page. Use **Back to results** in the top bar to return to your search. Expanding the player hides the bar until you restore the player size.
+
 ![Play icon in a search result row](images/01.svg)
 
-The video is shown at the top of the window and the transcript of the whole talk below it. The segment being played is marked with a blue bar and blue text, and the transcript scrolls to follow the video. The segment you searched for keeps its red bar, even while it is playing.
+The transcript scrolls below the video as it plays. A shaded background marks the segment currently playing. The segment you opened retains its red bar and bold red English text, even when it is playing.
 
 ![Video window](images/06.png)
 

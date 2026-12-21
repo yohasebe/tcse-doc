@@ -11,7 +11,6 @@ export const COLOR = {
   border: '#ccc',
   inputBorder: '#ddd',
   rowBg: '#f9f9f9',
-  keyBg: '#fff3cd',
   bar: '#c9ccd1',
   ring: '#f0ad4e',
   success: '#5cb85c',
@@ -81,17 +80,19 @@ export function svgDoc(w, h, body, label) {
 
 // Controls. Each returns {svg, box} where box is the area to ring.
 
-export async function button(m, x, y, label, { fill = COLOR.primary, color = '#fff', size = 14, weight = 700, h = 34, padX = 12, stroke } = {}) {
-  const w = Math.ceil(await m(label, size, weight)) + padX * 2;
-  const svg = rect(x, y, w, h, { fill, rx: 4, stroke: stroke || 'none' }) +
-    text(x + w / 2, y + h / 2 + size * 0.36, label, { size, weight, fill: color, anchor: 'middle' });
-  return { svg, box: { x, y, w, h } };
+// Round only the outside corners of two adjoining controls.
+export function joined(x, y, left, right, h, fills, border) {
+  const split = x + left;
+  const end = split + right;
+  return `<g stroke="${border}" stroke-width="1">
+    <path d="M${split} ${y} H${x + 6} q-6 0 -6 6 v${h - 12} q0 6 6 6 H${split}Z" fill="${fills[0]}"/>
+    <path d="M${split} ${y} H${end - 6} q6 0 6 6 v${h - 12} q0 6 -6 6 H${split}Z" fill="${fills[1]}"/>
+  </g>`;
 }
 
-export async function input(m, x, y, w, value, { h = 34, size = 14 } = {}) {
-  const svg = rect(x, y, w, h, { fill: '#fff', stroke: COLOR.border, rx: 4 }) +
-    (value ? text(x + 12, y + h / 2 + size * 0.36, value, { size }) : '');
-  return { svg, box: { x, y, w, h } };
+export async function link(m, x, y, label, fill, size = 13) {
+  const w = Math.ceil(await m(label, size));
+  return { svg: text(x, y + 10 + size * 0.36, label, { size, fill }), box: { x, y, w, h: 20 } };
 }
 
 export async function select(m, x, y, value, { size = 14, h = 34, minW = 200 } = {}) {
@@ -117,11 +118,5 @@ async function labelled(m, x, y, mark, parts, size) {
 export async function checkbox(m, x, y, checked, parts, { size = 12 } = {}) {
   const mark = rect(x, y - 6.5, 13, 13, { fill: checked ? COLOR.primary : '#fff', stroke: checked ? COLOR.primary : '#888', rx: 2 }) +
     (checked ? `<path d="M${x + 3} ${y} L${x + 5.5} ${y + 3} L${x + 10} ${y - 3}" stroke="#fff" stroke-width="2" fill="none"/>` : '');
-  return labelled(m, x, y, mark, parts, size);
-}
-
-export async function radio(m, x, y, checked, parts, { size = 12 } = {}) {
-  const mark = `<circle cx="${x + 6.5}" cy="${y}" r="6.5" fill="#fff" stroke="${checked ? COLOR.primary : '#888'}"/>` +
-    (checked ? `<circle cx="${x + 6.5}" cy="${y}" r="3.5" fill="${COLOR.primary}"/>` : '');
   return labelled(m, x, y, mark, parts, size);
 }

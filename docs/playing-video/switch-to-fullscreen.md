@@ -12,7 +12,7 @@ The video is shown at the top of the window and the transcript below it.
 
 **Fullscreen view**
 
-The video fills the window and the transcript is hidden. When you pause the video, the text of the segments is shown over the video: the previous segment in light blue and the current segment in yellow-green, followed by the translation if a **Translation** language is chosen. The time and the position in the talk (as a percentage) are shown below. While the hourglass button is on, only the segment you just heard is shown.
+The video fills the window and the transcript is hidden. When you pause the video, the text of the segments is shown over the video: the previous segment in light blue and the current segment in pale yellow, followed by the translation if a **Translation** language is chosen. The time and the position in the talk (as a percentage) are shown below. While the hourglass button is on, only the segment you just heard is shown.
 
 ![Fullscreen view with the video paused](images/07.png)
 

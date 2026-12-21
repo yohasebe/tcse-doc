@@ -1,6 +1,6 @@
 # TCSE Documentation
 
-![TCSE Logo](images/tcse-logo.png){ width="600" }
+![TCSE Logo](images/tcse-logo.png){ width="360" }
 
 This is a user guide for [TED Corpus Search Engine](https://yohasebe.com/tcse) (TCSE).
 
@@ -8,8 +8,8 @@ TCSE is a search engine specializing in exploring transcripts of TED Talks. It h
 
 ## Current version
 
-- **Version**: 14.0.0
-- **Talks**: 6,419 TED Talks
+- **Version**: 15.0.0
+- **Talks**: 6,707 TED Talks
 - **Languages**: 34 translation languages
 - **NLP Engine**: spaCy 3.8 (`en_core_web_lg`)
 - **Talk data compiled**: April 10, 2026

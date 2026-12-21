@@ -3,5 +3,16 @@
  "image": "13",
  "kind": "segment",
  "speaker": "Lena Marlow",
- "title": "What a single field can teach us about climate change"
+ "title": "What a single field can teach us about climate change",
+ "lang_id": 3,
+ "translation": "私たちは小さな庭を作りました。",
+ "chunks": [[1, 1], [3, 5]],
+ "tokens": [
+   ["We", "we", "pron", "PRP", "nsubj", "Number: Plur · Person: 1", "63,240", "5,270"],
+   ["planted", "plant", "verb", "VBD", "ROOT", "Tense: Past · VerbForm: Fin", "132", "11"],
+   ["a", "a", "det", "DT", "det", "Definite: Ind · PronType: Art", "254,880", "21,240"],
+   ["small", "small", "adj", "JJ", "amod", "Degree: Pos", "3,228", "269"],
+   ["garden", "garden", "noun", "NN", "dobj", "Number: Sing", "936", "78"],
+   [".", ".", "punct", ".", "punct", "PunctType: Peri", "514,020", "42,835"]
+ ]
 }

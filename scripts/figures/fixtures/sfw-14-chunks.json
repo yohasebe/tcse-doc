@@ -1,0 +1,16 @@
+{
+ "section": "searching-for-words",
+ "image": "14",
+ "query": "[give|send|tell|show|offer] _ _",
+ "total": 315,
+ "talks": 228,
+ "form": { "advanced": true },
+ "rowsShown": 5,
+ "rows": [
+  { "en": "The garden [[gave]] [[us]] [[a]] [[second]] [[chance]]." },
+  { "en": "Each winter we [[send]] [[our]] [[neighbors]] [[seeds]]." },
+  { "en": "My grandfather [[told]] [[me]] [[this]] [[story]]." },
+  { "en": "Let me [[show]] [[you]] [[the]] [[map]]." },
+  { "en": "Two families [[offered]] [[the]] [[students]] [[a]] [[ride]]." }
+ ]
+}

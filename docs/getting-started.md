@@ -4,6 +4,10 @@ TCSE searches the transcripts of TED Talks. Every hit keeps its place in the tal
 
 This page is one path through the tool, from a first search to a video. The rest of this guide is arranged by task, so come back to it when you need a particular feature.
 
+Use the header tabs to switch between **Search**, **Collocation** and **Constructions**. The language buttons change the interface, including the names and order of translation languages. In **Display**, choose **Light**, **Dark** or **System** for appearance, **Comfortable** or **Compact** for density, and **Standard** or **Large** for text size.
+
+Before a search, **About TCSE**, **Corpus information** and **Video player features** appear on the left, with **Advanced search syntax** on the right. On narrow screens the syntax follows the other cards. **About TCSE** includes links to the documentation and bibliography. After scrolling down a long page, use the up arrow to return to the top.
+
 ## 1. Search for a word
 
 Type a word into the box at the top of [the main page](https://yohasebe.com/tcse/) and click **SEARCH**. Try `technology`.
@@ -12,7 +16,9 @@ Each row in the table is one hit: the talk it comes from, where in the talk it o
 
 Results appear in a random order by default, so that the first page is not filled by the same few talks. The order is still fixed: in the same version, the same query with the same seed returns the same rows in the same sequence. To see a different sample, move the **random seed** slider and search again, or uncheck **Randomize Result Order** to order the results by talk ID. See [Search in transcripts](searching-for-words/search-for-words-in-ted-transcripts.md).
 
-The options in the settings panel (translation language, video types, expanded segments, random order and seed, and the playback options) and the choice between the list and KWIC views are saved in your browser when you change them, and come back the next time you open TCSE there. While they differ from the defaults, **Saved settings in use** appears beside **Hide / Show Settings**. Video types and the random order change which rows a search returns, so check for this label before comparing results; Clicking **Reset to defaults** returns every option to its default and forgets the saved settings. A search link (`/q/…`) sets expanded segments and the order itself.
+Open **More settings** for **Video Types**, **Results**, **Video** and **Talks**. The browser remembers the translation language, video types, expanded segments, random order and seed, playback options and List or KWIC view. **Saved settings in use** appears beside **More settings** when saved choices differ from the defaults. **Reset to defaults** clears these choices. A search link (`/q/…`) sets expanded segments and ordering.
+
+Use **Search conditions** in the results toolbar to check which settings produced the displayed rows.
 
 ## 2. Open a hit
 

@@ -1,7 +1,7 @@
 # List all available talks
 
-1. Click **List All Talks**
-2. Use the range buttons above and below the list to move between pages (500 talks per page)
+1. Open **More settings** and click **List All Talks** under **Talks**
+2. Use the page numbers or arrows above and below the list to move between pages (500 talks per page)
 
 ![The List All Talks button](images/05.svg)
 
@@ -13,9 +13,8 @@ The list follows the current settings: only talks of the checked video types are
 
 Talks are listed in order of talk ID. When **Randomize Result Order** is checked, the order is shuffled.
 
-Each row starts with a number badge (its color shows the video type) and the talk ID. Then come the icons for the full transcript, the keywords, the video, and the URL of the video, two level badges, and the speaker and title. Talks without a video have no video icons and no level badges. Click the speaker or the title to open the talk information panel.
+The colored dot beside the row number indicates the video type. Click the talk ID, speaker or title for talk information. The icons open the transcript and keywords and, when video is available, play it or show its URL.
 
-- The first badge is the talk's speed (words per minute), from 1 (slowest fifth of all talks) to 5 (fastest fifth).
-- The second badge is its readability (Flesch reading-ease score), from 1 (easiest fifth) to 5 (hardest fifth).
+The two numbers give **Talk Speed** (1 slowest to 5 fastest) and **Difficulty** (1 easiest to 5 hardest). Each scale divides talks with valid measurements into fifths. A dash (—) marks a missing measurement.
 
 The next button, **I'm feeling lucky**, plays a randomly chosen talk. See [Play a randomly selected talk](../playing-video/play-a-randomly-selected-talk.md).

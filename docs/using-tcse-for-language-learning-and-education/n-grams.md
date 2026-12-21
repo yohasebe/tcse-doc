@@ -1,10 +1,10 @@
 # N-grams
 
-Click **Collocation** under **Mode**, type a word and click **SEARCH**. The top row of tabs selects the analysis. Choose **N-gram**, then select **1 word**, **2 words**, **3 words** or **4 words** in the second row. The **Network** tab usually opens first. If there are too few words for a graph, TCSE opens **N-gram** with **2 words** selected.
+Click **Collocation** in the header, type a word and click **SEARCH**. The top row of tabs selects the analysis. Choose **N-gram**, then select **1 word**, **2 words**, **3 words** or **4 words** in the second row. The **Network** tab usually opens first. If there are too few words for a graph, TCSE opens **N-gram** with **2 words** selected.
 
 Use **Tab** to reach the active tab in each row. **Left** and **Right** switch tabs within that row. **Home** selects the first tab and **End** the last.
 
-![Collocation button under Mode](images/06.png)
+![Collocation tab in the header](images/06.png)
 
 An n-gram is a sequence of *n* consecutive items. Their frequencies show which sequences are common in TED Talks.
 
@@ -16,7 +16,7 @@ Results for *wait* with **2 words** selected.
 
 ![2-gram results for wait](images/07.png)
 
-Each row shows the n-gram, the part of speech of the search word (**Target POS**), the frequency (**Freq**), and the number of talks it occurs in (**Talks**). Rows are ordered by the number of talks, then by frequency, and up to 500 are shown. **All** lists n-grams that occur in two or more talks; **1st word**, **2nd word**, and so on list those that occur in three or more. Click any word link in a row to find examples of the whole n-gram in the transcripts. Use the arrow keys to move between links and Enter to follow one.
+Each row shows the n-gram, the part of speech at the matching position (**Target POS**), the frequency (**Freq**), and the number of talks it occurs in (**Talks**). Rows are ordered by the number of talks, then by frequency, and up to 500 are shown. **All** lists n-grams that occur in two or more talks; **1st word**, **2nd word**, and so on list those that occur in three or more. Click any word link in a row to find examples of the whole n-gram in the transcripts. The table counts occurrences of the n-gram. The search looks for the displayed words in sentences, so its numbers of matches and talks can differ from the table. Use the arrow keys to move between links and Enter to follow one.
 
 The **Collocation** and **Network** tabs use a separate series in which every item is a single word. Because the two series count different units, the same string can have different frequencies in them.
 
@@ -38,4 +38,4 @@ The tables also contain n-grams in which a named entity is replaced by its type,
 
 ## Collocation analysis and network
 
-The **2 words** and **3 words** tabs under **Collocation** list collocations of the search word grouped by lemma; see [Collocation analysis](collocation-analysis.md). The **Network** tab draws them as a graph; see [Collocation network](collocation-network.md).
+The **2 words** and **3 words** tabs under **Collocation** list collocations of the search word grouped by lemma and part of speech; see [Collocation analysis](collocation-analysis.md). The **Network** tab draws them as a graph; see [Collocation network](collocation-network.md).

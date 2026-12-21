@@ -1,6 +1,6 @@
 # TCSE ドキュメント
 
-![TCSE Logo](images/tcse-logo.png){ width="600" }
+![TCSE Logo](images/tcse-logo.png){ width="360" }
 
 [TED Corpus Search Engine](https://yohasebe.com/tcse)（TCSE）のユーザーガイドです。
 
@@ -8,8 +8,8 @@ TCSE は TED トークのトランスクリプトの検索に特化したサー�
 
 ## 現在のバージョン { #current-version }
 
-- **バージョン**: 14.0.0
-- **トーク数**: 6,419 件の TED トーク
+- **バージョン**: 15.0.0
+- **トーク数**: 6,707 件の TED トーク
 - **対訳言語数**: 34言語
 - **NLP エンジン**: spaCy 3.8 (`en_core_web_lg`)
 - **トークのデータの収集日**: 2026年4月10日

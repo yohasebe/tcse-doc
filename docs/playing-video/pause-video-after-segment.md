@@ -2,7 +2,7 @@
 
 ## Pause after the segment you found
 
-1. Check **Stop Automatically**
+1. Under **More settings** → **Video**, check **Stop Automatically**
 2. Search for a word or phrase
 
 ![Stop Automatically setting](images/20.svg)
