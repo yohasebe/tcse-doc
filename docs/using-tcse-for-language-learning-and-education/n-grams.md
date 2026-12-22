@@ -12,11 +12,13 @@ An n-gram is a sequence of *n* consecutive items. Their frequencies show which s
 
 Here *n* counts **items**. A named entity (*the united states*, *new york*) and a group of nouns inside a longer noun phrase (*immune system*) each count as one item, so a 1-gram can be several words long. Other words are counted one by one, and articles inside a noun phrase are left out. See [Multi-word items](#multi-word-items) below.
 
+To find `I'm` or `I’m`, choose **2 words** or more. Both spellings match the two consecutive items `i` and `'m`. A position button sets the position of the first item.
+
 Results for *wait* with **2 words** selected.
 
 ![2-gram results for wait](images/07.png)
 
-Each row shows the n-gram, the part of speech at the matching position (**Target POS**), the frequency (**Freq**), and the number of talks it occurs in (**Talks**). Rows are ordered by the number of talks, then by frequency, and up to 500 are shown. **All** lists n-grams that occur in two or more talks; **1st word**, **2nd word**, and so on list those that occur in three or more. Click any word link in a row to find examples of the whole n-gram in the transcripts. The table counts occurrences of the n-gram. The search looks for the displayed words in sentences, so its numbers of matches and talks can differ from the table. Use the arrow keys to move between links and Enter to follow one.
+Each row shows the n-gram, the part of speech at the matching position (**Target POS**), the frequency (**Freq**), and the number of talks it occurs in (**Talks**). Rows are ordered by the number of talks, then by frequency, and up to 500 are shown. All positions use the same minimum of two talks. Click any word link in a row to find examples of the whole n-gram in the transcripts. The table counts occurrences of the n-gram. The search looks for the displayed words in sentences, so its numbers of matches and talks can differ from the table. Use the arrow keys to move between links and Enter to follow one.
 
 The **Collocation** and **Network** tabs use a separate series in which every item is a single word. Because the two series count different units, the same string can have different frequencies in them.
 

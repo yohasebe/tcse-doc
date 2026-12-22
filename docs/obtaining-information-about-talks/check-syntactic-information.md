@@ -12,7 +12,7 @@ Use **Back to results** in the top bar to return to your search. If the results 
 
 A bracket below the words marks a noun chunk. A double underline and a label such as PERSON mark a named entity. If the words cannot be aligned with the transcript, the table gives the ranges by row number.
 
-The selected translation appears below the English sentence. Expand **Other translations** to see the rest. If you did not choose a language, expand **Translations** to see all translations. Click a translation to open the transcript in that language alongside English.
+The selected translation appears below the English sentence if available. Expand **Other translations** to see the rest. If you did not choose a language, expand **Translations** to see the languages available for that sentence. Click a translation to open the transcript in that language alongside English.
 
 Hover over a word or a row to highlight both. Click a word to jump to its row, or click the word in **Surface** to return. Press Tab to enter the sentence, use the arrow keys to move between tokens and press Enter to switch between the word and its row.
 

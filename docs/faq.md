@@ -24,7 +24,7 @@ TCSE is updated periodically with newly added talks, transcriptions, and transla
 
 TCSE has translations in **34 languages** besides English, the language of the original talks. The number of translated talks differs from language to language.
 
-On the main page, open **Number of Translated Talks** under **Corpus information** for counts by language. Language names and their order follow the interface language.
+On the main page, open **Number of Translated Talks** under **Corpus information** for counts by language. Language names and their order follow the interface language. Empty translations are excluded from the counts and from the languages available for each talk.
 
 **List of translation languages available on TCSE**
 

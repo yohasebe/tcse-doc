@@ -118,17 +118,17 @@ Use `%ENTITY` notation to search for named entities. See [Search for named entit
 
 ## Contractions
 
-TCSE's corpus is tokenized by spaCy, which splits contractions into separate tokens. For example, *I'm* is stored as two tokens: *I* + *'m*. In advanced search, contractions are **automatically split** to match spaCy's tokenization, so you can type them naturally.
+In advanced search, you can type a straight (`'`) or curly (`’`) apostrophe in a contraction. TCSE splits both `I'm` and `I’m` into `I 'm` and finds the same rows. The transcript keeps its original spelling.
 
 | Input | Interpreted as | Matches |
 | :--- | :--- | :--- |
 | `I'm going` | `I 'm going` | *I'm going to ...* |
-| `don't` | `do n't` | *don't, Don't* |
+| `don’t` | `do n't` | *don't, don’t, Don’t* |
 | `let's` | `let 's` | *let's, Let's* |
 | `John's` | `John 's` | *John's* |
 | `can't [be]` | `ca n't [be]` | *can't be* |
 
-To search for **all forms** of a verb including contractions, use lemma notation:
+Use a lemma to find both contracted and full forms.
 
 | Input | Matches |
 | :--- | :--- |
@@ -137,14 +137,14 @@ To search for **all forms** of a verb including contractions, use lemma notation
 | `I [have]` | *I have, I've, I had* |
 | `I [will]` | *I will, I'll* |
 
-*'s* can be *be*, *have*, or the possessive marker. Add a POS condition to tell them apart:
+Use a part-of-speech condition to distinguish auxiliary *'s* from possessive *'s*. Even when *it's* means *it has*, the lemma of *'s* can be *be*. Check the context to distinguish *is* from *has*.
 
 | Input | Matches |
 | :--- | :--- |
 | `it's` | all uses of *it's* |
 | `it 's{aux}` | *it's* as *it is* or *it has* |
 | `'s{part}` | the possessive marker (*Tom's book*) |
-| `it [be]` | *it is, it's* (is), *it was* |
+| `it [be]` | *it is, it was*, and *it's* when *'s* is tagged with the lemma *be* |
 
 !!! note "Already-split input"
     If you already type the contraction with a space (e.g., `I 'm`), TCSE will not double-split it. Both `I'm` and `I 'm` produce the same results.

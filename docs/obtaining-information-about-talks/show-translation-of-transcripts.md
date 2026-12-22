@@ -5,7 +5,7 @@
 
 ![The Translation setting](images/16.svg)
 
-The full transcript then shows the translation of each segment below it.
+The full transcript shows the translation below each segment when it is available in the selected language.
 
 ![A full transcript with its translation](images/18.png)
 

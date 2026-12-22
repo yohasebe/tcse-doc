@@ -70,7 +70,7 @@ Each exported hit includes:
 | talk_duration | Total talk duration in seconds |
 | talk_url | URL to the talk on ted.com |
 | segment_id | ID of the unit that matched: a segment ID when the search unit is the segment, a sentence ID (from a different table) when it is the sentence. `conditions.target` in the metadata says which. |
-| match | The matched text: the query for regular search. For regular English queries with apostrophes, the first match as written in the transcript. For advanced search, one word per query slot of the first match (for a noun chunk `_`, its first word; words covered by `*` are not included) |
+| match | The query for regular search. For regular English queries with apostrophes, the first match as written in the transcript. For advanced search, the lowercase words of the first match separated by spaces, including every word of a noun chunk or named entity and excluding words skipped by `*` |
 | segment_text | Full segment text containing the match |
 | segment_position | Position in talk (e.g., "42/187") |
 | start_time | Segment start time in seconds |
@@ -82,7 +82,7 @@ Each exported hit includes:
 
 ### Advanced search fields
 
-In advanced search, each hit also includes:
+For example, `I’m` in the transcript stays `I’m` in `segment_text` and appears as `i 'm` in `match`. The entries in each field use the same word order as `match`.
 
 | Field | Description |
 | :--- | :--- |
@@ -92,7 +92,7 @@ In advanced search, each hit also includes:
 
 ### Translation fields
 
-When a translation language is selected, each hit additionally includes:
+Selecting a translation language adds the following fields. If you include English-only talks, a missing or empty translation leaves the translation text and context fields blank. The language code still records your selection.
 
 | Field | Description |
 | :--- | :--- |

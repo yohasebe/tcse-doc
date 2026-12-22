@@ -14,6 +14,8 @@ Main changes to TCSE by version.
 - **Exports** (v15.0.0) — Advanced Search exports list every word of a matched noun chunk or named entity. Export again any earlier files that need them.
 - **Video playback** (v15.0.0) — Playback starts at the correct position, the current caption is highlighted, and search results and exports show the correct start time.
 - **Regular search and speaker profiles** (v15.0.0) — Regular English transcript searches match straight and curly apostrophes. Profiles are hidden when speakers share a name.
+- **Contractions** (v15.0.0) — Advanced Search, N-gram and Constructions treat straight and curly apostrophes alike in contractions.
+- **Translations** (v15.0.0) — Empty translations are excluded from translation choices, searches and exports.
 
 ## v14
 
