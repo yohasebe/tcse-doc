@@ -12,6 +12,8 @@ Main changes to TCSE by version.
 - **Corrected data** (v15.0.0) — Some translations are matched to different English lines. Sentence durations and speaking speed are recalculated. Noun chunks before punctuation are found, so searches such as `_ .` return more rows.
 - **Rebuilt statistics** (v15.0.0) — Similar talks are compared over all words of both talks, so the lists differ from earlier versions. Construction counts equal the number of rows in the search they open. Counts and scores differ slightly from earlier versions.
 - **Exports** (v15.0.0) — Advanced Search exports list every word of a matched noun chunk or named entity. Export again any earlier files that need them.
+- **Video playback** (v15.0.0) — Playback starts at the correct position, the current caption is highlighted, and search results and exports show the correct start time.
+- **Regular search and speaker profiles** (v15.0.0) — Regular English transcript searches match straight and curly apostrophes. Profiles are hidden when speakers share a name.
 
 ## v14
 

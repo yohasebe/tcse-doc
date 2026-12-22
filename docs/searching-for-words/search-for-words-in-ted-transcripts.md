@@ -17,7 +17,7 @@ Use Tab to enter the results, the arrow keys to move between controls, and Enter
 
 ## What a search matches
 
-A search looks for the text anywhere in the English transcripts and ignores case. It also matches inside longer words: `important` finds *importantly* as well. Both kinds of matches appear in bold red text. The search text must be at least two characters long and cannot contain `_`. Matches are not highlighted when the search text contains `*` or characters other than letters and spaces.
+A search looks for the text anywhere in the English transcripts and ignores case. Straight and curly apostrophes match each other. For example, `don't` and `don’t` find the same rows. Results keep the original spelling. It also matches inside longer words: `important` finds *importantly* as well. Both kinds of matches appear in bold red text. The search text must be at least two characters long and cannot contain `_`.
 
 To search by part of speech, lemma, or grammatical relation, use [advanced search](search-in-advanced-mode.md).
 
