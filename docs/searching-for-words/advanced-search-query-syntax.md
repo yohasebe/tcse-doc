@@ -12,7 +12,7 @@ This page describes the query syntax of advanced search. All transcripts are ann
 | Lemma + POS | `[LEMMA]{POS}` (no space) | `[help]{n}`, `[be]{v}` |
 | Negative POS | `{-POS}` | `help{-v}` (*help* that is not a verb) |
 | Dependency / Tag | `{@DEP}` | `{@nsubj}`, `{@auxpass}` |
-| Morphological feature | `{#MORPH}` | `{#past}`, `{#mod}` |
+| Morphological feature | `{#MORPH}` | `{#past}`, `{#tense=past}` |
 | Named entity | `%ENTITY` | `%PERSON`, `%ORG`, `%GPE` |
 | Logical OR | <code>A&#124;B</code> | <code>[news&#124;paper&#124;article]</code> |
 | AND condition (negative) | `A&B` | `-word1&word2` |
@@ -93,7 +93,7 @@ Use `{pron}` or `{pr}` for the Universal POS category, and `{@PRP}` for the fine
 
 ## Morphological features
 
-Use `{#feature}` to search by morphological features. Write the value alone (`{#past}`, `{#plur}`, `{#prog}`): the full annotation, such as `Tense: Past`, contains a space and cannot be typed in a query. Matching is case-insensitive and partial.
+Use `{#feature}` to search by morphological features. Write the value alone (`{#past}`, `{#plur}`), or join the feature and its value with `=` (`{#tense=past}`). Include the feature when other features share the value, as in `{#reflex=yes}` and `{#mood=ind}`. Matching is case-insensitive and partial.
 
 | Feature | Matches |
 | :--- | :--- |

@@ -49,79 +49,92 @@
 
 | タグ | 説明 | 例 |
 | :--- | :--- | :--- |
-| `NN` | 名詞、単数または不可算 | *dog, music, education* |
-| `NNS` | 名詞、複数 | *dogs, children, ideas* |
-| `NNP` | 固有名詞、単数 | *London, Obama, Google* |
-| `NNPS` | 固有名詞、複数 | *Americans, Alps* |
+| `NN` | 名詞（単数・不可算） | *dog, music, education* |
+| `NNS` | 名詞（複数） | *dogs, children, ideas* |
+| `NNP` | 固有名詞（単数） | *London, Obama, Google* |
+| `NNPS` | 固有名詞（複数） | *Americans, Alps* |
 
 ### 動詞
 
 | タグ | 説明 | 例 |
 | :--- | :--- | :--- |
-| `VB` | 動詞、原形 | *go, eat, run* |
-| `VBD` | 動詞、過去形 | *went, ate, ran* |
-| `VBG` | 動詞、動名詞・現在分詞 | *going, eating, running* |
-| `VBN` | 動詞、過去分詞 | *gone, eaten, taken* |
-| `VBP` | 動詞、三人称単数以外の現在形 | *go, eat, run* |
-| `VBZ` | 動詞、三人称単数現在形 | *goes, eats, runs* |
+| `VB` | 動詞の原形。不定詞、命令文、助動詞の後の形 | *go, eat, run* |
+| `VBD` | 動詞の過去形 | *went, ate, ran* |
+| `VBG` | 動詞の -ing 形。動名詞と現在分詞。両者は区別されない | *going, eating, running* |
+| `VBN` | 動詞の過去分詞。完了形や受動態などで使う形 | *gone, eaten, taken* |
+| `VBP` | 動詞の現在形（三人称単数以外） | *go, eat, run* |
+| `VBZ` | 動詞の現在形（三人称単数） | *goes, eats, runs* |
 | `MD` | 法助動詞 | *can, could, may, might, will, would, shall, should, must* |
 
 ### 形容詞
 
 | タグ | 説明 | 例 |
 | :--- | :--- | :--- |
-| `JJ` | 形容詞 | *big, green, incomprehensible* |
-| `JJR` | 形容詞、比較級 | *bigger, better, faster* |
-| `JJS` | 形容詞、最上級 | *biggest, best, fastest* |
-| `AFX` | 接辞（ハイフン付き形容詞の一部） | *例："anti-war" の "anti"* |
+| `JJ` | 形容詞。原級の形容詞 | *big, green, incomprehensible* |
+| `JJR` | 形容詞の比較級 | *bigger, better, faster* |
+| `JJS` | 形容詞の最上級 | *biggest, best, fastest* |
+| `AFX` | 接辞。語の前に付く要素 | *例："anti-war" の "anti"* |
 
 ### 副詞
 
 | タグ | 説明 | 例 |
 | :--- | :--- | :--- |
-| `RB` | 副詞 | *very, well, quickly, never* |
-| `RBR` | 副詞、比較級 | *faster, better, more* |
-| `RBS` | 副詞、最上級 | *fastest, best, most* |
-| `WRB` | Wh 副詞 | *where, when, why, how* |
+| `RB` | 副詞。not も含む | *very, well, quickly, never* |
+| `RBR` | 副詞の比較級 | *faster, better, more* |
+| `RBS` | 副詞の最上級 | *fastest, best, most* |
+| `WRB` | wh 副詞 | *where, when, why, how* |
 
 ### 代名詞・限定詞
 
 | タグ | 説明 | 例 |
 | :--- | :--- | :--- |
-| `PRP` | 人称代名詞 | *I, you, he, she, it, we, they* |
-| `PRP$` | 所有代名詞 | *my, your, his, her, its, our, their* |
-| `WP` | Wh 代名詞 | *who, what, whom* |
-| `WP$` | 所有 Wh 代名詞 | *whose* |
-| `WDT` | Wh 限定詞 | *which, that, what* |
+| `PRP` | 人称代名詞。再帰代名詞も含む | *I, you, he, she, it, we, they* |
+| `PRP$` | 所有を表す代名詞 | *my, your, his, her, its, our, their* |
+| `WP` | wh 代名詞 | *who, what, whom* |
+| `WP$` | 所有を表す wh 代名詞 | *whose* |
+| `WDT` | wh 限定詞。関係代名詞の which、that も含む | *which, that, what* |
 | `DT` | 限定詞 | *the, a, an, this, that, these* |
-| `PDT` | 前限定詞 | *all, both, half* |
-| `EX` | 存在の *there* | *there (is/are)* |
+| `PDT` | 前限定詞。限定詞の前に置く語 | *all, both, half* |
+| `EX` | 存在の there。there is / are の there | *there (is/are)* |
 
 ### その他
 
 | タグ | 説明 | 例 |
 | :--- | :--- | :--- |
-| `IN` | 前置詞または従位接続詞 | *in, of, by, that, if, because* |
+| `IN` | 前置詞・従位接続詞。両者は区別されない。区別は POS で見る | *in, of, by, that, if, because* |
 | `CC` | 等位接続詞 | *and, or, but, nor, yet* |
 | `CD` | 基数 | *one, 2, 1,000* |
-| `TO` | to | *to (go), to (the store)* |
-| `POS` | 所有格語尾 | *'s, '* |
-| `RP` | 小辞 | *up, off, out, in（句動詞）* |
+| `TO` | to。不定詞の to など | *to (go), to (the store)* |
+| `POS` | 所有格の語尾 | *'s, '* |
+| `RP` | 小辞（句動詞）。動詞と結びついて句動詞を作る語 | *up, off, out, in（句動詞）* |
 | `UH` | 間投詞 | *oh, well, um, uh* |
-| `FW` | 外来語 | *de, la, von* |
-| `LS` | リスト項目マーカー | *1., 2., a., b.* |
+| `FW` | 外国語。英語以外の語 | *de, la, von* |
+| `LS` | 箇条書きの番号。項目の番号や記号 | *1., 2., a., b.* |
 | `SYM` | 記号 | *$, %, +, =* |
 | `HYPH` | ハイフン | *-* |
-| `NFP` | 余分な句読点 | *..., --* |
-| `XX` | 不明 | *分析不能なトークン* |
-| `ADD` | メールアドレスまたは URL | *user@example.com* |
+| `NFP` | 余分な句読点。文の構造に関わらない記号 | *..., --* |
+| `XX` | 分類できないもの。話者を示すイニシャルや角括弧など | *分析不能なトークン* |
+| `ADD` | URL・メールアドレス | *user@example.com* |
 | `_SP` | 空白 | *空白文字* |
+
+### 句読点と記号
+
+| タグ | 説明 | 例 |
+| :--- | :--- | :--- |
+| `$` | 通貨などの記号。# も含む | $, £, # |
+| `.` | 文末の句読点 | . ? ! |
+| `,` | コンマ | , |
+| `:` | コロン・ダッシュなど。セミコロンも含む | : ; -- |
+| `` `` `` | 開きの引用符 | " |
+| `''` | 閉じの引用符 | " |
+| `-LRB-` | 開き括弧 | ( |
+| `-RRB-` | 閉じ括弧 | ) |
 
 ---
 
 ## 依存関係ラベル { #dep-labels }
 
-文中の語と語の統語的な依存関係を示すラベルです。`{@label}` 記法で検索できます（例：`{@nsubj}` で主語を検索）。
+文中の語と語の統語的な依存関係を示すラベルです。`{@label}` 記法で検索できます（例：`{@nsubj}` で主語を検索）。ラベルは句や節の中心の1語に付きます。例では太字で示します。
 
 !!! note
     `{@...}` 記法は、詳細タグと依存関係ラベルの両方を同時に検索します。たとえば `{@VBG}` は動名詞（タグ）に、`{@nsubj}` は主語（依存関係）に一致します。
@@ -130,108 +143,108 @@
 
 | ラベル | 説明 | 例 |
 | :--- | :--- | :--- |
-| `nsubj` | 主語（名詞） | <strong>*She</strong> runs.* |
-| `nsubjpass` | 主語（受動態） | <strong>*It</strong> was built.* |
-| `dobj` | 直接目的語 | *I see <strong>you</strong>.* |
-| `dative` | 与格（間接目的語） | *Give <strong>me</strong> a book.* |
-| `attr` | 属性 | *She is <strong>a teacher</strong>.* |
-| `agent` | 動作主（受動態の by 句） | *Built <strong>by engineers</strong>.* |
-| `expl` | 虚辞 | <strong>*There</strong> is a problem.* |
+| `nsubj` | 名詞主語。能動文などの主語になる名詞や代名詞 | <strong>She</strong> runs. |
+| `nsubjpass` | 受動文の名詞主語。受動文の主語になる名詞や代名詞 | <strong>It</strong> was built. |
+| `dobj` | 直接目的語 | I see <strong>you</strong>. |
+| `dative` | 間接目的語。受け手を表す語。to や for にも付く | Give <strong>me</strong> a book. |
+| `attr` | 名詞の補語。be 動詞などの補語になる名詞 | She is a <strong>teacher</strong>. |
+| `agent` | 動作主の by。受動文で動作主を導く by | built <strong>by</strong> engineers |
+| `expl` | 虚辞。there is / are の there。形だけの主語で、このコーパスでは there に付く | <strong>There</strong> is a problem. |
 
 ### 節項
 
 | ラベル | 説明 | 例 |
 | :--- | :--- | :--- |
-| `csubj` | 節主語 | <strong>*What she said</strong> is true.* |
-| `csubjpass` | 節主語（受動態） | <strong>*That he came</strong> was unexpected.* |
-| `ccomp` | 節補語 | *I think <strong>he left</strong>.* |
-| `xcomp` | 開放節補語 | *I want <strong>to go</strong>.* |
-| `acomp` | 形容詞補語 | *She looks <strong>happy</strong>.* |
-| `oprd` | 目的語述語 | *I consider him <strong>smart</strong>.* |
+| `csubj` | 節主語。主語になる節の中心の動詞 | What she <strong>said</strong> is true. |
+| `csubjpass` | 受動文の節主語。受動文の主語になる節の中心の動詞 | That he <strong>came</strong> was not expected. |
+| `ccomp` | 補文（主語あり）。動詞の目的語などになる、主語のある節の動詞 | I think he <strong>left</strong>. |
+| `xcomp` | 補文（主語なし）。主語が文の主語や目的語と共通の、動詞などの補部 | I want to <strong>go</strong>. |
+| `acomp` | 形容詞の補語。be、look などの補語になる形容詞 | She looks <strong>happy</strong>. |
+| `oprd` | 目的格補語など。目的語や主語の状態、呼び名を表す語 | I consider him <strong>smart</strong>. |
 
 ### 修飾語
 
 | ラベル | 説明 | 例 |
 | :--- | :--- | :--- |
-| `amod` | 形容詞修飾語 | *a <strong>big</strong> house* |
-| `advmod` | 副詞修飾語 | *run <strong>quickly</strong>* |
-| `nummod` | 数量修飾語 | <strong>*three</strong> cats* |
-| `nmod` | 名詞修飾語 | *long-<strong>term</strong> growth* |
-| `npadvmod` | 名詞句による副詞的修飾語 | <strong>*yesterday</strong>, <strong>this way</strong>* |
-| `quantmod` | 数を修飾する語 | *<strong>about</strong> 200* |
-| `appos` | 同格 | *Sam, <strong>my brother</strong>* |
-| `acl` | 名詞を修飾する節（非定形） | *the people <strong>living</strong> there* |
-| `relcl` | 関係節修飾語 | *the book <strong>I read</strong>* |
-| `advcl` | 副詞節修飾語 | <strong>*If it rains</strong>, I stay.* |
-| `neg` | 否定修飾語 | *I do <strong>not</strong> agree.* |
-| `det` | 限定詞 | <strong>*the</strong> book* |
-| `predet` | 前限定詞 | <strong>*all</strong> the people* |
-| `poss` | 所有修飾語 | <strong>*my</strong> book* |
+| `amod` | 形容詞の修飾語。名詞を修飾する形容詞 | a <strong>big</strong> house |
+| `advmod` | 副詞の修飾語。動詞、形容詞などを修飾する副詞 | run <strong>quickly</strong> |
+| `nummod` | 数の修飾語。名詞を修飾する数 | <strong>three</strong> cats |
+| `nmod` | 名詞の修飾語。名詞を修飾する名詞など | the <strong>"File"</strong> menu |
+| `npadvmod` | 副詞的な名詞句。時、量などを表し、副詞のように働く名詞 | He left <strong>yesterday</strong>. |
+| `quantmod` | 数量の修飾語。数を修飾する語 | <strong>about</strong> 200 |
+| `appos` | 同格。直前の名詞を言い換える名詞 | Sam, my <strong>brother</strong> |
+| `acl` | 名詞を修飾する節。名詞を修飾する分詞や不定詞の句 | people <strong>living</strong> there |
+| `relcl` | 関係詞節。名詞を修飾する関係詞節の動詞 | the book I <strong>read</strong> |
+| `advcl` | 副詞節。動詞などを修飾する節の動詞 | If it <strong>rains</strong>, I stay. |
+| `neg` | 否定。not、never など | I do <strong>not</strong> agree. |
+| `det` | 限定詞。名詞に付く the、a、this など | <strong>the</strong> book |
+| `predet` | 前限定詞。限定詞の前に置く語 | <strong>all</strong> the people |
+| `poss` | 所有。名詞の持ち主を表す語 | <strong>my</strong> book |
 
 ### 前置詞・格
 
 | ラベル | 説明 | 例 |
 | :--- | :--- | :--- |
-| `prep` | 前置詞修飾語 | *go <strong>to</strong> school* |
-| `pobj` | 前置詞の目的語 | *in the <strong>house</strong>* |
-| `pcomp` | 前置詞の補語 | *instead of <strong>going</strong>* |
-| `case` | 格標示 | *John <strong>'s</strong> book* |
+| `prep` | 前置詞。動詞、名詞などを修飾する前置詞句の前置詞 | go <strong>to</strong> school |
+| `pobj` | 前置詞の目的語 | in the <strong>house</strong> |
+| `pcomp` | 前置詞の補部。前置詞の後に続く動詞の句や節など | instead of <strong>going</strong> |
+| `case` | 所有格の標識。所有を表す 's | John<strong>'s</strong> book |
 
 ### 等位接続・接続
 
 | ラベル | 説明 | 例 |
 | :--- | :--- | :--- |
-| `conj` | 等位要素 | *cats and <strong>dogs</strong>* |
-| `cc` | 等位接続詞 | *cats <strong>and</strong> dogs* |
-| `preconj` | 前相関接続詞 | <strong>*either</strong> A or B* |
-| `mark` | 標識（従位接続詞） | <strong>*because</strong> it rained* |
+| `conj` | 等位接続された要素。並べられた 2 つ目以降の要素 | cats and <strong>dogs</strong> |
+| `cc` | 等位接続詞 | cats <strong>and</strong> dogs |
+| `preconj` | 相関接続詞の前半。either A or B の either など | <strong>either</strong> A or B |
+| `mark` | 従属節の標識。従属節を導く語 | <strong>because</strong> it rained |
 
 ### 動詞関連
 
 | ラベル | 説明 | 例 |
 | :--- | :--- | :--- |
-| `aux` | 助動詞 | *I <strong>have</strong> eaten.* |
-| `auxpass` | 受動態助動詞 | *It <strong>was</strong> built.* |
-| `compound` | 複合語 | <strong>*New</strong> York, <strong>ice</strong> cream* |
-| `prt` | 小辞（句動詞） | *give <strong>up</strong>, turn <strong>off</strong>* |
+| `aux` | 助動詞。不定詞の to にも付く | I <strong>have</strong> eaten. |
+| `auxpass` | 受動態の助動詞。受動態を作る be や get | It <strong>was</strong> built. |
+| `compound` | 複合語。後の名詞と一つの語をなす名詞など | <strong>ice</strong> cream |
+| `prt` | 小辞（句動詞）。動詞と結びついて句動詞を作る語 | give <strong>up</strong> |
 
 ### その他
 
 | ラベル | 説明 | 例 |
 | :--- | :--- | :--- |
-| `ROOT` | 文の根 | *She <strong>runs</strong> fast.* |
-| `punct` | 句読点 | *Hello<strong>,</strong> world<strong>.</strong>* |
-| `parataxis` | 並列構造（ゆるい節接続） | *He said — <strong>I agree</strong>.* |
-| `intj` | 間投詞 | <strong>*Well</strong>, I think...* |
-| `dep` | 未分類の依存要素 | *（包括的カテゴリ）* |
-| `meta` | トランスクリプトの音の表示 | *(<strong>Applause</strong>)*、*(<strong>Video</strong>)* |
+| `ROOT` | 文の中心。文全体の中心になる語。多くは主節の動詞 | She <strong>runs</strong> fast. |
+| `punct` | 句読点 | Hello<strong>,</strong> world. |
+| `parataxis` | 挿入節・並置。接続詞なしで添えられた節。you know、I mean など | It was, you <strong>know</strong>, hard. |
+| `intj` | 間投詞 | <strong>Well</strong>, I think... |
+| `dep` | 分類できない依存関係。ほかのラベルに当てはまらないもの | — |
+| `meta` | 音の表示など。字幕に書かれた拍手や笑いなど | (<strong>Applause</strong>) |
 
 ---
 
 ## 形態素情報 { #morph-features }
 
-形態素情報は、個々のトークンの文法的な素性です。`{#feature}` 記法で部分一致検索ができます（例：`{#past}` は形態素アノテーションに "Past" を含むすべてのトークンに一致）。
+形態素情報は、個々のトークンの文法的な素性です。`{#feature=value}` 記法で検索できます（例：`{#tense=past}`）。`{#past}` のように値だけを書くと、その値を含むすべての注釈に一致します。
 
 | 素性 | 値 | 検索例 | 説明 |
 | :--- | :--- | :--- | :--- |
 | `VerbForm` | Fin, Ger, Inf, Part | `{#ger}`, `{#inf}` | 定形、動名詞、不定詞、分詞。このコーパスで Ger が付くのは *being* だけ |
 | `Tense` | Past, Pres | `{#past}`, `{#pres}` | 過去時制、現在時制 |
 | `Aspect` | Perf, Prog | `{#perf}`, `{#prog}` | 完了相、進行相 |
-| `Mood` | Ind | `{#ind}` | 直説法（`{#ind}` は不定冠詞や不定代名詞にも一致します。定形の動詞はタグ `{@VBD}`・`{@VBP}`・`{@VBZ}` で探します） |
+| `Mood` | Ind | `{#mood=ind}` | 直説法 |
 | `VerbType` | Mod | `{#mod}` | おもに短縮形の法助動詞（*'ll*、*ca*、*wo*）と *ought*、*shall* に付く。法助動詞全体には `{@MD}` を使う |
 | `Number` | Sing, Plur | `{#sing}`, `{#plur}` | 単数、複数 |
-| `Person` | 1, 2, 3 | `{#person}` | 一人称、二人称、三人称 |
-| `Case` | Acc, Nom | `{#nom}`, `{#acc}` | 主格、対格 |
+| `Person` | 1, 2, 3 | `{#person=3}` | 一人称、二人称、三人称 |
+| `Case` | Acc, Nom | `{#nom}`, `{#acc}` | 主格、目的格 |
 | `Gender` | Fem, Masc, Neut | `{#fem}`, `{#masc}` | 文法的性（代名詞） |
-| `Degree` | Pos, Cmp, Sup | `{#sup}` | 原級、比較級、最上級。`{#cmp}` はすべての等位接続詞にも一致する（`ConjType` を参照）。比較級には <code>{@JJR&#124;RBR}</code> を使う |
-| `Definite` | Def, Ind | `{#def}` | 定冠詞・不定冠詞 |
+| `Degree` | Pos, Cmp, Sup | `{#degree=cmp}` | 原級、比較級、最上級 |
+| `Definite` | Def, Ind | `{#definite=ind}` | 定冠詞、不定冠詞 |
 | `PronType` | Art, Dem, Ind, Prs, Rel | `{#dem}`, `{#rel}` | 冠詞、指示、不定、人称、関係 |
-| `Poss` | Yes | `{#poss}` | 所有 |
-| `Reflex` | Yes | `{#reflex}` | 再帰代名詞 |
-| `Polarity` | Neg | `{#neg}` | 否定極性（*not*） |
-| `NumType` | Card, Mult, Ord | `{#ord}` | 基数、倍数、序数 |
-| `Foreign` | Yes | `{#foreign}` | 外来語 |
-| `ConjType` | Cmp | `{#conjtype}` | 等位接続詞（*and*、*but*、*or*）。値はどれも Cmp |
+| `Poss` | Yes | `{#poss=yes}` | 所有 |
+| `Reflex` | Yes | `{#reflex=yes}` | 再帰代名詞 |
+| `Polarity` | Neg | `{#polarity=neg}` | 否定極性（*not*） |
+| `NumType` | Card, Mult, Ord | `{#numtype=card}` | 基数、回数、序数。このコーパスでは Mult は *once* だけに、Ord は箇条書きの番号に付き、*first* などには付かない |
+| `Foreign` | Yes | `{#foreign=yes}` | 外来語 |
+| `ConjType` | Cmp | `{#conjtype=cmp}` | 等位接続詞（*and*、*but*、*or*）。値はどれも Cmp |
 
 !!! note "受動態について"
     spaCy の `en_core_web_lg` モデルは、英語の形態素情報として受動態をアノテーションしません。受動態を検索するには、依存関係ラベルの `{@auxpass}`（受動態助動詞）や `{@nsubjpass}`（受動態の主語）を使用してください。

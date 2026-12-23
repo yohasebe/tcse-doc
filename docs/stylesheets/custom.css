@@ -279,3 +279,6 @@
 .md-footer-meta .md-copyright__highlight {
   margin: 0;
 }
+
+/* Break long queries at spaces only, never inside a label */
+.md-typeset td:first-child code { word-break: normal; overflow-wrap: normal; }

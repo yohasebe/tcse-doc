@@ -12,7 +12,7 @@
 | レンマ + 品詞 | `[LEMMA]{POS}`（スペースなし） | `[help]{n}`, `[be]{v}` |
 | 否定品詞 | `{-POS}` | `help{-v}`（動詞でない help） |
 | 依存関係 / タグ | `{@DEP}` | `{@nsubj}`, `{@auxpass}` |
-| 形態素情報 | `{#MORPH}` | `{#past}`, `{#mod}` |
+| 形態素情報 | `{#MORPH}` | `{#past}`, `{#tense=past}` |
 | 固有表現 | `%ENTITY` | `%PERSON`, `%ORG`, `%GPE` |
 | 論理和（OR） | <code>A&#124;B</code> | <code>[news&#124;paper&#124;article]</code> |
 | AND 条件（否定） | `A&B` | `-word1&word2` |
@@ -93,7 +93,7 @@ Universal POS の代名詞には `{pron}` または `{pr}`、Penn Treebank の�
 
 ## 形態素情報
 
-`{#feature}` で形態素情報を指定して検索します。値だけを書きます（`{#past}`・`{#plur}`・`{#prog}`）。`Tense: Past` のような注釈全体は空白を含むので、検索式には書けません。大文字と小文字は区別せず、部分一致で探します。
+`{#feature}` で形態素情報を指定して検索します。値だけを書くか（`{#past}`・`{#plur}`）、素性の名前と値を `=` でつなぎます（`{#tense=past}`）。`{#reflex=yes}` や `{#mood=ind}` のように、同じ値がほかの素性にもある場合は名前も書きます。大文字と小文字は区別せず、部分一致で探します。
 
 | 素性 | 一致するもの |
 | :--- | :--- |

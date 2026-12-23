@@ -58,28 +58,28 @@ These are the fine-grained tags of the [Penn Treebank tagset](https://www.ling.u
 
 | Tag | Description | Examples |
 | :--- | :--- | :--- |
-| `VB` | Verb, base form | *go, eat, run* |
+| `VB` | Verb, base form. Used in infinitives, imperatives and after modals | *go, eat, run* |
 | `VBD` | Verb, past tense | *went, ate, ran* |
-| `VBG` | Verb, gerund / present participle | *going, eating, running* |
-| `VBN` | Verb, past participle | *gone, eaten, taken* |
-| `VBP` | Verb, non-3rd person singular present | *go, eat, run* |
-| `VBZ` | Verb, 3rd person singular present | *goes, eats, runs* |
-| `MD` | Modal | *can, could, may, might, will, would, shall, should, must* |
+| `VBG` | Verb, -ing form. Gerunds and present participles, which are not distinguished | *going, eating, running* |
+| `VBN` | Verb, past participle. The form used in perfects, passives and so on | *gone, eaten, taken* |
+| `VBP` | Verb, present, not third person singular | *go, eat, run* |
+| `VBZ` | Verb, present, third person singular | *goes, eats, runs* |
+| `MD` | Modal auxiliary | *can, could, may, might, will, would, shall, should, must* |
 
 ### Adjectives
 
 | Tag | Description | Examples |
 | :--- | :--- | :--- |
-| `JJ` | Adjective | *big, green, incomprehensible* |
+| `JJ` | Adjective. An adjective in the positive degree | *big, green, incomprehensible* |
 | `JJR` | Adjective, comparative | *bigger, better, faster* |
 | `JJS` | Adjective, superlative | *biggest, best, fastest* |
-| `AFX` | Affix (hyphenated adjective part) | *e.g., "anti" in "anti-war"* |
+| `AFX` | Affix. An element placed before a word | *e.g., "anti" in "anti-war"* |
 
 ### Adverbs
 
 | Tag | Description | Examples |
 | :--- | :--- | :--- |
-| `RB` | Adverb | *very, well, quickly, never* |
+| `RB` | Adverb. Includes not | *very, well, quickly, never* |
 | `RBR` | Adverb, comparative | *faster, better, more* |
 | `RBS` | Adverb, superlative | *fastest, best, most* |
 | `WRB` | Wh-adverb | *where, when, why, how* |
@@ -88,40 +88,53 @@ These are the fine-grained tags of the [Penn Treebank tagset](https://www.ling.u
 
 | Tag | Description | Examples |
 | :--- | :--- | :--- |
-| `PRP` | Personal pronoun | *I, you, he, she, it, we, they* |
+| `PRP` | Personal pronoun. Includes reflexive pronouns | *I, you, he, she, it, we, they* |
 | `PRP$` | Possessive pronoun | *my, your, his, her, its, our, their* |
 | `WP` | Wh-pronoun | *who, what, whom* |
 | `WP$` | Possessive wh-pronoun | *whose* |
-| `WDT` | Wh-determiner | *which, that, what* |
+| `WDT` | Wh-determiner. Includes the relative pronouns which and that | *which, that, what* |
 | `DT` | Determiner | *the, a, an, this, that, these* |
-| `PDT` | Predeterminer | *all, both, half* |
-| `EX` | Existential *there* | *there (is/are)* |
+| `PDT` | Predeterminer. A word placed before a determiner | *all, both, half* |
+| `EX` | Existential there. The there of there is / are | *there (is/are)* |
 
 ### Other
 
 | Tag | Description | Examples |
 | :--- | :--- | :--- |
-| `IN` | Preposition or subordinating conjunction | *in, of, by, that, if, because* |
+| `IN` | Preposition or subordinating conjunction. The two are not distinguished here. The POS column tells them apart | *in, of, by, that, if, because* |
 | `CC` | Coordinating conjunction | *and, or, but, nor, yet* |
 | `CD` | Cardinal number | *one, 2, 1,000* |
-| `TO` | to | *to (go), to (the store)* |
+| `TO` | to. Such as the infinitive to | *to (go), to (the store)* |
 | `POS` | Possessive ending | *'s, '* |
-| `RP` | Particle | *up, off, out, in (phrasal verbs)* |
+| `RP` | Particle of a phrasal verb. A word that forms a phrasal verb with a verb | *up, off, out, in (phrasal verbs)* |
 | `UH` | Interjection | *oh, well, um, uh* |
-| `FW` | Foreign word | *de, la, von* |
-| `LS` | List item marker | *1., 2., a., b.* |
+| `FW` | Foreign word. A word from a language other than English | *de, la, von* |
+| `LS` | List item marker. The number or sign of an item in a list | *1., 2., a., b.* |
 | `SYM` | Symbol | *$, %, +, =* |
 | `HYPH` | Hyphen | *-* |
-| `NFP` | Superfluous punctuation | *..., --* |
-| `XX` | Unknown | *unanalyzable tokens* |
-| `ADD` | Email or URL | *user@example.com* |
-| `_SP` | Space | *whitespace* |
+| `NFP` | Superfluous punctuation. A mark that plays no part in the structure of the sentence | *..., --* |
+| `XX` | Unclassified. Speaker initials, square brackets and so on | *unanalyzable tokens* |
+| `ADD` | Web or email address | *user@example.com* |
+| `_SP` | White space | *whitespace* |
+
+### Punctuation and signs
+
+| Tag | Description | Examples |
+| :--- | :--- | :--- |
+| `$` | Currency and similar signs. Includes # | $, £, # |
+| `.` | Sentence-final punctuation | . ? ! |
+| `,` | Comma | , |
+| `:` | Colon, dash and similar marks. Includes semicolons | : ; -- |
+| `` `` `` | Opening quotation mark | " |
+| `''` | Closing quotation mark | " |
+| `-LRB-` | Opening bracket | ( |
+| `-RRB-` | Closing bracket | ) |
 
 ---
 
 ## Dependency labels
 
-Dependency labels show how the words of a sentence relate to each other. Search for them with `{@label}` (e.g., `{@nsubj}` for nominal subjects).
+Dependency labels show how the words of a sentence relate to each other. Search for them with `{@label}` (e.g., `{@nsubj}` for nominal subjects). A label belongs to the central word of a phrase or clause, shown in bold in the examples.
 
 !!! note
     The `{@...}` notation searches both fine-grained tags and dependency labels simultaneously. For example, `{@VBG}` matches gerunds (tag) while `{@nsubj}` matches nominal subjects (dependency).
@@ -130,108 +143,108 @@ Dependency labels show how the words of a sentence relate to each other. Search 
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
-| `nsubj` | Nominal subject | <strong>*She</strong> runs.* |
-| `nsubjpass` | Nominal subject (passive) | <strong>*It</strong> was built.* |
-| `dobj` | Direct object | *I see <strong>you</strong>.* |
-| `dative` | Dative (indirect object) | *Give <strong>me</strong> a book.* |
-| `attr` | Attribute | *She is <strong>a teacher</strong>.* |
-| `agent` | Agent (passive by-phrase) | *Built <strong>by engineers</strong>.* |
-| `expl` | Expletive | <strong>*There</strong> is a problem.* |
+| `nsubj` | Nominal subject. The noun or pronoun that is the subject of an active clause | <strong>She</strong> runs. |
+| `nsubjpass` | Nominal subject of a passive. The noun or pronoun that is the subject of a passive clause | <strong>It</strong> was built. |
+| `dobj` | Direct object | I see <strong>you</strong>. |
+| `dative` | Indirect object. The word for the recipient. Also given to to and for | Give <strong>me</strong> a book. |
+| `attr` | Nominal complement. A noun that is the complement of be and similar verbs | She is a <strong>teacher</strong>. |
+| `agent` | Agentive by. The by that introduces the agent of a passive | built <strong>by</strong> engineers |
+| `expl` | Expletive. The there of there is / are. A subject in form only, always there in this corpus | <strong>There</strong> is a problem. |
 
 ### Clausal arguments
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
-| `csubj` | Clausal subject | <strong>*What she said</strong> is true.* |
-| `csubjpass` | Clausal subject (passive) | <strong>*That he came</strong> was unexpected.* |
-| `ccomp` | Clausal complement | *I think <strong>he left</strong>.* |
-| `xcomp` | Open clausal complement | *I want <strong>to go</strong>.* |
-| `acomp` | Adjectival complement | *She looks <strong>happy</strong>.* |
-| `oprd` | Object predicate | *I consider him <strong>smart</strong>.* |
+| `csubj` | Clausal subject. The main verb of a clause that serves as a subject | What she <strong>said</strong> is true. |
+| `csubjpass` | Clausal subject of a passive. The main verb of a clause that is the subject of a passive clause | That he <strong>came</strong> was not expected. |
+| `ccomp` | Complement clause with its own subject. The verb of a clause that serves as the object of a verb and so on | I think he <strong>left</strong>. |
+| `xcomp` | Complement without its own subject. A complement whose subject is the subject or object of the main verb | I want to <strong>go</strong>. |
+| `acomp` | Adjectival complement. An adjective that is the complement of be, look and similar verbs | She looks <strong>happy</strong>. |
+| `oprd` | Object predicate. A word for the state or name of the object or subject | I consider him <strong>smart</strong>. |
 
 ### Modifiers
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
-| `amod` | Adjectival modifier | *a <strong>big</strong> house* |
-| `advmod` | Adverbial modifier | *run <strong>quickly</strong>* |
-| `nummod` | Numeric modifier | <strong>*three</strong> cats* |
-| `nmod` | Nominal modifier | *long-<strong>term</strong> growth* |
-| `npadvmod` | Noun phrase as adverbial modifier | <strong>*yesterday</strong>, <strong>this way</strong>* |
-| `quantmod` | Modifier of a number | *<strong>about</strong> 200* |
-| `appos` | Appositional modifier | *Sam, <strong>my brother</strong>* |
-| `acl` | Clausal modifier of a noun (non-finite) | *the people <strong>living</strong> there* |
-| `relcl` | Relative clause modifier | *the book <strong>I read</strong>* |
-| `advcl` | Adverbial clause modifier | <strong>*If it rains</strong>, I stay.* |
-| `neg` | Negation modifier | *I do <strong>not</strong> agree.* |
-| `det` | Determiner | <strong>*the</strong> book* |
-| `predet` | Predeterminer | <strong>*all</strong> the people* |
-| `poss` | Possession modifier | <strong>*my</strong> book* |
+| `amod` | Adjectival modifier. An adjective that modifies a noun | a <strong>big</strong> house |
+| `advmod` | Adverbial modifier. An adverb that modifies a verb, adjective and so on | run <strong>quickly</strong> |
+| `nummod` | Numeric modifier. A number that modifies a noun | <strong>three</strong> cats |
+| `nmod` | Nominal modifier. A noun or similar word that modifies a noun | the <strong>"File"</strong> menu |
+| `npadvmod` | Noun phrase used as an adverb. A noun for time, amount and so on that works like an adverb | He left <strong>yesterday</strong>. |
+| `quantmod` | Quantifier modifier. A word that modifies a number | <strong>about</strong> 200 |
+| `appos` | Appositional modifier. A noun that restates the noun before it | Sam, my <strong>brother</strong> |
+| `acl` | Clause modifying a noun. A participle or infinitive phrase that modifies a noun | people <strong>living</strong> there |
+| `relcl` | Relative clause. The verb of a relative clause that modifies a noun | the book I <strong>read</strong> |
+| `advcl` | Adverbial clause. The verb of a clause that modifies a verb and so on | If it <strong>rains</strong>, I stay. |
+| `neg` | Negation. Such as not and never | I do <strong>not</strong> agree. |
+| `det` | Determiner. A word such as the, a or this attached to a noun | <strong>the</strong> book |
+| `predet` | Predeterminer. A word placed before a determiner | <strong>all</strong> the people |
+| `poss` | Possessor. A word for the owner of the noun | <strong>my</strong> book |
 
 ### Prepositions and case
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
-| `prep` | Prepositional modifier | *go <strong>to</strong> school* |
-| `pobj` | Object of preposition | *in the <strong>house</strong>* |
-| `pcomp` | Complement of preposition | *instead of <strong>going</strong>* |
-| `case` | Case marking | *John <strong>'s</strong> book* |
+| `prep` | Preposition. The preposition of a phrase that modifies a verb, noun and so on | go <strong>to</strong> school |
+| `pobj` | Object of a preposition | in the <strong>house</strong> |
+| `pcomp` | Complement of a preposition. A verb phrase or clause that follows a preposition | instead of <strong>going</strong> |
+| `case` | Possessive marker. The 's that shows possession | John<strong>'s</strong> book |
 
 ### Coordination and connectors
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
-| `conj` | Conjunct | *cats and <strong>dogs</strong>* |
-| `cc` | Coordinating conjunction | *cats <strong>and</strong> dogs* |
-| `preconj` | Pre-correlative conjunction | <strong>*either</strong> A or B* |
-| `mark` | Marker (subordinating conjunction) | <strong>*because</strong> it rained* |
+| `conj` | Conjunct. The second and later items of a coordination | cats and <strong>dogs</strong> |
+| `cc` | Coordinating conjunction | cats <strong>and</strong> dogs |
+| `preconj` | First part of a paired conjunction. Such as either in either A or B | <strong>either</strong> A or B |
+| `mark` | Subordinate clause marker. A word that introduces a subordinate clause | <strong>because</strong> it rained |
 
 ### Verbal
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
-| `aux` | Auxiliary | *I <strong>have</strong> eaten.* |
-| `auxpass` | Passive auxiliary | *It <strong>was</strong> built.* |
-| `compound` | Compound | <strong>*New</strong> York, <strong>ice</strong> cream* |
-| `prt` | Particle (phrasal verb) | *give <strong>up</strong>, turn <strong>off</strong>* |
+| `aux` | Auxiliary. Also given to the infinitive to | I <strong>have</strong> eaten. |
+| `auxpass` | Passive auxiliary. The be or get that forms a passive | It <strong>was</strong> built. |
+| `compound` | Compound. A noun or similar word that forms one word with the noun after it | <strong>ice</strong> cream |
+| `prt` | Particle of a phrasal verb. A word that forms a phrasal verb with a verb | give <strong>up</strong> |
 
 ### Other
 
 | Label | Description | Example |
 | :--- | :--- | :--- |
-| `ROOT` | Root of the sentence | *She <strong>runs</strong> fast.* |
-| `punct` | Punctuation | *Hello<strong>,</strong> world<strong>.</strong>* |
-| `parataxis` | Parataxis (loosely joined clause) | *He said — <strong>I agree</strong>.* |
-| `intj` | Interjection | <strong>*Well</strong>, I think...* |
-| `dep` | Unclassified dependent | *(catch-all)* |
-| `meta` | Sound markers in the transcript | *(<strong>Applause</strong>)*, *(<strong>Video</strong>)* |
+| `ROOT` | Center of the sentence. The central word of the sentence, usually the verb of the main clause | She <strong>runs</strong> fast. |
+| `punct` | Punctuation | Hello<strong>,</strong> world. |
+| `parataxis` | Inserted or juxtaposed clause. A clause added without a conjunction, such as you know and I mean | It was, you <strong>know</strong>, hard. |
+| `intj` | Interjection | <strong>Well</strong>, I think... |
+| `dep` | Unclassified dependency. A relation that fits no other label | — |
+| `meta` | Sound label. Applause, laughter and so on written in the captions | (<strong>Applause</strong>) |
 
 ---
 
 ## Morphological features
 
-Morphological features are grammatical properties of individual tokens. Search for them with `{#feature}`, which matches part of the annotation (e.g., `{#past}` matches any token whose morphological annotation contains "Past").
+Morphological features are grammatical properties of individual tokens. Search for them with `{#feature=value}` (e.g., `{#tense=past}`). A value alone, as in `{#past}`, matches any annotation that contains it.
 
 | Feature | Values | Search example | Description |
 | :--- | :--- | :--- | :--- |
 | `VerbForm` | Fin, Ger, Inf, Part | `{#ger}`, `{#inf}` | Finite, gerund, infinitive, participle. In this corpus, Ger marks only *being* |
 | `Tense` | Past, Pres | `{#past}`, `{#pres}` | Past or present tense |
 | `Aspect` | Perf, Prog | `{#perf}`, `{#prog}` | Perfect or progressive aspect |
-| `Mood` | Ind | `{#ind}` | Indicative mood (`{#ind}` also matches indefinite articles and pronouns; for finite verbs use the tags `{@VBD}`, `{@VBP}`, and `{@VBZ}`) |
+| `Mood` | Ind | `{#mood=ind}` | Indicative mood |
 | `VerbType` | Mod | `{#mod}` | Marked mostly on contracted modals (*'ll*, *ca*, *wo*) and *ought*, *shall*; use `{@MD}` for all modal verbs |
 | `Number` | Sing, Plur | `{#sing}`, `{#plur}` | Singular or plural |
-| `Person` | 1, 2, 3 | `{#person}` | 1st, 2nd, or 3rd person |
+| `Person` | 1, 2, 3 | `{#person=3}` | 1st, 2nd, or 3rd person |
 | `Case` | Acc, Nom | `{#nom}`, `{#acc}` | Nominative or accusative case |
 | `Gender` | Fem, Masc, Neut | `{#fem}`, `{#masc}` | Grammatical gender (pronouns) |
-| `Degree` | Pos, Cmp, Sup | `{#sup}` | Positive, comparative, superlative. `{#cmp}` also matches every coordinating conjunction (see `ConjType`); use <code>{@JJR&#124;RBR}</code> for comparatives |
-| `Definite` | Def, Ind | `{#def}` | Definite or indefinite article |
+| `Degree` | Pos, Cmp, Sup | `{#degree=cmp}` | Positive, comparative, superlative |
+| `Definite` | Def, Ind | `{#definite=ind}` | Definite or indefinite article |
 | `PronType` | Art, Dem, Ind, Prs, Rel | `{#dem}`, `{#rel}` | Article, demonstrative, indefinite, personal, relative |
-| `Poss` | Yes | `{#poss}` | Possessive |
-| `Reflex` | Yes | `{#reflex}` | Reflexive pronoun |
-| `Polarity` | Neg | `{#neg}` | Negative polarity (*not*) |
-| `NumType` | Card, Mult, Ord | `{#ord}` | Cardinal, multiplicative, ordinal |
-| `Foreign` | Yes | `{#foreign}` | Foreign word |
-| `ConjType` | Cmp | `{#conjtype}` | Coordinating conjunction (*and*, *but*, *or*); the value is Cmp for all of them |
+| `Poss` | Yes | `{#poss=yes}` | Possessive |
+| `Reflex` | Yes | `{#reflex=yes}` | Reflexive pronoun |
+| `Polarity` | Neg | `{#polarity=neg}` | Negative polarity (*not*) |
+| `NumType` | Card, Mult, Ord | `{#numtype=card}` | Cardinal, multiplicative, ordinal. In this corpus Mult marks only *once*, and Ord marks list item markers, not words such as *first* |
+| `Foreign` | Yes | `{#foreign=yes}` | Foreign word |
+| `ConjType` | Cmp | `{#conjtype=cmp}` | Coordinating conjunction (*and*, *but*, *or*); the value is Cmp for all of them |
 
 !!! note "Passive voice"
     spaCy's `en_core_web_lg` model does not annotate passive voice in the morphological features for English. Use dependency labels instead: `{@auxpass}` (passive auxiliary) or `{@nsubjpass}` (passive nominal subject).
