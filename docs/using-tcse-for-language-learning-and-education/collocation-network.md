@@ -13,11 +13,11 @@ Each pair has one line for the strongest MI. The **bold** word at the center has
 
 | Symbol | Part of speech |
 | :--- | :--- |
-| Teal hexagon | Multiple parts of speech |
+| Pink hexagon | Multiple parts of speech |
 | Blue circle | Noun (including proper nouns) |
 | Red diamond | Verb (including auxiliaries) |
 | Green triangle | Adjective |
-| Brown square | Adverb |
+| Orange square | Adverb |
 | Purple cross | Named entity |
 | Gray star | Other |
 
