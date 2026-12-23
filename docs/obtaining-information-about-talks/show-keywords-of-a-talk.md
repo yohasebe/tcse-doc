@@ -10,4 +10,4 @@ On narrow screens, open **Details** in the row and choose **Show Talk Keywords**
 
 *Example data for illustration, not taken from the corpus.*
 
-The upper part of the panel shows the nouns most characteristic of the talk, ranked by TF-IDF. The lower part lists the five most similar talks. See [Find talks of similar topics](../finding-talks/find-talks-of-similar-topics.md) for how both are computed.
+The upper part of the panel shows the nouns most characteristic of the talk, ranked by TF-IDF. Larger words rank higher; the colors only separate neighboring words. The lower part lists the five most similar talks. See [Find talks of similar topics](../finding-talks/find-talks-of-similar-topics.md) for how both are computed.
