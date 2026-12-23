@@ -34,4 +34,4 @@ Each row describes one token, including punctuation. On narrow screens each toke
 | **Freq** | Count of this combination of word form, lemma and part of speech in the corpus |
 | **PerMil** | The count divided by the total number of tokens in the corpus, multiplied by one million and rounded to the nearest integer |
 
-Click a part of speech, tag, dependency relation or morphological feature to read what it means, with an example. Press Esc or click elsewhere to close the note. **Search with this condition** in the note runs an advanced search in the original search window. For example, **Tense: Past** searches for `{#tense=past}`. Click a lemma to search for it directly. If the original window is unavailable, the search opens in a new tab. See [Linguistic reference](../searching-for-words/linguistic-reference.md) for the labels and features.
+Click a part of speech, tag, dependency relation or morphological feature to read what it means, with an example. Press Esc or click elsewhere to close the note. See [Linguistic reference](../searching-for-words/linguistic-reference.md) for all labels and features and how to search for them.

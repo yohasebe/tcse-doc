@@ -380,8 +380,8 @@ async function captureSegment(browser, name, fx, ui) {
       [n, word.toLowerCase(), ...fields].forEach((value, j) => {
         const cell = row.cells[j];
         cell.replaceChildren();
-        if (j && j <= 6 && value !== '—' && !(j === 2 && value === '.')) {
-          const el = document.createElement(j === 2 ? 'a' : 'button');
+        if (j && j <= 6 && j !== 2 && value !== '—') {
+          const el = document.createElement('button');
           if (j > 2) el.className = 'syntax-label';
           el.textContent = value;
           cell.append(el);
