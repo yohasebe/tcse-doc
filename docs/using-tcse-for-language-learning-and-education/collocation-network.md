@@ -32,7 +32,7 @@ Each pair has one line for the strongest MI. The **bold** word at the center has
 ## Interaction
 
 - Drag the background to move the whole graph, and drag a node to move it.
-- Point at a word to highlight its connections. Point at a line to see the MI for that connection alone. Click the line to pin the value.
+- Point at any word around the center word to highlight its connections. Point at a line to see the MI for that connection alone. Click the line to pin the value.
 - Use Left and Right to select a word and Up and Down to select a connection. Enter opens the word or pins the connection. Esc clears the selection.
 - Click the search word to search for `[lemma]`, which shows all its examples in the corpus.
 - Click another word to see the 2- to 4-word patterns in which it occurs with the search word, by frequency. Click a pattern to search for its examples.

@@ -2,8 +2,8 @@
 // Text widths are measured in the same browser engine that renders the SVG.
 
 export const COLOR = {
-  primary: '#1b809e',
-  primaryLight: '#76b2c4',
+  primary: '#3a6db5',
+  primaryLight: '#dde8f6',
   danger: '#a94442',
   text: '#333',
   muted: '#696969',

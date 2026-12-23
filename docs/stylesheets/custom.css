@@ -1,15 +1,15 @@
 /* TCSE Documentation - Custom theme overrides */
 
 :root {
-  /* Keep default primary for links/accent — use TCSE teal */
-  --md-primary-fg-color: #1b809e;
-  --md-primary-fg-color--light: #76b2c4;
-  --md-primary-fg-color--dark: #15697f;
+  /* Keep default primary for links/accent — use TCSE blue */
+  --md-primary-fg-color: #3a6db5;
+  --md-primary-fg-color--light: #a3c1e6;
+  --md-primary-fg-color--dark: #2f5c9c;
   --md-primary-bg-color: #fff;
   --md-primary-bg-color--light: #f5f6f8;
 
   /* Accent color for hover states */
-  --md-accent-fg-color: #1b809e;
+  --md-accent-fg-color: #3a6db5;
 }
 
 /* ===== Header: override to TCSE light gray ===== */
@@ -167,7 +167,7 @@
 
 /* ===== Sidebar: section headings stand out ===== */
 .md-nav--primary > .md-nav__list > .md-nav__item--nested > .md-nav__link {
-  color: #1b809e !important;
+  color: #3a6db5 !important;
   font-weight: 700;
   font-size: 0.68rem;
   text-transform: uppercase;

@@ -4,7 +4,7 @@ TCSE searches the transcripts of TED Talks. Every hit keeps its place in the tal
 
 This page is one path through the tool, from a first search to a video. The rest of this guide is arranged by task, so come back to it when you need a particular feature.
 
-Use the header tabs to switch between **Search**, **Collocation** and **Constructions**. The language buttons change the interface, including the names and order of translation languages. In **Display**, choose **Light**, **Dark** or **System** for appearance, **Comfortable** or **Compact** for density, and **Standard** or **Large** for text size.
+Use the header tabs to switch between **Search**, **Collocation** and **Constructions**. **UI Language** changes the language of the interface, including the names and order of translation languages. In **Display**, choose **Light**, **Dark** or **System** for appearance, **Comfortable** or **Compact** for density, and **Standard** or **Large** for text size.
 
 Before a search, **About TCSE**, **Corpus information** and **Video player features** appear on the left, with **Advanced search syntax** on the right. On narrow screens the syntax follows the other cards. **About TCSE** includes links to the documentation and bibliography. After scrolling down a long page, use the up arrow to return to the top.
 

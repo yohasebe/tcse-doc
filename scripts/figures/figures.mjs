@@ -9,7 +9,7 @@ const DOTS = ['#d83b32', '#2770bf', '#db890b'];
 function toolbar(x, y, t, kwic, out) {
   for (const [i, label] of [t.view_list, t.view_kwic].entries()) {
     const left = x + i * 56;
-    out.push(rect(left, y, 56, 24, { fill: i === Number(kwic) ? '#d5ebf2' : '#fff', stroke: COLOR.border, rx: 3 }));
+    out.push(rect(left, y, 56, 24, { fill: i === Number(kwic) ? COLOR.primaryLight : '#fff', stroke: COLOR.border, rx: 3 }));
     out.push(text(left + 28, y + 16, label, { size: 12, weight: 700, anchor: 'middle' }));
     if (i !== Number(kwic)) out.push(ring({ x: left, y, w: 56, h: 24 }));
   }

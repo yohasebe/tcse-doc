@@ -4,7 +4,7 @@ Main changes to TCSE by version.
 
 ## v15
 
-- **Display and search results** (v15.0.0) — Choose a light or dark theme and a display density. Set the text size to Standard or Large. Wide screens show talk details and context beside results. Translation names follow the interface language.
+- **Display and search results** (v15.0.0) — Choose a light or dark theme and a display density. Set the text size to Standard or Large. Links, buttons and selected items use blue. The interface language is chosen from a menu. Wide screens show talk details and context beside results. Translation names follow the interface language.
 - **New talks** (v15.0.0) — 288 talks are added. The corpus has 6,707 talks. 19 of the new talks have a Japanese translation.
 - **New translations** (v15.0.0) — Translations in 31 languages are added to 1,216 talks.
 - **Collocations** (v15.0.0) — Tables group matches by lemma and part of speech before applying thresholds. The network shows MI for one connection at a time and uses brighter, more distinct colors for parts of speech. A link from an inflected form keeps that form.
