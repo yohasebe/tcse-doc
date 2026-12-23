@@ -143,7 +143,7 @@ async function videoTypes(m, t, types, off) {
 }
 
 function checkMark(x, cy, on) {
-  return rect(x, cy - 6.5, 13, 13, { fill: on ? COLOR.primary : '#fff', stroke: on ? COLOR.primary : '#888', rx: 2 }) +
+  return rect(x, cy - 6.5, 13, 13, { fill: on ? COLOR.control : '#fff', stroke: on ? COLOR.control : '#888', rx: 2 }) +
     (on ? `<path d="M${x + 3} ${cy} L${x + 5.5} ${cy + 3} L${x + 10} ${cy - 3}" stroke="#fff" stroke-width="2" fill="none"/>` : '');
 }
 

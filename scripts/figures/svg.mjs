@@ -4,6 +4,7 @@
 export const COLOR = {
   primary: '#3a6db5',
   primaryLight: '#dde8f6',
+  control: '#5b7392',
   danger: '#a94442',
   text: '#333',
   muted: '#696969',
@@ -116,7 +117,7 @@ async function labelled(m, x, y, mark, parts, size) {
 }
 
 export async function checkbox(m, x, y, checked, parts, { size = 12 } = {}) {
-  const mark = rect(x, y - 6.5, 13, 13, { fill: checked ? COLOR.primary : '#fff', stroke: checked ? COLOR.primary : '#888', rx: 2 }) +
+  const mark = rect(x, y - 6.5, 13, 13, { fill: checked ? COLOR.control : '#fff', stroke: checked ? COLOR.control : '#888', rx: 2 }) +
     (checked ? `<path d="M${x + 3} ${y} L${x + 5.5} ${y + 3} L${x + 10} ${y - 3}" stroke="#fff" stroke-width="2" fill="none"/>` : '');
   return labelled(m, x, y, mark, parts, size);
 }
