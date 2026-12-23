@@ -6,7 +6,7 @@ The player uses the same interface language as the search page. Use **Back to re
 
 ![Play icon in a search result row](images/01.svg)
 
-The transcript scrolls below the video as it plays. A shaded background marks the segment currently playing. The segment you opened retains its red bar and bold red English text, even when it is playing.
+The transcript scrolls below the video as it plays. A pale blue background marks the segment currently playing. The segment you opened has a red bar on the left, even when it is playing.
 
 ![Video window](images/06.png)
 

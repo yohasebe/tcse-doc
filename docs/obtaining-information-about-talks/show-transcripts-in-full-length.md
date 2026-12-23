@@ -12,6 +12,6 @@ On narrow screens, open **Details** in the row and choose **Show All Segments**.
 
 *Example data for illustration, not taken from the corpus.*
 
-Each row is one segment, with its number and start time. A red bar on the left marks the segment you opened from the results. Its English text appears in bold red.
+Each row is one segment, with its number and start time. A red bar on the left and a pale red background mark the segment you opened from the results.
 
 The checkboxes above the transcript turn on [text highlight](text-highlight.md) for keywords and discourse markers. If a translation language is selected, the translation appears below each segment that has one. See [Show translation of transcripts](show-translation-of-transcripts.md).
