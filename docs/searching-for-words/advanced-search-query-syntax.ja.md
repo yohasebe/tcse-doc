@@ -111,7 +111,7 @@ Universal POS の代名詞には `{pron}` または `{pr}`、Penn Treebank の�
 
 | 例 | 一致するもの |
 | :--- | :--- |
-| `_{%PERSON} said` | 人名の後に "said" が続くもの |
+| `%PERSON said` | 人名の後に "said" が続くもの |
 | `%ORG` | 組織名 |
 | `in %GPE` | "in" の後に国名・都市名が続くもの |
 | `%DATE` | 日付表現 |
@@ -166,7 +166,7 @@ Universal POS の代名詞には `{pron}` または `{pr}`、Penn Treebank の�
 | `un+ {adj}` | *un* で始まる語（*un* そのものを除く）の後に形容詞が続くもの |
 | `+ness` | *ness* で終わる語（*happiness*、*business*） |
 | `[give] _ _` | "give" の後に名詞チャンクが2つ続くもの（二重目的語など） |
-| `_{%PERSON} said` | 人名の後に "said" が続くもの |
+| `%PERSON said` | 人名の後に "said" が続くもの |
 | `{@auxpass}` | 受動態助動詞（*was* built, *been* given） |
 | `{@nsubj} [be]` | 主語の後に "be" の活用形が続くもの |
 | `{#past} {#past}` | `Tense: Past` の付いたトークンが2つ連続するもの |

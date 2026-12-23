@@ -111,7 +111,7 @@ Use `%ENTITY` notation to search for named entities. See [Search for named entit
 
 | Example | Matches |
 | :--- | :--- |
-| `_{%PERSON} said` | Named persons followed by "said" |
+| `%PERSON said` | Named persons followed by "said" |
 | `%ORG` | Organization names |
 | `in %GPE` | "in" followed by a geo-political entity |
 | `%DATE` | Date expressions |
@@ -166,7 +166,7 @@ Use a part-of-speech condition to distinguish auxiliary *'s* from possessive *'s
 | `un+ {adj}` | a word beginning with *un* (other than *un* itself) followed by an adjective |
 | `+ness` | words ending in *ness* (*happiness*, *business*) |
 | `[give] _ _` | "give" followed by two noun chunks, as in the ditransitive |
-| `_{%PERSON} said` | a named person followed by "said" |
+| `%PERSON said` | a named person followed by "said" |
 | `{@auxpass}` | passive auxiliary verbs (*was* built, *been* given) |
 | `{@nsubj} [be]` | subjects followed by forms of "be" |
 | `{#past} {#past}` | two consecutive tokens marked `Tense: Past` |

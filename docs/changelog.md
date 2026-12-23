@@ -16,6 +16,7 @@ Main changes to TCSE by version.
 - **Regular search and speaker profiles** (v15.0.0) — Regular English transcript searches match straight and curly apostrophes. Profiles are hidden when speakers share a name.
 - **Contractions** (v15.0.0) — Advanced Search, N-gram and Constructions treat straight and curly apostrophes alike in contractions.
 - **Token analysis** (v15.0.0) — Click a part of speech, tag, dependency or morphological feature to read what it means. Advanced Search accepts a feature with its value, as in `{#tense=past}`.
+- **Named entity search** (v15.0.0) — A word after an entity type, as in `%PERSON said`, also matches after entities of two or more words.
 - **Translations** (v15.0.0) — Empty translations are excluded from translation choices, searches and exports.
 
 ## v14

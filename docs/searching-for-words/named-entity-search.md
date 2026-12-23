@@ -1,10 +1,10 @@
 # Search for named entities
 
-TCSE can search for named entities found by spaCy's named entity recognizer. In advanced search, `%PERSON`, `%GPE`, and the other `%` types stand for an entity of that type. An entity of several words, such as *New York* or *United Nations*, is highlighted as one unit. To put a word after an entity, use `_{%PERSON}` instead of `%PERSON`: `%PERSON said` finds only names of one word before *said*, while `_{%PERSON} said` also finds longer names.
+TCSE can search for named entities found by spaCy's named entity recognizer. In advanced search, `%PERSON`, `%GPE`, and the other `%` types stand for an entity of that type. An entity of several words, such as *New York* or *United Nations*, is highlighted as one unit. A word after the type, as in `%PERSON said`, follows the whole entity or belongs to it, as *ago* does in `%DATE ago`.
 
 ## How to use
 
-1. Type a query with an entity type, such as `_{%PERSON} said`
+1. Type a query with an entity type, such as `%PERSON said`
 2. Check **Advanced Search**
 3. Click **SEARCH**
 
@@ -48,11 +48,11 @@ TCSE recognizes 18 named entity types:
 | Query | What it finds |
 | :--- | :--- |
 | `%PERSON` | All person names |
-| `_{%PERSON} said` | Person names followed by "said" |
+| `%PERSON said` | Person names followed by "said" |
 | `in %GPE` | "in" followed by a country/city name |
 | `%MONEY` | All monetary expressions |
 | `%DATE` | All date expressions |
-| `_{%ORG} [be]` | Organization names followed by forms of "be" |
+| `%ORG [be]` | Organization names followed by forms of "be" |
 
 ## Entity types inside chunk conditions
 

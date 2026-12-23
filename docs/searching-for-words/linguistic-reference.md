@@ -113,7 +113,7 @@ These are the fine-grained tags of the [Penn Treebank tagset](https://www.ling.u
 | `SYM` | Symbol. The slash and similar signs. $, £ and # have the tag $ | */* |
 | `HYPH` | Hyphen | *-* |
 | `NFP` | Superfluous punctuation. A mark that plays no part in the structure of the sentence | So <strong>...</strong> I left. |
-| `XX` | Unclassified. Speaker initials, square brackets and so on | *[, JH* |
+| `XX` | Unclassified. Speaker initials, square brackets and so on | *[, ]* |
 | `ADD` | Web or email address | *ted.com/membership* |
 | `_SP` | White space | *(white space)* |
 
