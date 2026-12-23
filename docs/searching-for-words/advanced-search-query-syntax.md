@@ -47,7 +47,7 @@ A bare `_` matches any noun chunk; `_{COND}` additionally constrains the chunk b
 | `_{[life]}` | a chunk whose root lemma is *life* |
 | <code>_{[part&#124;role]}</code> | a chunk whose root lemma is *part* or *role* |
 
-- Short aliases (`_{v}`, `_{n}`, `_{pr}`) work as elsewhere. Avoid `{a}`: on its own it resolves to *adverb*, but inside combined conditions (`|`, `&`) it resolves to *adjective*. Write `{adj}` or `{adv}` explicitly.
+- Short aliases (`_{n}`, `_{pr}`) work as elsewhere. Avoid `{a}`: on its own it resolves to *adverb*, but inside combined conditions (`|`, `&`) it resolves to *adjective*. Write `{adj}` or `{adv}` explicitly.
 - Conditions can combine with `|` (or), `&` (and), and `-` (negation).
 - `_{X}` and `_{-X}` divide the noun chunks that bare `_` matches into two groups with no overlap. The totals count sentences or segments, so a row that contains both kinds of chunk is counted in both.
 - A chunk condition can require a specific **root lemma**: `_{[life]}` matches chunks headed by the lemma *life* (*a life*, *the lives we lead*). It composes with other conditions (`_{[life]&noun}`) and can be negated (`_{-[life]}`)—e.g., `[live]{verb} _{[life]}` retrieves cognate-object pairs directly. The lemma condition also accepts alternatives: `_{[part|role]}` matches chunks headed by either lemma, and `_{-[part|role]}` matches chunks headed by neither.
@@ -97,10 +97,10 @@ Use `{#feature}` to search by morphological features. Write the value alone (`{#
 
 | Feature | Matches |
 | :--- | :--- |
-| `{#past}` | Past tense forms (`Tense: Past`) |
+| `{#past}` | Past forms and past participles (`Tense: Past`). For past forms alone, use `{@VBD}` |
 | `{#mod}` | Tokens marked `VerbType: Mod`: mostly contracted forms such as *'ll*, *ca* (*can't*), *wo* (*won't*), and *ought*, *shall*. *would*, *could*, *should*, *can*, and *will* are not marked; use `{@MD}` for all modal verbs |
 | `{#ger}` | `VerbForm: Ger`, which in this corpus marks only *being*. For *-ing* forms in general, use `{@VBG}` |
-| `{#plur}` | Plural nouns/pronouns (`Number: Plur`) |
+| `{#plur}` | Plural nouns, pronouns and determiners such as *these* (`Number: Plur`) |
 
 !!! note "Passive voice"
     spaCy's `en_core_web_lg` model does not annotate passive voice in the morphological features for English. Use dependency labels instead: `{@auxpass}` (passive auxiliary) or `{@nsubjpass}` (passive nominal subject).
@@ -111,7 +111,7 @@ Use `%ENTITY` notation to search for named entities. See [Search for named entit
 
 | Example | Matches |
 | :--- | :--- |
-| `%PERSON said` | Named persons followed by "said" |
+| `_{%PERSON} said` | Named persons followed by "said" |
 | `%ORG` | Organization names |
 | `in %GPE` | "in" followed by a geo-political entity |
 | `%DATE` | Date expressions |
@@ -155,18 +155,18 @@ Use a part-of-speech condition to distinguish auxiliary *'s* from possessive *'s
 | :--- | :--- |
 | `[excite]` | *excite, excites, excited, exciting* |
 | `{n}` | common nouns (not proper nouns or pronouns) |
-| `{v}` | verbs of any kind |
+| `{v}` | verbs, except auxiliaries (`{aux}`) such as *be* |
 | `to * surprise` | *to our surprise, to his surprise,* etc. |
 | <code>[read] {dt} [news&#124;paper&#124;article]</code> | *they read these articles, reading the paper,* etc. |
 | `^ having {v}` | *Having started the process, Having said that,* etc. |
 | `[help]{n}` | an aunt offered financial *help*, we called people for *help*, etc. |
 | `[help]{v} {pr} {v}` | *helped us build*, *help you keep* away, etc. |
 | `[get] -rid of` | *get outside of, get ahead of, got tired of,* etc. |
-| `help{-v}` | *help* as a noun (not a verb) |
+| `help{-v}` | *help* not tagged as a verb, mostly the noun |
 | `un+ {adj}` | a word beginning with *un* (other than *un* itself) followed by an adjective |
 | `+ness` | words ending in *ness* (*happiness*, *business*) |
-| `[give] _ _` | ditransitive "give" with two noun chunks |
-| `%PERSON said` | sentences where a named person said something |
+| `[give] _ _` | "give" followed by two noun chunks, as in the ditransitive |
+| `_{%PERSON} said` | a named person followed by "said" |
 | `{@auxpass}` | passive auxiliary verbs (*was* built, *been* given) |
-| `{@nsubj} [be]` | nominal subjects followed by forms of "be" |
-| `{#past} {#past}` | two consecutive past tense tokens |
+| `{@nsubj} [be]` | subjects followed by forms of "be" |
+| `{#past} {#past}` | two consecutive tokens marked `Tense: Past` |

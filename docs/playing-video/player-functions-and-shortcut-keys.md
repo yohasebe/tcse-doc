@@ -2,7 +2,7 @@
 
 The video controller is just below the video. Most buttons also have a shortcut key.
 
-Use Tab to move to a button and Enter or Space to press it. Outside full screen, pause over a button or move keyboard focus to it to see its name at the bottom left of the screen. The **Help** button (?) lists **K**, **R**, **A**, **T** and **E** and links to this page. Press Escape to close the list.
+Use Tab to move to a button and Enter or Space to press it. Outside full screen, pause over a button or move keyboard focus to it to see its name at the bottom left of the screen. The **Help** button (?) lists the shortcut keys and links to this page. Press Escape to close the list.
 
 | Button | Shortcut keys | Function |
 | :--- | :--- | :--- |

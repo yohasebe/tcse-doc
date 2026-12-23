@@ -47,7 +47,7 @@
 | `_{[life]}` | root のレンマが *life* のチャンク |
 | <code>_{[part&#124;role]}</code> | root のレンマが *part* または *role* のチャンク |
 
-- 品詞の略記（`_{v}`, `_{n}`, `_{pr}` など）も使えます。ただし `{a}` は避けてください。単独では*副詞*（adv）として扱われますが、`|` や `&` を含む複合条件の中では*形容詞*（adj）として扱われます。`{adj}`・`{adv}` を明示的に書くのが確実です
+- 品詞の略記（`_{n}`, `_{pr}` など）も使えます。ただし `{a}` は避けてください。単独では*副詞*（adv）として扱われますが、`|` や `&` を含む複合条件の中では*形容詞*（adj）として扱われます。`{adj}`・`{adv}` を明示的に書くのが確実です
 - `|`（OR）・`&`（AND）・`-`（否定）を組み合わせられます
 - `_{X}` と `_{-X}` は、素の `_` が一致する名詞チャンクを、重なりのない2つに分けます。ただし件数は文かセグメントを数えるので、両方の種類のチャンクを含む行は両方に数えられます
 - チャンク条件で**root のレンマ**を直接指定できます。`_{[life]}` はレンマ *life* を主要部とするチャンク（*a life*・*the lives we lead*）に一致します。他の条件との合成（`_{[life]&noun}`）や否定（`_{-[life]}`）も可能です。例えば `[live]{verb} _{[life]}` は同族目的語のペアを直接回収します。レンマ条件に選択肢も書けます。`_{[part|role]}` はどちらかのレンマを主要部とするチャンクに、`_{-[part|role]}` はどちらでもないチャンクに一致します
@@ -97,10 +97,10 @@ Universal POS の代名詞には `{pron}` または `{pr}`、Penn Treebank の�
 
 | 素性 | 一致するもの |
 | :--- | :--- |
-| `{#past}` | 過去時制の形式（`Tense: Past`） |
+| `{#past}` | 過去形と過去分詞（`Tense: Past`）。過去形だけなら `{@VBD}` を使う |
 | `{#mod}` | `VerbType: Mod` が付いた語。おもに *'ll*、*ca*（*can't*）、*wo*（*won't*）のような短縮形と *ought*、*shall*。*would*、*could*、*should*、*can*、*will* には付いていないので、法助動詞全体には `{@MD}` を使う |
 | `{#ger}` | `VerbForm: Ger`。このコーパスでは *being* だけに付いている。*-ing* 形全般には `{@VBG}` を使う |
-| `{#plur}` | 複数形の名詞・代名詞（`Number: Plur`） |
+| `{#plur}` | 複数形の名詞・代名詞と、*these* などの限定詞（`Number: Plur`） |
 
 !!! note "受動態について"
     spaCy の `en_core_web_lg` モデルは、英語の受動態を形態素情報としてアノテーションしません。受動態の検索には依存関係ラベルを使ってください。`{@auxpass}`（受動態助動詞）または `{@nsubjpass}`（受動態主語）。
@@ -111,7 +111,7 @@ Universal POS の代名詞には `{pron}` または `{pr}`、Penn Treebank の�
 
 | 例 | 一致するもの |
 | :--- | :--- |
-| `%PERSON said` | 人名の後に "said" が続くもの |
+| `_{%PERSON} said` | 人名の後に "said" が続くもの |
 | `%ORG` | 組織名 |
 | `in %GPE` | "in" の後に国名・都市名が続くもの |
 | `%DATE` | 日付表現 |
@@ -155,18 +155,18 @@ Universal POS の代名詞には `{pron}` または `{pr}`、Penn Treebank の�
 | :--- | :--- |
 | `[excite]` | *excite, excites, excited, exciting* |
 | `{n}` | 普通名詞（固有名詞と代名詞を除く） |
-| `{v}` | あらゆる動詞 |
+| `{v}` | 動詞。*be* などの助動詞（`{aux}`）は含まない |
 | `to * surprise` | *to our surprise, to his surprise* 等 |
 | <code>[read] {dt} [news&#124;paper&#124;article]</code> | *they read these articles, reading the paper* 等 |
 | `^ having {v}` | *Having started the process, Having said that* 等 |
 | `[help]{n}` | an aunt offered financial *help*, we called people for *help* 等 |
 | `[help]{v} {pr} {v}` | *helped us build*, *help you keep* away 等 |
 | `[get] -rid of` | *get outside of, get ahead of, got tired of* 等 |
-| `help{-v}` | 名詞としての *help*（動詞ではない） |
+| `help{-v}` | 動詞でない *help*。ほとんどは名詞 |
 | `un+ {adj}` | *un* で始まる語（*un* そのものを除く）の後に形容詞が続くもの |
 | `+ness` | *ness* で終わる語（*happiness*、*business*） |
-| `[give] _ _` | 二重目的語の "give"（名詞チャンク2つ） |
-| `%PERSON said` | 人名が何かを言った文 |
+| `[give] _ _` | "give" の後に名詞チャンクが2つ続くもの（二重目的語など） |
+| `_{%PERSON} said` | 人名の後に "said" が続くもの |
 | `{@auxpass}` | 受動態助動詞（*was* built, *been* given） |
-| `{@nsubj} [be]` | 主語名詞の後に "be" の活用形が続くもの |
-| `{#past} {#past}` | 過去時制トークンが2つ連続するもの |
+| `{@nsubj} [be]` | 主語の後に "be" の活用形が続くもの |
+| `{#past} {#past}` | `Tense: Past` の付いたトークンが2つ連続するもの |
