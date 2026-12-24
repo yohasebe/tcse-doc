@@ -17,6 +17,7 @@ Main changes to TCSE by version.
 - **Contractions** (v15.0.0) — Advanced Search, N-gram and Constructions treat straight and curly apostrophes alike in contractions.
 - **Token analysis** (v15.0.0) — Click a part of speech, tag, dependency or morphological feature to read what it means. Advanced Search accepts a feature with its value, as in `{#tense=past}`.
 - **Named entity search** (v15.0.0) — A word after an entity type, as in `%PERSON said`, also matches after entities of two or more words.
+- **Speed and busy periods** (v15.0.0) — Advanced searches for a sequence of words, N-grams and collocations of 3 or 4 words, and the list of constructions are faster. A message appears when the server is busy; wait a moment and search again.
 - **Translations** (v15.0.0) — Empty translations are excluded from translation choices, searches and exports.
 
 ## v14
