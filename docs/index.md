@@ -8,7 +8,7 @@ TCSE is a search engine specializing in exploring transcripts of TED Talks. It h
 
 ## Current version
 
-- **Version**: 15.0.1
+- **Version**: 15.0.2
 - **Talks**: 6,707 TED Talks
 - **Languages**: 34 translation languages
 - **NLP Engine**: spaCy 3.8 (`en_core_web_lg`)

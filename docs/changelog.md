@@ -19,6 +19,7 @@ Main changes to TCSE by version.
 - **Named entity search** (v15.0.0) — A word after an entity type, as in `%PERSON said`, also matches after entities of two or more words.
 - **Speed and busy periods** (v15.0.0) — Advanced searches for a sequence of words, N-grams and collocations of 3 or 4 words, and the list of constructions are faster. A message appears when the server is busy; wait a moment and search again.
 - **Translations** (v15.0.0) — Empty translations are excluded from translation choices, searches and exports.
+- **Corrected lemmas** (v15.0.2) — The lemmas of 13,802 words are corrected, such as the adjective *better* (*good*), *hoping* (*hope*), *taxes* (*tax*), *clothes*, and *mathematics*. Lemma searches, collocations, n-gram statistics, and construction counts change slightly. Run saved searches again if you need current counts.
 - **Notice of the previous version** (v15.0.1) — A notice at the top of the search, collocation and construction pages links to version 14.0.0 until January 31, 2027. Close it with ×.
 - **Previous version** (v15.0.0) — Version 14.0.0 stays available at [yohasebe.com/tcse14](https://yohasebe.com/tcse14/) until January 31, 2027. Export the results you need by then.
 
